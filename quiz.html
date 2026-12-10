@@ -3,7 +3,7 @@
 <head data-page-node-id="PxL0XoGDzvWv1tVB4eR0Ty">
 <script data-cache-buster>
 (function(){
-  var VER = '20261210d';
+  var VER = '20261210f';
   try{
     var u = new URL(location.href);
     if (u.searchParams.get('bv') !== VER) {
@@ -350,44 +350,40 @@
       restartBtn: document.getElementById('restartBtn')
     };
 
-    // 图片强制更新：URL 带版本号参数，换图后只要升版本号就会重新下载，不再被缓存困住
-    const IMG_V = '20261210d';
-    const URL_V = new URLSearchParams(location.search).get('bv') || '';
-    const IMG_Q = '?v=' + IMG_V + (URL_V ? '-' + URL_V : '');
-    function imgSrc(n, side) { return 'image/q' + n + '_' + side + '.jpg' + IMG_Q; }
-    // 图片持久缓存：预加载的 Image 一直持有引用，避免被 GC；切题时图片已解码完成
-    const imgCache = {};
-    let renderToken = 0;
-    function getImg(src) {
-      if (!imgCache[src]) {
-        const im = new Image();
-        im.src = src;
-        imgCache[src] = im;
-      }
-      return imgCache[src];
+    // 图片路径用干净的相对路径（不带查询参数），兼容 GitHub Pages 等静态托管
+    function imgSrc(n, side) { return 'image/q' + n + '_' + side + '.jpg'; }
+    // 预加载的 Image 持有引用避免被 GC，只用于加速，不参与显示
+    const preloadPool = [];
+    function preload(n, side) {
+      const im = new Image();
+      im.src = imgSrc(n, side);
+      preloadPool.push(im);
     }
-    function setCardImage(el, src) {
-      const token = renderToken;
-      el.removeAttribute('src'); // 先清掉旧图，避免等待期间显示上一题的图
-      const im = getImg(src);
-      const apply = function () { if (token === renderToken) el.src = src; };
-      if (im.decode) {
-        im.decode().then(apply).catch(apply);
-      } else if (im.complete && im.naturalWidth > 0) {
-        apply();
-      } else {
-        im.addEventListener('load', apply, { once: true });
-        im.addEventListener('error', apply, { once: true });
+    // 强制刷新核心：每次切题都新建一个 img 元素替换旧的。
+    // 新元素没有旧渲染状态，浏览器必定重新加载对应题目的图片，
+    // 不依赖 src 变化检测、不用查询参数，GitHub Pages 等静态托管都能正确换图。
+    function replaceCardImage(oldImg, src) {
+      const img = document.createElement('img');
+      // 复制原 img 的属性（id、data-page-node-id、alt 等），保持结构标记不变
+      for (let i = 0; i < oldImg.attributes.length; i++) {
+        const a = oldImg.attributes[i];
+        img.setAttribute(a.name, a.value);
       }
+      img.src = src; // 覆盖为新题目的图片
+      return img;
     }
 
     function renderQuestion() {
       const n = current + 1;
-      renderToken += 1;
       els.currentNum.textContent = n;
       els.progressFill.style.width = ((n / TOTAL) * 100) + '%';
-      setCardImage(els.imgA, imgSrc(n, 'a'));
-      setCardImage(els.imgB, imgSrc(n, 'b'));
+      // 用全新 img 替换旧 img，强制加载新题图片
+      const newA = replaceCardImage(els.imgA, imgSrc(n, 'a'));
+      const newB = replaceCardImage(els.imgB, imgSrc(n, 'b'));
+      if (els.imgA.parentNode) els.imgA.parentNode.replaceChild(newA, els.imgA);
+      if (els.imgB.parentNode) els.imgB.parentNode.replaceChild(newB, els.imgB);
+      els.imgA = newA;
+      els.imgB = newB;
       els.hint.textContent = '点击上方任意一张图片做出选择';
       selected = null;
       els.cardA.classList.remove('selected');
@@ -398,9 +394,7 @@
     function preloadNext() {
       const n = current + 2;
       if (n > TOTAL) return;
-      ['a', 'b'].forEach(function (side) {
-        getImg(imgSrc(n, side));
-      });
+      ['a', 'b'].forEach(function (side) { preload(n, side); });
     }
 
     let advancing = false;
