@@ -3,7 +3,7 @@
 <head data-page-node-id="PxL0XoGDzvWv1tVB4eR0Ty">
 <script data-cache-buster>
 (function(){
-  var VER = '20261210c';
+  var VER = '20261210d';
   try{
     var u = new URL(location.href);
     if (u.searchParams.get('bv') !== VER) {
@@ -309,7 +309,6 @@
 
       <div data-page-node-id="kkjbArwdaamoPmLN3exKlV" class="actions">
         <span data-page-node-id="EOE0wuVTOrECjUSyeLXxnH" class="hint" id="hint"><!--pnid:InrkfKoDDlj2bnd3qyX3FO-->点击上方任意一张图片做出选择</span>
-        <button data-page-node-id="ioXAIDIIZUFpp6zzDImcXd" class="next" disabled id="nextBtn" type="button"><!--pnid:6YGMkOHsUAX5sl3OjhLIMB-->下一题</button>
       </div>
     </main>
 
@@ -345,13 +344,17 @@
       cardA: document.getElementById('cardA'),
       cardB: document.getElementById('cardB'),
       hint: document.getElementById('hint'),
-      nextBtn: document.getElementById('nextBtn'),
       scoreNumber: document.getElementById('scoreNumber'),
       resultTitle: document.getElementById('resultTitle'),
       resultComment: document.getElementById('resultComment'),
       restartBtn: document.getElementById('restartBtn')
     };
 
+    // 图片强制更新：URL 带版本号参数，换图后只要升版本号就会重新下载，不再被缓存困住
+    const IMG_V = '20261210d';
+    const URL_V = new URLSearchParams(location.search).get('bv') || '';
+    const IMG_Q = '?v=' + IMG_V + (URL_V ? '-' + URL_V : '');
+    function imgSrc(n, side) { return 'image/q' + n + '_' + side + '.jpg' + IMG_Q; }
     // 图片持久缓存：预加载的 Image 一直持有引用，避免被 GC；切题时图片已解码完成
     const imgCache = {};
     let renderToken = 0;
@@ -383,11 +386,9 @@
       renderToken += 1;
       els.currentNum.textContent = n;
       els.progressFill.style.width = ((n / TOTAL) * 100) + '%';
-      setCardImage(els.imgA, 'image/q' + n + '_a.jpg');
-      setCardImage(els.imgB, 'image/q' + n + '_b.jpg');
+      setCardImage(els.imgA, imgSrc(n, 'a'));
+      setCardImage(els.imgB, imgSrc(n, 'b'));
       els.hint.textContent = '点击上方任意一张图片做出选择';
-      els.nextBtn.textContent = (n === TOTAL) ? '查看结果' : '下一题';
-      els.nextBtn.disabled = true;
       selected = null;
       els.cardA.classList.remove('selected');
       els.cardB.classList.remove('selected');
@@ -398,17 +399,20 @@
       const n = current + 2;
       if (n > TOTAL) return;
       ['a', 'b'].forEach(function (side) {
-        getImg('image/q' + n + '_' + side + '.jpg');
+        getImg(imgSrc(n, side));
       });
     }
 
+    let advancing = false;
     function choose(side) {
-      if (selected !== null) return;
+      if (selected !== null || advancing) return;
       selected = side;
       els.cardA.classList.toggle('selected', side === 'a');
       els.cardB.classList.toggle('selected', side === 'b');
-      els.hint.textContent = '已选择 ' + side.toUpperCase() + '，点击按钮继续';
-      els.nextBtn.disabled = false;
+      els.hint.textContent = '已选择 ' + side.toUpperCase() + '，正在进入下一题…';
+      advancing = true;
+      // 短暂停顿让人看清选中效果，随后自动进入下一题
+      setTimeout(function () { advancing = false; next(); }, 360);
     }
 
     function next() {
@@ -452,6 +456,7 @@
       current = 0;
       score = 0;
       selected = null;
+      advancing = false;
       els.result.hidden = true;
       els.quiz.hidden = false;
       renderQuestion();
@@ -459,7 +464,6 @@
 
     els.cardA.addEventListener('click', function () { choose('a'); });
     els.cardB.addEventListener('click', function () { choose('b'); });
-    els.nextBtn.addEventListener('click', next);
     els.restartBtn.addEventListener('click', restart);
 
     renderQuestion();
