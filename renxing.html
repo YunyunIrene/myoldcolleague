@@ -106,7 +106,7 @@
       const img = document.createElement("img");
       img.className = "piece";
       const srcIndex = sourceOrder[i];
-      img.src = "image/piece_" + String(srcIndex).padStart(2, "0") + ".png";
+      img.src = "image/piece_" + String(srcIndex).padStart(2, "0") + ".webp";
       img.alt = "piece_" + String(srcIndex).padStart(2, "0");
       img.addEventListener("dragstart", function (e) { e.preventDefault(); });
       bg.appendChild(img);

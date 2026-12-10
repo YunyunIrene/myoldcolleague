@@ -351,7 +351,7 @@
     };
 
     // 图片路径用干净的相对路径（不带查询参数），兼容 GitHub Pages 等静态托管
-    function imgSrc(n, side) { return 'image/q' + n + '_' + side + '.jpg'; }
+    function imgSrc(n, side) { return 'image/q' + n + '_' + side + '.webp'; }
     // 预加载的 Image 持有引用避免被 GC，只用于加速，不参与显示
     const preloadPool = [];
     function preload(n, side) {
