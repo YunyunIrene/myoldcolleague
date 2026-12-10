@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html data-page-node-id="Eju394qMwDW5ohwVhClAKD" lang="zh-CN">
+<head data-page-node-id="oB3yU8amUymR8GcXpvTSWj">
+
+<meta data-page-node-id="zjGGsdrKUz7eDwj9oWqw5F" charset="UTF-8">
+<meta data-page-node-id="FDCHPaGiKmpSZoHk4volYG" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="Wlh6Vl1Oz0j8fXNK2N7d8Y" data-pnid-children="BNdaIdhLmMVi8URAlwUQCw">请保持人性</title>
+<style data-page-node-id="3fsthuMhq6zGuZ1kOlZCxL" data-pnid-children="4grT14Jo6JvuJnsc7LdzMy">
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #241016 0%, #0c070b 60%, #050306 100%);
+  }
+
+  /* ---------- 背景碎片层：图片可右键另存为 ---------- */
+  #bg { position: fixed; inset: 0; overflow: hidden; }
+  .piece {
+    position: absolute;
+    left: 0; top: 0;
+    /* 尺寸由 JS 按网格动态设置 */
+    opacity: 0.94;
+    object-fit: contain;    /* 完整显示整张碎片，只缩放不裁剪；另存为仍是原始 PNG */
+    will-change: transform;
+    pointer-events: auto;   /* 允许在图片上弹出右键菜单 */
+    -webkit-user-drag: element;
+  }
+
+  /* 暗角，聚焦红字（不拦截右键） */
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at center, transparent 52%, rgba(0,0,0,0.28) 100%);
+  }
+
+  /* ---------- 红字层 ---------- */
+  #words { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .word-wrap {
+    position: absolute;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .word {
+    display: inline-block;
+    color: #ff2434;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    font-weight: 900;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-shadow: 0 0 6px #ff0016, 0 0 18px rgba(255,0,22,0.85), 0 0 40px rgba(255,0,22,0.45);
+    animation: rise 1.5s cubic-bezier(.18,.75,.3,1) forwards;
+  }
+  @keyframes rise {
+    0%   { opacity: 0;    transform: translateY(14px) scale(0.6); }
+    12%  { opacity: 1;    transform: translateY(0) scale(1.08); }
+    70%  { opacity: 0.92; transform: translateY(-18px) scale(1); }
+    100% { opacity: 0;    transform: translateY(-70px) scale(0.96); }
+  }
+</style>
+</head>
+<body data-page-node-id="VAOho7tn8BilpS3Bn08U3X">
+
+<div data-page-node-id="lnEkJ2RkBryeAz0AmVMZm0" id="bg"></div>
+<div data-page-node-id="aAq3sqWb9W9Cgb0h9ExUhM" class="vignette"></div>
+<div data-page-node-id="N7KlFXMQc1x4Vhn747ZKhz" id="words"></div>
+
+<script data-page-node-id="1x0MWI8XtqWhqu5LuaOTdd" data-pnid-children="NCGqa2JMJL4ewH9HFojycd">
+(function () {
+  "use strict";
+
+  /* ========== 背景：12 张油画碎片打乱后铺满屏幕，各自只在原位小幅游动 ==========
+     设计意图：碎片来自同一幅《暴风雨》油画，拼出全貌才是线索。
+     所以不再让它们满屏乱飞——那样既看不清、也拼不起来。
+     现在每张碎片被随机打乱到网格中的某一格，之后只在自己格子附近轻微浮动，
+     既保留"错乱"的氛围，又给读者留下"把它们拼回原画"的可能。 */
+  const bg = document.getElementById("bg");
+  const COUNT = 12;
+  const pieces = [];
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  // 网格布局：4 列 × 3 行，铺满视口。竖屏时改为 3 列 × 4 行。
+  function grid() {
+    const W = window.innerWidth, H = window.innerHeight;
+    return W >= H ? { cols: 4, rows: 3 } : { cols: 3, rows: 4 };
+  }
+
+  // 生成 1..12 的乱序，决定每个分片来自原画的哪一块
+  function shuffledIndices() {
+    const a = Array.from({ length: COUNT }, (_, i) => i + 1);
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let sourceOrder = shuffledIndices();
+
+  function buildPieces() {
+    bg.innerHTML = "";
+    pieces.length = 0;
+    const W = window.innerWidth, H = window.innerHeight;
+    const g = grid();
+    const cellW = W / g.cols, cellH = H / g.rows;
+
+    for (let i = 0; i < COUNT; i++) {
+      const img = document.createElement("img");
+      img.className = "piece";
+      const srcIndex = sourceOrder[i];
+      img.src = "image/piece_" + String(srcIndex).padStart(2, "0") + ".png";
+      img.alt = "piece_" + String(srcIndex).padStart(2, "0");
+      img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      bg.appendChild(img);
+
+      // 基准位置 = 所在格子中心（略大于格子，互相压边避免缝隙）
+      const col = i % g.cols, row = Math.floor(i / g.cols);
+      const bx = col * cellW, by = row * cellH;
+      img.style.width = (cellW + 2) + "px";
+      img.style.height = (cellH + 2) + "px";
+
+      pieces.push({
+        el: img,
+        bx: bx, by: by,
+        ax: rand(5, 13), ay: rand(5, 13),          // 游动幅度：几像素到十几像素
+        fx: rand(0.25, 0.6), fy: rand(0.25, 0.6),  // 缓慢
+        px: rand(0, Math.PI * 2), py: rand(0, Math.PI * 2),
+        rot0: rand(-3, 3),                          // 几乎不倾斜
+        fr: rand(0.15, 0.35), pr: rand(0, Math.PI * 2)
+      });
+    }
+  }
+
+  buildPieces();
+
+  // 窗口尺寸变化或按 R 时，重新打乱并重新铺格（按 R 可手动洗牌换一种错乱）
+  window.addEventListener("resize", function () {
+    sourceOrder = shuffledIndices();
+    buildPieces();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "r" || e.key === "R") {
+      sourceOrder = shuffledIndices();
+      buildPieces();
+    }
+  });
+
+  function animateBg(now) {
+    const t = now / 1000;
+    for (const p of pieces) {
+      // 只在基准点附近小幅游动，不再跨越整屏
+      const x = p.bx + p.ax * Math.sin(p.fx * t + p.px);
+      const y = p.by + p.ay * Math.cos(p.fy * t + p.py);
+      const rot = p.rot0 + 1.5 * Math.sin(p.fr * t + p.pr);
+      p.el.style.transform =
+        "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) " +
+        "rotate(" + rot.toFixed(2) + "deg)";
+    }
+    requestAnimationFrame(animateBg);
+  }
+  requestAnimationFrame(animateBg);
+
+  /* ========== 红字：每秒弹出 3 次，多语言（中文占比更高） ========== */
+  const words = document.getElementById("words");
+
+  // 通过重复中文条目提高其中文出现概率
+  const ZH_PHRASES = [
+    "请保持人性", "请保持人性", "请保持人性", "请保持人性",
+    "请保持人性", "请保持人性", "请保持人性", "请保持人性",
+    "请保持人性", "请保持人性", "请保持人性", "请保持人性",
+    "請保持人性"
+  ];
+  const OTHER_PHRASES = [
+    "Please stay human",
+    "Stay human, please",
+    "人間であり続けてください",
+    "인간으로 남아주세요",
+    "Por favor, sigue siendo humano",
+    "Restez humain, s'il vous plaît",
+    "Bitte bleibe ein Mensch",
+    "Пожалуйста, оставайся человеком",
+    "Per favore, rimani umano",
+    "Por favor, continue sendo humano",
+    "من فضلك ابقَ إنسانًا",
+    "कृपया इंसान बने रहें",
+    "กรุณาเป็นมนุษย์ต่อไป"
+  ];
+
+  // 上一条为中文时，下一条强制取外文 => 中文绝不连续
+  let lastWasChinese = false;
+  function pickPhrase() {
+    if (lastWasChinese) {
+      lastWasChinese = false;
+      return OTHER_PHRASES[Math.floor(Math.random() * OTHER_PHRASES.length)];
+    }
+    if (Math.random() < 0.62) {          // 非中文之后，中文仍占较高比例
+      lastWasChinese = true;
+      return ZH_PHRASES[Math.floor(Math.random() * ZH_PHRASES.length)];
+    }
+    return OTHER_PHRASES[Math.floor(Math.random() * OTHER_PHRASES.length)];
+  }
+
+  function spawnWord() {
+    const wrap = document.createElement("div");
+    wrap.className = "word-wrap";
+    const text = pickPhrase();
+    wrap.style.left = rand(2, 78) + "%";
+    wrap.style.top = rand(4, 86) + "%";
+    wrap.style.transform = "rotate(" + rand(-16, 16).toFixed(1) + "deg)";
+    const span = document.createElement("span");
+    span.className = "word";
+    span.textContent = text;
+    // 长文本自动缩小字号，避免溢出屏幕
+    const fontSize = text.length > 16 ? rand(17, 30)
+                   : text.length > 10 ? rand(21, 38)
+                   : rand(26, 58);
+    span.style.fontSize = fontSize.toFixed(0) + "px";
+    wrap.appendChild(span);
+    words.appendChild(wrap);
+
+    // 渲染后按实际宽度收敛位置，保证整句在屏幕内完整可见
+    var vw = window.innerWidth;
+    var pad = 12;
+    var w = span.offsetWidth; // 未旋转的真实宽度
+    if (w > vw - pad * 2) {
+      span.style.whiteSpace = "normal";
+      span.style.maxWidth = (vw - pad * 2) + "px";
+      w = span.offsetWidth;
+    }
+    // 为旋转预留余量，把 left 限制在 [pad, vw - w - pad]
+    var maxLeft = Math.max(pad, vw - w - pad - Math.round(w * 0.14));
+    var desired = wrap.offsetLeft; // 百分比已解析为真实像素，且不受旋转影响
+    var clamped = Math.min(Math.max(desired, pad), maxLeft);
+    wrap.style.left = clamped + "px";
+
+    span.addEventListener("animationend", function () { wrap.remove(); });
+  }
+
+  // 1000ms / 3 ≈ 333ms 一次
+  setInterval(spawnWord, 333);
+  spawnWord();
+})();
+</script>
+<script data-page-node-id="ycSIyhzoTAp0bYKTFJrDue" data-pnid-children="sk7HOaHA9sFuMEeLxjiEfF">
+(function () {
+  var NUM = {'page:index':1,'p:p1':2,'p:p2':3,'p:p3':4,'p:p4':5,'p:p5':6,'p:p6':7,'p:p7':8,'p:p8':9,'p:p14':10,'p:p17':11,'p:p18':12,'p:p19':13,'p:p22':14,'p:p33':15,'p:p10':16,'p:p15':17,'p:p16':18,'p:p24':19,'p:p28':20,'p:p29':21,'p:p31':22,'p:p32':23,'p:p23':24,'p:p25':25,'p:p26':26,'p:p27':27,'p:p34':28,'memo:168873':29,'memo:223464':30,'memo:265740':31,'memo:223465':32,'page:teams':33,'c:c11':34,'c:c12':35,'c:c13':36,'c:c15':37,'c:c21':38,'c:c22':39,'c:c23':40,'c:c24':41,'c:c25':42,'c:c26':43,'c:c31':44,'c:c35':45,'c:c41':46,'c:c42':47,'c:c44':48,'page:xintai-company':49,'page:quiz':50,'page:distill':51,'page:renxing':52,'page:songhuajiang':53,'ch:ch1':54,'ch:ch2':55,'ch:ch3':56,'ch:che':57,'page:ending':58};
+  var TOTAL = 58;
+  function paint(id) {
+    var el = document.getElementById('gpBadge');
+    if (!el) return;
+    var num = (id && NUM[id]) ? NUM[id] : 1;
+    el.textContent = num + ' / ' + TOTAL;
+    el.title = '固定编号 ' + num + ' / 54（按解谜顺序，共 54 个单元）';
+  }
+  window.GP = {
+    show: function (id) { paint(id); },
+    mark: function () {},
+    init: function (pageId) {
+
+      /* 返回论坛按钮（非首页，手机端固定可见） */
+      if (pageId && pageId !== 'index') {
+        var bs = document.createElement('style');
+        bs.id = 'gpBackStyle';
+        bs.textContent = '#gpBackBtn{position:fixed;right:12px;bottom:40px;z-index:2147483000;'
+          + 'font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#fff;background:#0066ff;border-radius:16px;padding:6px 12px;'
+          + 'box-shadow:0 2px 10px rgba(0,0,0,.22);text-decoration:none;'
+          + 'user-select:none;white-space:nowrap;}'
+          + '#gpBackBtn:hover{background:#0052cc;color:#fff;}';
+        (document.head || document.documentElement).appendChild(bs);
+        if (!document.getElementById('gpBackBtn')) {
+          var ba = document.createElement('a');
+          ba.id = 'gpBackBtn';
+          ba.textContent = '\u2190 \u8fd4\u56de\u8bba\u575b';
+          var _sc = new URLSearchParams(location.search).get('sharecode');
+          ba.href = 'forum.html' + (_sc ? ('?sharecode=' + encodeURIComponent(_sc)) : '');
+          (document.body || document.documentElement).appendChild(ba);
+        }
+      }
+      if (!document.getElementById('gpStyle')) {
+        var css = document.createElement('style');
+        css.id = 'gpStyle';
+        css.textContent = '#gpBadge{position:fixed;right:12px;bottom:10px;z-index:2147483000;'
+          + 'font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#8a8a8a;background:#ffffffb8;border:1px solid #00000014;'
+          + 'border-radius:12px;padding:3px 9px;opacity:.42;transition:opacity .25s;'
+          + 'pointer-events:auto;user-select:none;}'
+          + '#gpBadge:hover{opacity:1;color:#444;}';
+        (document.head || document.documentElement).appendChild(css);
+      }
+      if (!document.getElementById('gpBadge')) {
+        var badge = document.createElement('div');
+        badge.id = 'gpBadge';
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      paint('page:' + (pageId || 'index'));
+    }
+  };
+})();
+</script>
+
+<script data-page-node-id="CpNhUGRV6QyHCaRQtK8DpI" data-pnid-children="vbgFCCdWxcNxoWuPF1Nt0Y">window.GP.init("renxing");</script>
+</body>
+</html>

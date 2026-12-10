@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html data-page-node-id="ky3xTWJmJR48tfJWV8ddLv" lang="zh-CN">
+<head data-page-node-id="zlPE5lRfEYRAn61pKjIsX0">
+
+<meta data-page-node-id="nd8tQYSStagP9j4ShyIiSZ" charset="UTF-8">
+<meta data-page-node-id="9XqkwnHZLbItLGKm7szkQq" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="MDVWSRCe4ZdovoJZFQJGY7" data-pnid-children="vHw99KQhnCzBcF5wsyb60P">松花江文学 - 网络小说精选</title>
+<style data-page-node-id="yb1IXtmNck0k0fwJTZERzd" data-pnid-children="NGGNG5CsTUHpYKp4tQZ059">
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: #f6f6f6;
+    color: #333;
+  }
+  a { color: inherit; text-decoration: none; }
+  .topbar {
+    background: #2b2b2b;
+    color: #bbb;
+    font-size: 12px;
+    height: 34px;
+    line-height: 34px;
+  }
+  .wrap { width: 1280px; margin: 0 auto; }
+  .topbar .wrap { display: flex; justify-content: space-between; }
+  .topbar a:hover { color: #ff6a2b; }
+  .header {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+  .header .wrap {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: #ff5b23;
+    letter-spacing: -1px;
+    white-space: nowrap;
+  }
+  .logo small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #999;
+    letter-spacing: 3px;
+    margin-top: -4px;
+  }
+  .search {
+    flex: 1;
+    max-width: 520px;
+    height: 40px;
+    border: 2px solid #ff5b23;
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+  }
+  .search input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .search button {
+    width: 96px;
+    border: 0;
+    background: #ff5b23;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .search button:hover { background: #ec4a12; }
+  .user-actions { display: flex; gap: 12px; align-items: center; font-size: 13px; }
+  .btn-login {
+    background: #ff5b23;
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 4px;
+  }
+  .btn-reg { color: #666; }
+  .nav {
+    background: #fff;
+    border-bottom: 2px solid #ff5b23;
+  }
+  .nav .wrap { display: flex; gap: 36px; height: 46px; align-items: center; }
+  .nav a { font-size: 15px; color: #444; height: 46px; line-height: 46px; flex: 0 0 auto; white-space: nowrap; }
+  .nav a.active, .nav a:hover { color: #ff5b23; font-weight: 600; }
+  .hero {
+    margin-top: 20px;
+    background: linear-gradient(115deg, #ff6a2b 0%, #ff8a3d 48%, #ffb35c 100%);
+    border-radius: 8px;
+    padding: 30px 40px;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(255, 91, 35, .18);
+  }
+  .hero-cover {
+    width: 150px;
+    height: 200px;
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.28);
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+  .hero-info { flex: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.22);
+    border: 1px solid rgba(255,255,255,.5);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 30px; }
+  .hero .author { font-size: 13px; opacity: .9; margin-bottom: 14px; }
+  .hero .desc {
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 700px;
+    opacity: .95;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-btns { margin-top: 20px; display: flex; gap: 12px; }
+  .hero-btns button {
+    padding: 10px 26px;
+    border-radius: 4px;
+    border: 1px solid #fff;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .hero-btns .primary { background: #fff; color: #ff5b23; font-weight: 600; }
+  .hero-btns .ghost { background: transparent; color: #fff; }
+  .hero-btns button:hover { opacity: .88; }
+  .section { margin-top: 34px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e6e6e6;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    position: relative;
+    padding-left: 14px;
+  }
+  .section-title::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 4px; bottom: 4px;
+    width: 4px;
+    background: #ff5b23;
+    border-radius: 2px;
+  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter {
+    padding: 6px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 18px;
+    background: #fff;
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+  }
+  .filter:hover { border-color: #ff5b23; color: #ff5b23; }
+  .filter.active { background: #ff5b23; border-color: #ff5b23; color: #fff; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .book {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 7px;
+    cursor: pointer;
+    min-width: 0;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .book:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.13);
+    border-color: #ffd0bd;
+  }
+  .cover-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #eee;
+  }
+  .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover-box::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.12));
+  }
+  .hover-panel {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15,15,20,.15) 0%, rgba(15,15,20,.88) 45%, rgba(15,15,20,.96) 100%);
+    color: #fff;
+    padding: 8px 8px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .22s, transform .22s;
+  }
+  .book:hover .hover-panel { opacity: 1; transform: translateY(0); }
+  .hover-cat {
+    position: absolute;
+    top: 7px; left: 7px;
+    background: #ff5b23;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .hover-intro {
+    font-size: 10px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .hover-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(255,255,255,.25);
+  }
+  .read-count { color: #ffd08a; font-weight: 600; }
+  .book-name {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 7px 1px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .book:hover .book-name { color: #ff5b23; }
+  .book-author {
+    font-size: 11px;
+    color: #999;
+    margin: 0 1px 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .book-author .words { color: #bbb; }
+  .more {
+    display: block;
+    margin: 30px auto 50px;
+    padding: 12px 50px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #666;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .more:hover { border-color: #ff5b23; color: #ff5b23; }
+  .footer {
+    background: #303030;
+    color: #999;
+    text-align: center;
+    padding: 26px 0 34px;
+    font-size: 12px;
+    line-height: 2;
+  }
+  .toast {
+    position: fixed;
+    left: 50%; bottom: 40px;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(0,0,0,.8);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .intro-hint { display: none; font-size: 10px; color: #ff5b23; margin-top: 2px; }
+  @media (max-width: 1250px) {
+    .wrap { width: 96%; }
+    .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (max-width: 800px) {
+    /* 顶栏：隐藏冗长欢迎语，链接保持单行不换行 */
+    .topbar { height: 34px; }
+    .topbar .wrap { gap: 10px; }
+    .topbar-welcome { display: none; }
+    .topbar .wrap > span:last-child { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .header .wrap { gap: 14px; }
+    .user-actions { display: none; }
+    .nav .wrap { gap: 18px; overflow-x: auto; }
+    .hero { padding: 22px; gap: 18px; }
+    .hero-cover { width: 110px; height: 150px; }
+    .hero h1 { font-size: 22px; }
+    /* 手机端：封面默认不显示简介，点击书名/封面后展开 */
+    .hover-panel { pointer-events: none; justify-content: flex-start; padding: 26px 8px 7px; }
+    .book.show-intro .hover-panel { opacity: 1; transform: translateY(0); }
+    .book-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; min-height: 2.7em; }
+    .hover-intro { -webkit-line-clamp: 6; font-size: 11px; margin-top: 0; }
+    .intro-hint { display: block; }
+  }
+  /* 作者专区 */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: #faf8f6;
+    z-index: 200;
+    display: none;
+  }
+  .overlay.show { display: block; }
+  .auth-box {
+    width: 100%;
+    height: 100%;
+    background: #faf8f6;
+    overflow: hidden;
+    position: relative;
+  }
+  .back-link {
+    margin-top: 18px;
+    border: 0;
+    background: transparent;
+    color: #999;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .back-link:hover { color: #ff5b23; }
+  .login-view { width: 100%; height: 100%; display: flex; }
+  .login-side {
+    width: 40%;
+    background: linear-gradient(150deg, #ff6a2b, #ff9a4d);
+    color: #fff;
+    padding: 60px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .login-side h2 { font-size: 36px; margin: 0 0 18px; letter-spacing: 2px; }
+  .login-side p { font-size: 14px; line-height: 2.2; opacity: .92; margin: 0; }
+  .login-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+  }
+  .login-form { width: 100%; max-width: 340px; }
+  .login-form h3 { font-size: 22px; margin: 0 0 6px; }
+  .login-form > p { font-size: 12px; color: #999; margin: 0 0 26px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; color: #666; margin-bottom: 8px; }
+  .field input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: 0;
+  }
+  .field input:focus { border-color: #ff5b23; }
+  .primary-btn {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 4px;
+    background: #ff5b23;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .primary-btn:hover { background: #ec4a12; }
+  .login-tip { margin-top: 18px; font-size: 12px; color: #bbb; text-align: center; }
+  .login-hint { display: none; margin-top: 12px; font-size: 13px; color: #ff5b23; text-align: center; }
+  .login-hint.show { display: block; }
+  .workspace { width: 100%; height: 100%; display: none; flex-direction: column; }
+  .workspace.show { display: flex; }
+  .ws-head {
+    height: 76px;
+    flex-shrink: 0;
+    border-bottom: 1px solid #eee9e4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: #fff;
+  }
+  .ws-head .who { font-size: 17px; font-weight: 700; color: #ff5b23; }
+  .ws-head .who small { color: #aaa; font-weight: 400; margin-left: 10px; font-size: 13px; }
+  .ws-head .actions { display: flex; gap: 12px; }
+  .ws-head button {
+    background: #fff;
+    border: 1px solid #e5ddd6;
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+  }
+  .ws-head button:hover { border-color: #ff5b23; color: #ff5b23; }
+  .ws-tabs { display: flex; padding: 0 40px; border-bottom: 1px solid #eee9e4; flex-shrink: 0; background: #fff; }
+  .ws-tab {
+    padding: 18px 28px;
+    font-size: 15px;
+    color: #777;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .ws-tab.active { color: #ff5b23; border-bottom-color: #ff5b23; font-weight: 600; }
+  .ws-body { flex: 1; min-height: 0; overflow: hidden; padding: 28px 40px; }
+  .ws-pane { display: none; height: 100%; }
+  .ws-pane.active { display: block; }
+  .chat-layout {
+    display: flex;
+    height: 100%;
+    border: 1px solid #eee9e4;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .chat-list { width: 260px; flex-shrink: 0; border-right: 1px solid #eee9e4; background: #fdfbf9; overflow-y: auto; }
+  .chat-item { padding: 18px 20px; border-bottom: 1px solid #f1ece7; cursor: pointer; }
+  .chat-item.active { background: #fff5f0; border-left: 3px solid #ff5b23; padding-left: 17px; }
+  .chat-item b { display: block; font-size: 14px; margin-bottom: 7px; }
+  .chat-item span { display: block; font-size: 12px; color: #999; line-height: 1.5; }
+  .chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .chat-head { height: 56px; flex-shrink: 0; border-bottom: 1px solid #eee9e4; padding: 0 24px; line-height: 56px; font-size: 15px; font-weight: 600; }
+  .chat-msgs { flex: 1; overflow: auto; padding: 24px; background: #faf8f6; }
+  .msg { max-width: 74%; margin-bottom: 18px; }
+  .msg .who { font-size: 12px; color: #999; margin-bottom: 6px; }
+  .msg .bubble { padding: 12px 16px; border: 1px solid #eee9e4; border-radius: 8px; background: #fff; font-size: 14px; line-height: 1.7; word-break: break-all; }
+  .msg.me { margin-left: auto; }
+  .msg.me .bubble { background: #ff5b23; border-color: #ff5b23; color: #fff; }
+  .msg.me .who { text-align: right; }
+  .chat-input { flex-shrink: 0; border-top: 1px solid #eee9e4; padding: 16px 20px; display: flex; gap: 12px; background: #fff; }
+  .chat-input input { flex: 1; min-width: 0; height: 42px; border: 1px solid #e5ddd6; border-radius: 20px; padding: 0 18px; outline: 0; font-size: 14px; }
+  .chat-input input:focus { border-color: #ff5b23; }
+  .chat-input button { padding: 0 24px; border: 0; border-radius: 20px; background: #ff5b23; color: #fff; font-size: 14px; cursor: pointer; }
+  .chapter-layout { display: flex; height: 100%; border: 1px solid #eee9e4; border-radius: 8px; overflow: hidden; background: #fff; }
+  .chapter-tabs { width: 260px; flex-shrink: 0; border-right: 1px solid #eee9e4; background: #fdfbf9; overflow-y: auto; }
+  .chapter-tab { padding: 20px 22px; border-bottom: 1px solid #f1ece7; cursor: pointer; font-size: 15px; color: #555; }
+  .chapter-tab.active { background: #fff5f0; border-left: 3px solid #ff5b23; padding-left: 19px; color: #ff5b23; font-weight: 600; }
+  .chapter-detail { flex: 1; min-width: 0; overflow-y: auto; padding: 30px 36px; }
+  .lock-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    vertical-align: -2px;
+    color: #999;
+  }
+  .lock-icon.open { color: #ff5b23; }
+  .chapter-detail h4 { font-size: 20px; margin: 0 0 8px; }
+  .chapter-detail .meta { font-size: 13px; color: #aaa; margin-bottom: 24px; }
+  .ch-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .ch-row label { font-size: 12px; color: #666; white-space: nowrap; }
+  .ch-row input { flex: 1; min-width: 0; height: 34px; border: 1px solid #ddd; border-radius: 4px; padding: 0 10px; outline: 0; font-size: 13px; }
+  .ch-row input:focus { border-color: #ff5b23; }
+  .ch-row input.unlock-input { flex: none; min-width: 0; }
+  .kw-hint { color: #666; }
+  .kw-hint.before { color: #666; }
+  .ch-row button {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border: 1px solid #ff5b23;
+    border-radius: 4px;
+    background: #fff;
+    color: #ff5b23;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .ch-row button.solid { background: #ff5b23; color: #fff; }
+  .ch-content {
+    margin-top: 22px;
+    border-top: 1px dashed #eee9e4;
+    padding-top: 20px;
+    display: none;
+    font-size: 16px;
+    line-height: 2;
+    color: #333;
+  }
+  .ch-content.show { display: block; }
+  .ch-content p { margin: 0 0 1em; text-indent: 2em; }
+  .ch-content p:last-child { margin-bottom: 0; }
+  .ch-content .lock-tip { font-size: 12px; color: #bbb; }
+  .toast { z-index: 300; }
+  .ending-choices-title { font-size: 15px; font-weight: 600; color: #ff5b23; margin-bottom: 14px; }
+  .ending-choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border: 1px solid #ff5b23;
+    border-radius: 6px;
+    background: #fff;
+    color: #ff5b23;
+    font-size: 16px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .ending-choice:hover { background: #ff5b23; color: #fff; }
+  @media (max-width: 800px) {
+    .login-side { display: none; }
+    .ws-head, .ws-tabs { padding-left: 12px; padding-right: 12px; }
+    .ws-head .who small { display: none; }
+    .ws-head button { padding: 8px 12px; font-size: 12px; }
+    .ws-body { padding: 12px; }
+    .chat-list { width: 130px; }
+    /* 存稿：手机上章节列表改为横向，详情占满宽度，避免窄屏挤压 */
+    .chapter-layout { flex-direction: column; }
+    .chapter-tabs {
+      width: 100%;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      border-right: 0;
+      border-bottom: 1px solid #eee9e4;
+      flex-shrink: 0;
+    }
+    .chapter-tab {
+      flex: 0 0 auto;
+      padding: 12px 16px;
+      border-bottom: 0;
+      border-right: 1px solid #f1ece7;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    .chapter-tab.active {
+      border-left: 0;
+      border-bottom: 2px solid #ff5b23;
+      padding-left: 16px;
+    }
+    .chapter-detail { padding: 16px; }
+    .ch-row { flex-wrap: wrap; }
+    .ch-row label { flex-basis: 100%; }
+    .ch-row input.unlock-input { flex: 1 1 100px; width: auto !important; }
+    .ch-row button { flex: 0 0 auto; }
+  }
+</style>
+</head>
+<body data-page-node-id="jezLzn27BdXffPbAcY9aG2">
+
+<div data-page-node-id="dqZ4GGYej8kH7YwoGfag1I" class="topbar">
+  <div data-page-node-id="7IQ9LEjFrRetsDpQk0XQtr" class="wrap">
+    <span class="topbar-welcome" data-page-node-id="1emduBlLRb0a5yOnlzE5a7"><!--pnid:zWcXF08FGYsXSuAcV46B1I-->欢迎来到松花江文学 · 每天都有新故事</span>
+    <span data-page-node-id="l633h1dWEDtcF4cvNlyfKF"><a data-page-node-id="u3t4uinJcUHUUHLocA3oRc" href="#"><!--pnid:0jEX0rQfK4qXBfaCGwIE8c-->帮助中心</a><!--pnid:XbAjgtjTPLe6xuVlcngUQg--> ｜ <a data-page-node-id="7gdjuyl7zQRNsEU3hFw0fJ" href="#" id="authorZoneLink"><!--pnid:ELexPJjNZYKVZzU7lOccKF-->作者专区</a><!--pnid:olPDcNIo2YQC1Z6Fy9b6fi--> ｜ <a data-page-node-id="s0FpATTa4vTCh1qCOlLHh1" href="#"><!--pnid:WsrQ9o5NfrXc0XoXAqsk3y-->手机版</a></span>
+  </div>
+</div>
+
+<div data-page-node-id="gUYqpeme1A6EhGN9mFyJlL" class="header">
+  <div data-page-node-id="pgdpsVFnYXfexFylajjzvX" class="wrap">
+    <div data-page-node-id="YSwq6pfWMGQRBeMSRQJymN" class="logo"><!--pnid:8lJ62z05lNborTegqKiWmh-->松花江文学<small data-page-node-id="Uf5lnDFudgQQMl4K13r1oc"><!--pnid:D2XnmMfYLvRm9uJIObOa1c-->SONGHUA LITERATURE</small></div>
+  </div>
+</div>
+
+<div data-page-node-id="g8xWpdzij3IWCxYoR8PxFa" class="nav">
+  <div data-page-node-id="LKfiCgXy8sqzBvfzq3VO3e" class="wrap">
+    <a data-page-node-id="uzLPvgTMaK927Wj5ZAccL3" class="active" href="#"><!--pnid:qzp9IzXEP50dVxxYeRVFjH-->首页</a>
+    <a data-page-node-id="CB7rfTLX3Ryga10kF11y6p" href="#"><!--pnid:Yk9O6dQjDqcHm7P2OsOMqM-->排行榜</a>
+    <a data-page-node-id="9GwTePrlMdkZRPVwCMTBkV" href="#"><!--pnid:NcstGiXJHca6iIbpecMk0S-->分类</a>
+    <a data-page-node-id="rimIVAvj1yUrGYajCGloOY" href="#"><!--pnid:CjBItoSN9CccM0Nk3ueNQJ-->完本</a>
+    <a data-page-node-id="4PatH1fAOBlEU0RZt0ZvES" href="#"><!--pnid:nuEBmxoDMVc7Js2v30uwla-->免费</a>
+    <a data-page-node-id="90bTPYQgJQawVf69NMVTiQ" href="#"><!--pnid:F69F0meg6IZXbZHxCDj6y9-->新书</a>
+    <a data-page-node-id="m3haaBVLCAxN8dano1N28A" href="#"><!--pnid:I0zE2aX1EzJ8fwP4UElYGK-->出版</a>
+    <a data-page-node-id="bH0WLsncpsHqAkP9t9MOdD" href="#"><!--pnid:u1NCrP1pSAQb3BgB59skVW-->游戏</a>
+  </div>
+</div>
+
+<div data-page-node-id="BlL8lwSRbuhKGu5HLmpaO3" class="wrap">
+  <div data-page-node-id="eAsqNtx60G0KIJeTDUmQCU" class="hero">
+    <img data-page-node-id="mLYhoxeJInzl9AqFyAQ5FR" alt="推荐封面" class="hero-cover" id="heroCover">
+    <div data-page-node-id="6ZMilE9eck71lckJS6eYXM" class="hero-info">
+      <span data-page-node-id="S3wsybT2nZzncZR8BLyOdI" class="hero-tag"><!--pnid:nThspAHmjaeKMNDMfuFLx1-->本周强推 · 编辑推荐</span>
+      <h1 data-page-node-id="vQgQ30BPe9Zp8XVNKmPTfR" id="heroTitle"><!--pnid:IDKdX3J9mIxTMz34O6mcrf-->书名</h1>
+      <div data-page-node-id="Bmg7NPUapLQi3yBxZjyDEY" class="author" id="heroAuthor"><!--pnid:KrTOJnQVxeRaYNOglaotYl-->作者</div>
+      <div data-page-node-id="l8NvTOuVQQWd9UrnoUMpjz" class="desc" id="heroDesc"><!--pnid:w7KdMRaWhS2O1KiZbb4649-->简介</div>
+      <div data-page-node-id="3SJaW2LmNjQ7r9xIHhCzoO" class="hero-btns">
+        <button data-page-node-id="FAWS69ZVBrz1pnpida29Kx" class="primary"><!--pnid:waW7H7iNRjskdrp9RxEnGA-->立即阅读</button>
+        <button data-page-node-id="8gZjx5YUZNsMDgC9Nc9p8C" class="ghost" onclick="toast('已加入书架）')"><!--pnid:LE8nkpH0Qy9pD5lN5PFW71-->加入书架</button>
+      </div>
+    </div>
+  </div>
+
+  <div data-page-node-id="GuGAKjtUHNeGlLXhdjRjQs" class="section">
+    <div data-page-node-id="hKhZ7u1c8k3AeRfPSCRLWz" class="section-head">
+      <div data-page-node-id="UyLBX8s5uUaCjZgcPOT8zf" class="section-title"><!--pnid:wL4Sw4t9HCWiBZ3iREsJwC-->热门精选</div>
+      <div data-page-node-id="aqu1Bktf2oj16BXytK3z8K" class="filters" id="filters"></div>
+    </div>
+    <div data-page-node-id="dLlCH9uevIT4rOOOS0vUeX" class="grid" id="grid"></div>
+  </div>
+
+</div>
+
+<div data-page-node-id="Ad3MsR0gWfNABsG9zXh2yK" class="overlay" id="authorOverlay">
+  <div data-page-node-id="f6J4z5GqpVpelRiyI64k7n" class="auth-box">
+    <div data-page-node-id="F0vnprcS0fXW3ru7XeFJZ5" class="login-view" id="loginView">
+      <div data-page-node-id="ojSniJQRhyTbnMBz8MLNY8" class="login-side">
+        <h2 data-page-node-id="oYJxjbg5zF3HqpcSDvlr7j"><!--pnid:3QmuoAUEWKbk8n42JsjXcw-->作者专区</h2>
+        <p data-page-node-id="qmGykQo4tlBmP3rYqiNREN"><!--pnid:6ebYFYbKDveO7ZYHnKD9fb-->写作者自己的小天地。<br data-page-node-id="abqUyGrK7kEHoiLju7Oss1"><!--pnid:abEaqZlPvdcK1qgD4Mz0m3-->查看站短、管理存稿，<br data-page-node-id="C6opkUscZVN5lZqhKpA9IQ"><!--pnid:VpRETfoS25ITh3NtGW8psL-->把每一个故事都好好收好。</p>
+        <p data-page-node-id="9NPF26nBSSWLadSiPjPlRW" style="margin-top:28px"><!--pnid:4C9XCp00cqKsodFLQD4ku4-->松花江文学 · 作者中心</p>
+      </div>
+      <div data-page-node-id="XzTv4x5WTu5XpzsAz5tSIr" class="login-main">
+        <div data-page-node-id="wi5DN2OEI0pLBoXybmHzSq" class="login-form">
+          <h3 data-page-node-id="83TCV06hk7ODJTLxgU4hWZ"><!--pnid:KHtTgFFMKr2OoBFGtQth0F-->登录作者专区</h3>
+          <p data-page-node-id="IyFCpL7PG0ZWawmKJZkeO8"><!--pnid:F8SPgPQS2qLqa2JUQoa0wo-->请使用作者笔名和密码登录</p>
+          <div data-page-node-id="da5HfVfIi0mCzqvsOssKNI" class="field">
+            <label data-page-node-id="2qCVG7aAivZ5O46L7Cff6K" for="penName"><!--pnid:ScRSm4t6jsViLSazGfMXIy-->笔名</label>
+            <input data-page-node-id="LP0uwOmRVcNhnxwsjS4wjg" autocomplete="off" id="penName" placeholder="请输入笔名" type="text">
+          </div>
+          <div data-page-node-id="EP7aIczny1zGzPGrIZPCFf" class="field">
+            <label data-page-node-id="kbZSWl3fKGw9fYldluc12h" for="penPass"><!--pnid:X9uTkhHG7H73FXPxQcEdkH-->密码</label>
+            <input data-page-node-id="BYrKkANsGI6eU8SVnrcJJI" id="penPass" placeholder="请输入密码" type="password">
+          </div>
+          <button data-page-node-id="vUFm4H03yZrpks0TfXgS00" class="primary-btn" id="loginBtn"><!--pnid:9laStv4nrHV8pF3jWsBCUF-->登录</button>
+          <div data-page-node-id="gLwOzEX5aPJivW0aKHzm9n" class="login-hint" id="loginHint"><!--pnid:wMwHbqwgfPAY2GUZsiPMWa-->我最喜欢的女主角的生日</div>
+          <button data-page-node-id="cwkvy4QqP6iJ3oZp8hpygY" class="back-link" id="authBackLogin"><!--pnid:T5TF0k1Jo50iI2jBeMZLSg-->← 返回首页</button>
+        </div>
+      </div>
+    </div>
+
+    <div data-page-node-id="QkDUeHgILquKmzdnUAupGx" class="workspace" id="workspace">
+      <div data-page-node-id="CscSMajqszS2gk14LOTs2m" class="ws-head">
+        <div data-page-node-id="fKR7sp4tk4AnhqqtwedOAp" class="who"><!--pnid:p54jboA0q4Nz85BZ303oLw-->作者专区 <small data-page-node-id="mcIJgHPQ8XhQY7wqvzaPjX"><!--pnid:rmsQ4lZuXaT3jO4XxSdk6y-->欢迎回来，盈盈如月</small></div>
+        <div data-page-node-id="glG3cUZwgQuDCe2IEg3hsh" class="actions">
+          <button data-page-node-id="WWhwCfkfIPbFHt0XsffHdW" id="authBack"><!--pnid:xR00U6TFwJcTlf4Xc27P1W-->返回首页</button>
+          <button data-page-node-id="AHKUvDX0jrHUlYUE6CBX8X" id="authLogout"><!--pnid:QbMlTwW35m8zYl9QIRUayr-->退出登录</button>
+        </div>
+      </div>
+      <div data-page-node-id="mAncGiZlUASJ6Yf2EtLfXY" class="ws-tabs">
+        <div data-page-node-id="56by3SgNVFCOoBRuRlVOeC" class="ws-tab active" data-pane="chatPane"><!--pnid:OmR45K1NTlHBqGCPhII5Fc-->站短</div>
+        <div data-page-node-id="f3TrByOOSdDitKofBp0m1b" class="ws-tab" data-pane="chapterPane"><!--pnid:SdREFqY0Mr3ovQuCp7c08r-->存稿</div>
+      </div>
+      <div data-page-node-id="WprYnz8psfT3oUpCX0IlXE" class="ws-body">
+        <div data-page-node-id="4TgLr4k7XthrjdABaotMse" class="ws-pane active" id="chatPane">
+          <div data-page-node-id="d6Vg574v6IDhfYpVTmKP1r" class="chat-layout">
+            <div data-page-node-id="paSmF5HyEUcPeHOuAdTSEx" class="chat-list" id="chatList"></div>
+            <div data-page-node-id="2ybmFEEj3NVvhd3jGh9JQq" class="chat-main">
+              <div data-page-node-id="okPr9gpWxt2k8F29ai6l4F" class="chat-head" id="chatTitle"></div>
+              <div data-page-node-id="0s39MTkmFN8UNFlKpxjvaj" class="chat-msgs" id="chatMsgs"></div>
+              <div data-page-node-id="8cdEnPzEn4WYE157enytJT" class="chat-input">
+                <input data-page-node-id="hcr5pcvCMqJmEt9JZDPBJG" id="chatInput" placeholder="说点什么吧…" type="text">
+                <button data-page-node-id="ARfhYmuUn2GMX3qwTyOcoY" id="chatSend"><!--pnid:RfjBe7PZdF9LsWLdFHG0Lg-->发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-page-node-id="ibJOZwB0P03Ex5ZGQVTTwb" class="ws-pane" id="chapterPane">
+          <div data-page-node-id="ZYoj1iBWXj7OJovrPZw0Ue" class="chapter-layout">
+            <div data-page-node-id="WMuloWq7yfQbVPixVuqeYY" class="chapter-tabs" id="chapterTabs"></div>
+            <div data-page-node-id="Yp02lDDmy5hC2V0dUJx2jM" class="chapter-detail" id="chapterDetail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<div data-page-node-id="VcwyceHXnpIWqdJiU9V3HG" class="footer"><!--pnid:QX9b88e0BuEHPySoJNywjH-->
+  松花江文学 · 本页面为界面演示，书名、作者、简介与封面均为虚构示例<br data-page-node-id="wLKXI5OlFa9qkD7K3RZx9s"><!--pnid:kSOjRQTDu2SVU9H8YT1mYk-->
+  仅供学习交流使用，不涉及任何真实作品与商业用途
+</div>
+
+<div data-page-node-id="aIafEe19WwoxlNu44d0kOC" class="toast" id="toast"></div>
+
+<script data-page-node-id="cnJfhVU9SavHhrqq5s7Jyg" data-pnid-children="HXsfW0DVXFaNKNE41Atgai">
+const palette = [
+  ["#1b3a6b", "#4b8bd1"], ["#5a1f2b", "#c94b5b"], ["#143d34", "#3b9c7d"],
+  ["#3d2359", "#8c62c9"], ["#5c3a10", "#d99a3c"], ["#1d3c4c", "#4f97b3"],
+  ["#4a1230", "#b4457c"], ["#263a1b", "#79a94b"], ["#3a1e1e", "#a85c4a"],
+  ["#17273f", "#5276a8"], ["#4b2a05", "#c47a24"], ["#24245c", "#6a6ac4"]
+];
+
+const books = [
+  { title:"轨道尽头的灯塔", author:"寒鸦渡口", cat:"科幻", words:"312.6万字", reads:"4823.7万", colors:palette[0], intro:"人类最后一支远征舰队穿越虫洞，抵达一颗被巨型环带包裹的流浪行星。这里没有黑夜，只有永不停歇的星轨与沉睡的远古机器。" },
+  { title:"废铁堆里的春天", author:"半瓶汽水", cat:"都市", words:"186.2万字", reads:"2311.4万", colors:palette[1], intro:"末世十年，别人抢物资，我专捡没人要的破烂。直到某天，我从一堆废铁里翻出了一台还能启动的时光机。" },
+  { title:"断剑撑晴天", author:"折枝老人", cat:"仙侠", words:"528.9万字", reads:"6742.1万", colors:palette[2], intro:"宗门小弟子意外获得一柄断剑，剑中藏着一位上古剑修的残魂。从此，三界剑道，因他一人而重排座次。" },
+  { title:"长夜守灯人", author:"土拨鼠", cat:"玄幻", words:"407.3万字", reads:"5196.8万", colors:palette[3], intro:"黑潮降临之夜，城中一盏灯亮了千年不灭。少年守灯人翻开族谱，才发现自己的姓氏，是这个世界最后的封印。" },
+  { title:"电梯里的契约", author:"茉莉奶绿", cat:"现言", words:"98.5万字", reads:"1874.2万", colors:palette[4], intro:"一纸契约，她成了人人艳羡的顾太太。三年后她甩出离婚协议转身离开，却不知道那位冷面总裁，早已把她宠上了天。" },
+  { title:"海沟第七层", author:"铁皮海豚", cat:"科幻", words:"215.7万字", reads:"2963.5万", colors:palette[5], intro:"全球联合建造的深海空间站突然失联，七名船员在万米之下发现了一座不属于人类的城市，以及一封写给三百年后的信。" },
+  { title:"朱门女晋级", author:"青瓷碎片", cat:"古言", words:"344.1万字", reads:"4108.9万", colors:palette[6], intro:"她本是罪臣之女，却以一袭红衣入朝堂，从不起眼的女官走到权倾朝野。所有人都以为她要复仇，只有她知道自己在等一个人。" },
+  { title:"荣府兴亡录（红楼同人）", author:"盈盈如月", cat:"古言", words:"276.4万字", reads:"3587.6万", colors:palette[7], intro:"重生归来，黛玉还未踏上前往贾府的小船。父亲林如海还健在，自己的身体也比前一世康健。试看她如何在大厦将倾的荣府拯救十二钗姐妹。" },
+  { title:"雨夜寄存处", author:"三点钟", cat:"悬疑", words:"163.8万字", reads:"2240.3万", colors:palette[8], intro:"高速公路尽头有家客栈，只在暴雨夜出现。住进来的客人，第二天总会少一个。而我，是唯一活着离开过的人。" },
+  { title:"夜市炒饭王", author:"烟火小贩", cat:"都市", words:"389.2万字", reads:"4521.7万", colors:palette[9], intro:"被裁员那天，我在夜市支了个小摊卖炒饭。没想到调味用的那勺老抽，竟引来了全世界最顶级的美食猎人。" },
+  { title:"天裂之后我拔剑", author:"雪落无声", cat:"仙侠", words:"612.5万字", reads:"7893.4万", colors:palette[10], intro:"他资质平庸，被赶出宗门那年，天穹裂开一道万丈剑痕。有人告诉他：这世上最强的剑，从来不在剑谱里。" },
+  { title:"全球强制登录", author:"零号座位", cat:"科幻", words:"148.9万字", reads:"2055.1万", colors:palette[11], intro:"全人类被强制拉入一款生存游戏，死亡即真实死亡。别人都在拼命刷副本，而我，发现了游戏管理员的后台入口。" },
+  { title:"装失忆的第三个月", author:"橘子汽水", cat:"现言", words:"76.3万字", reads:"1320.6万", colors:palette[4], intro:"她假装失忆赖上了隔壁的医生先生，只为查清三年前那场大火。可这个男人看她的眼神，分明藏着更深的秘密。" },
+  { title:"王爷今天又摸鱼", author:"醉卧东篱", cat:"历史", words:"456.7万字", reads:"5612.9万", colors:palette[1], intro:"穿成最不受宠的闲散王爷，他每天遛鸟喝茶晒太阳。直到北境八百里加急，满朝文武才发现：这位王爷，竟是天下第一谋士。" },
+  { title:"一纸废符镇九州", author:"画符的小黄", cat:"玄幻", words:"298.4万字", reads:"3402.8万", colors:palette[2], intro:"别人画符靠天赋，我画符靠复制。一张废符在我手里能变成禁术，从此九州大地，人人见我都要喊一声祖师爷。" },
+  { title:"零点来电", author:"无声电波", cat:"悬疑", words:"112.6万字", reads:"1789.5万", colors:palette[8], intro:"每晚零点，有个听众会打进电话，讲述一个尚未发生的谋杀案。第二次，他讲的案子真的发生了。第三次，他说的是我的名字。" },
+  { title:"腌菜娘子", author:"米粒大", cat:"古言", words:"207.8万字", reads:"2764.3万", colors:palette[7], intro:"穿成吃不饱的农家孤女，她靠一坛腌菜起家，三年后开了京城最大的酒楼。而当年欺她的人，如今排着队求她赏一口饭。" },
+  { title:"废车场里的驾驶员", author:"铁锈少年", cat:"科幻", words:"365.1万字", reads:"3987.2万", colors:palette[0], intro:"少年从废车场捡回一台报废机甲，唤醒后发现里面住着一个百年前的王牌驾驶员。地球的未来，从这一老一少的合作开始。" },
+  { title:"十里亭前一剑", author:"雪满弓刀", cat:"仙侠", words:"483.6万字", reads:"6021.4万", colors:palette[3], intro:"十里长亭，他一人一剑挡住十万大军。没人知道，这个看起来弱不禁风的年轻人，就是传说中消失了三百年的剑神。" },
+  { title:"回到九八卖冰棍", author:"旧风扇", cat:"都市", words:"254.9万字", reads:"3311.6万", colors:palette[10], intro:"重回1998年，十八岁的他攥着仅有的二十块钱，在小学门口支起了冰棍箱。三十年后，他的名字写进了世界首富榜。" },
+  { title:"妖怪客栈老板娘", author:"山海小馆", cat:"玄幻", words:"187.3万字", reads:"2488.7万", colors:palette[6], intro:"我在妖怪聚居的街区开了家客栈，规矩只有一条：不许在店里现出原形。可昨晚，一条真龙变成了我的房客。" },
+  { title:"奖杯与戒指", author:"柠檬气泡", cat:"现言", words:"143.2万字", reads:"2116.8万", colors:palette[5], intro:"隐婚三年，她一直是他背后的影子。拿到影后奖杯那晚，她当着全国观众的面摘下戒指：这段婚姻，该结束了。" },
+  { title:"群里有神仙", author:"墨色烟", cat:"仙侠", words:"521.4万字", reads:"6512.3万", colors:palette[2], intro:"某天，他被拉进一个名为'修真者交流群'的聊天群。群里的人都在讨论渡劫和炼丹，他以为这只是个角色扮演群——直到雷真的劈了下来。" },
+  { title:"坠落的地块", author:"碎镜子", cat:"科幻", words:"196.7万字", reads:"2635.9万", colors:palette[11], intro:"末世降临后，人类发现世界像被打碎的拼图，每天都有新的地块从虚空坠落。而拼图的边缘，站满了等待入侵的异族。" },
+  { title:"锦衣卫小旗役", author:"墨白纸", cat:"历史", words:"338.5万字", reads:"4120.6万", colors:palette[9], intro:"他是大明锦衣卫里最不起眼的小旗役，却总能在皇帝发现之前解决所有麻烦。百年之后，史官称他为'影子阁老'。" },
+  { title:"地下收容所", author:"夜行猫", cat:"悬疑", words:"171.2万字", reads:"2289.4万", colors:palette[1], intro:"城市地下有座收容所，关押着违背契约的妖怪。作为新来的看守，我的第一份工作是给一只千年狐妖喂夜宵。" },
+  { title:"程序员生存指南", author:"盈盈如月", cat:"都市", words:"52.8万字", reads:"1896.2万", colors:palette[5], intro:"一个普通程序员在 AI 浪潮里保住饭碗的实战笔记：从需求评审到上线背锅，从凌晨三点的告警到不被替代的思维方式。写给所有在键盘上讨生活的人。" }
+];
+
+function splitTitle(t) {
+  if (t.length <= 5) return [t];
+  if (t.length <= 10) {
+    const n = Math.ceil(t.length / 2);
+    return [t.slice(0, n), t.slice(n)];
+  }
+  const n = Math.ceil(t.length / 3);
+  return [t.slice(0, n), t.slice(n, n * 2), t.slice(n * 2)];
+}
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function makeCover(book) {
+  const [c1, c2] = book.colors;
+  const lines = splitTitle(book.title);
+  const size = lines.length === 1 ? 40 : (lines.length === 2 ? 32 : 26);
+  const startY = 300 - (lines.length - 1) * size / 2 - (lines.length - 1) * 10;
+  const text = lines.map((l, i) =>
+    `<text x="150" y="${startY + i * (size + 10)}" font-size="${size}" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" letter-spacing="2">${esc(l)}</text>`
+  ).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="300" height="400" fill="url(#g)"/>
+    <circle cx="248" cy="72" r="58" fill="#ffffff" opacity="0.10"/>
+    <circle cx="40" cy="170" r="30" fill="#ffffff" opacity="0.07"/>
+    <path d="M0 300 L75 205 L135 275 L195 190 L300 310 L300 400 L0 400 Z" fill="#000000" opacity="0.16"/>
+    <path d="M0 340 L90 255 L160 325 L230 245 L300 330 L300 400 L0 400 Z" fill="#000000" opacity="0.13"/>
+    <rect x="16" y="16" width="268" height="368" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+    <line x1="60" y1="335" x2="240" y2="335" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+    ${text}
+    <text x="150" y="360" font-size="15" fill="#ffffff" fill-opacity="0.85" text-anchor="middle" font-family="Microsoft YaHei, sans-serif">${esc(book.author)} · 著</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+let currentCat = "全部";
+let shown = books.slice();
+
+function renderFilters() {
+  const cats = ["全部", ...new Set(books.map(b => b.cat))];
+  filters.innerHTML = cats.map(c =>
+    `<button class="filter ${c === currentCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+  ).join("");
+  filters.querySelectorAll(".filter").forEach(btn => {
+    btn.onclick = () => {
+      currentCat = btn.dataset.cat;
+      const pool = currentCat === "全部" ? books : books.filter(b => b.cat === currentCat);
+      shown = pool.slice();
+      renderFilters();
+      renderBooks();
+    };
+  });
+}
+
+function renderBooks() {
+  if (!shown.length) {
+    grid.innerHTML = '<p style="grid-column:1/-1;color:#999;text-align:center;padding:40px">没有找到相关作品，换个分类试试吧</p>';
+    return;
+  }
+  grid.innerHTML = shown.map(b => `
+    <div class="book" data-title="${esc(b.title)}">
+      <div class="cover-box">
+        <img src="${makeCover(b)}" alt="${esc(b.title)}封面">
+        <div class="hover-panel">
+          <span class="hover-cat">${b.cat}</span>
+          <div class="hover-intro">${esc(b.intro)}</div>
+          <div class="hover-stats">
+            <span class="read-count">阅读 ${b.reads}</span>
+            <span>${b.words}</span>
+          </div>
+        </div>
+      </div>
+      <div class="book-name">${esc(b.title)}</div>
+      <div class="book-author"><span>${esc(b.author)}</span><span class="words">${b.cat}</span></div>
+      <span class="intro-hint">点击看简介</span>
+    </div>
+  `).join("");
+  // 手机端：点击书封/书名切换简介展开（再次点击或点别处收起）
+  grid.querySelectorAll(".book").forEach(function (book) {
+    book.addEventListener("click", function (e) {
+      if (window.matchMedia("(max-width: 800px)").matches) {
+        var willOpen = !book.classList.contains("show-intro");
+        grid.querySelectorAll(".book.show-intro").forEach(function (b) { b.classList.remove("show-intro"); });
+        if (willOpen) book.classList.add("show-intro");
+      }
+    });
+  });
+}
+
+const heroBook = books[10];
+document.getElementById("heroCover").src = makeCover(heroBook);
+document.getElementById("heroTitle").textContent = heroBook.title;
+document.getElementById("heroAuthor").textContent = heroBook.author + " · " + heroBook.words + " · " + heroBook.cat;
+document.getElementById("heroDesc").textContent = heroBook.intro;
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+renderFilters();
+renderBooks();
+
+/* ===== 作者专区 ===== */
+const authorAccount = { name: "盈盈如月", password: "17170212" };
+let authorLoggedIn = false;
+let loginFailCount = 0;
+let currentChat = "editor";
+let currentChapter = 0;
+
+const chatThreads = {
+  editor: {
+    name: "编辑-长河",
+    messages: [
+      { from: "them", time: "三个月前 10:14", text: "这周至少得交六章，断更一天评论就掉一截。" },
+      { from: "me", time: "三个月前 10:30", text: "这章我在反复改，想把这个转折写扎实，再给我两天。" },
+      { from: "them", time: "三个月前 10:32", text: "理解，但更新节奏不能断。哪怕先发半章也行。" },
+      { from: "them", time: "上个月 14:05", text: "新书数据比较一般，下个月冲榜，麻烦这周把存稿攒到三十万字。" },
+      { from: "me", time: "上个月 14:20", text: "收到，我尽量把节奏提上来。" },
+      { from: "them", time: "今天 09:18", text: "作者你好，站点现在推 AI 辅助创作工具了，用 AI 生成大纲和场景描写，一天能顶过去三天。" },
+      { from: "me", time: "今天 09:26", text: "编辑，我不太想用。把我写的东西喂给 AI，等于把我的心血拿去训练它的模型。" },
+      { from: "them", time: "今天 09:28", text: "平台有合规约定的，素材不会外流。你先试用一下，读者可等不起。" },
+      { from: "me", time: "今天 09:33", text: "我理解催稿，也愿意赶进度，但这件事我还是想自己写。" }
+    ]
+  },
+  amo: {
+    name: "阿默",
+    messages: [
+      { from: "them", time: "去年 11:03", text: "盈盈老师，我写了七年小说，也该认输了。AI 短剧现在火得离谱，我转去做短剧编剧了。" },
+      { from: "me", time: "去年 11:10", text: "阿默老师，你那部长篇我都追完了，真舍得放下？" },
+      { from: "them", time: "去年 11:12", text: "舍得也得吃饭。短剧来钱快，团队一天能出三集，小说这边的流量全被吸走了。" },
+      { from: "me", time: "今天 10:07", text: "可我最近看短剧，总感觉有些画面和设定像是从别的小说里扒出来的。融图、洗稿这种版权问题你怎么看？" },
+      { from: "them", time: "今天 10:14", text: "说实话，圈里都在抢速度，很多素材是从公开图里融的。真要较真，谁都别想开机。" },
+      { from: "me", time: "今天 10:20", text: "速度不能当借口吧。创作者的图、设定、人设，总得有个边界。" }
+    ]
+  },
+  daodao: {
+    name: "叨叨",
+    messages: [
+      { from: "them", time: "前天 19:40", text: "盈盈老师，我今年才开始写，本来还能靠每天写文混个温饱，现在真的撑不下去了。" },
+      { from: "me", time: "前天 19:42", text: "怎么了？你的更新我一直有看。" },
+      { from: "them", time: "前天 19:45", text: "我腿有残疾，家里也没什么收入。现在 AI 文一抓一大把，读者都被分走了，我这本书连全勤都拿不到。" },
+      { from: "me", time: "前天 19:50", text: "你写得很好，别急着否定自己。" },
+      { from: "them", time: "前天 19:56", text: "好有什么用呢，推荐位都给了批量产出的号。我每天写六个小时，挣的钱还不够买药。" },
+      { from: "me", time: "前天 20:01", text: "我会帮你转发，也帮你问问编辑有没有推荐机会。" },
+      { from: "them", time: "前天 20:03", text: "谢谢盈盈老师~我只是……真的不想因为写不动就消失。" }
+    ]
+  }
+};
+
+const draftChapters = [
+  {
+    title: "第一章 不可战胜的",
+    lockedTitle: "第一章",
+    words: "约890字",
+    prompt: "那首诗：",
+    hintBefore: "",
+    hintAfter: "",
+    password: "Invictus",
+    unlocked: false,
+    content: [
+      "睡美人站在城堡的阳台上，俯瞰着她的王国，四月的风混杂着蜂蜜面包的香气吹来，撩起她金色的长发。",
+      "一阵乐声从她身后响起，那是《皇家礼赞》的曲调，歌颂着她登基以来的丰功伟业。可音乐响起的地方并没有演奏的乐师，有的只是一团飘忽不定的白雾。",
+      "“又是那龙弄出来的？”睡美人头也没回的问道。",
+      "“是的，陛下。”侍女恭敬地回答。",
+      "乐曲中突然飘过一个不和谐的音符，转而又被匆匆忙忙的演奏掩盖了过去。",
+      "睡美人微微蹙眉，“比起皇家乐队还差得远啊。”",
+      "“我这就让乐队再教它演奏一遍。”侍女欠身，带着那一小团白色的雾气退了出去。",
+      "在睡美人登基的那一天，她的三位仙女教母都曾送上祝福。",
+      "“我祝福她的王国有永远吃不完的粮食。”蓝天仙子说道。",
+      "她挥起魔杖，于是田野中的麦子翻了三翻，麦穗上的果实一个个晶莹饱满，整个田野仿佛都被撒上了璀璨的黄金。",
+      "“我祝福她的子民从此没有病痛。”翡翠仙子挥挥魔杖，欢快地说着。",
+      "魔杖仙尘飘洒在王国的每一处角落，哭泣的孩子露出了笑容，久病的老人走下了床铺，就连那些因战争而失去了手臂或腿的士兵都重新长出了完好的身体。",
+      "花拉仙子清清嗓子出列，“我祝福她的王国……”",
+      "话还没说完，天空突然响起了巨雷，一个熟悉的声音骤然响起：“睡美人，睡美人，这是我送你的礼物！”",
+      "“是玛琳菲森！”花拉仙子喊道，“那个邪恶的女巫！”",
+      "话音刚落，一团紫色的东西从天而降，正落在她脑袋上，把她宽大的帽子都砸歪了。",
+      "大殿上的众人一阵惊呼，花拉仙子慌忙整理着帽子，一个毛茸茸的东西顺势爬上了她的手臂。",
+      "“是龙！”翡翠仙子叫了起来，“花拉，你头上有一头龙。”",
+      "花拉仙子赶忙把那东西取下来看，只见那是一头毛茸茸的小龙，像是刚出生的样子，大大的眼睛里闪烁着懵懂的光。",
+      "花拉仙子抖着手臂，想把那龙从身上甩开。那小家伙嬉笑着，自己张开了翅膀，费力地飞了起来。",
+      "它笨拙地飞到了睡美人面前，伸出了小爪子，刹那间就变出了一大捧粉色的玫瑰。",
+      "“这是送我的吗？”睡美人疑惑地看着她，在她的记忆中，玛琳菲森想来不怀好意，送这么一条幼龙到她身边到底是何用意？",
+      "花拉现在明显也是同样的想法。她扶正了帽子，对着睡美人和小龙赐下了她的祝福：“我祝福我们至高无上的殿下永远不会被这龙伤害。”"
+    ]
+  },
+  {
+    title: "第二章 命运",
+    lockedTitle: "第二章",
+    words: "约845字",
+    prompt: "那首曲：",
+    hintBefore: "",
+    hintAfter: "Symphony",
+    password: "Fate",
+    unlocked: false,
+    content: [
+      "日子一天一天的过去，这条小龙却并没有做出什么害人的举动。它反而给这王国带来了诸多好处。",
+      "它轻轻一吹，不需要农人弯腰种田，麦子便就会自己种到田野里。",
+      "它小手一挥，不需要面包师揉面烘焙，面粉就会自己变成面包。",
+      "城堡上多了几个阁楼，没有用到建筑师和工人，那是小龙一夜间造好送给睡美人女王的。",
+      "而《皇家礼赞》的曲子，前一天还是磕磕绊绊，跟着乐师学习了一晚，第二天小龙便能变出一团白色的魔法雾气，演奏出需要一整个乐队演奏的乐曲了。",
+      "再也不需要钢琴师、小提琴手和小号手了。睡美人女王想着，心里说不出是开心还是失落。",
+      "“到了去看望仙女教母们的时候了。”睡美人轻叹一声，换回了村姑的服饰，提着装满了面包、烤肉和水果的篮子走出了城堡。",
+      "城中的景象使她无比经验，往常热闹的街巷如今空无一人，琳琅的的店铺如今关了大半。",
+      "睡美人走到一个尚且开着的裁缝铺里，问道：“老板，近来生意不好吗？”",
+      "老裁缝从半睡半醒中惊起，擦擦嘴边淌下的口水，答道：“有了那条龙，每个人都能自己在家做出漂亮的衣服，还需要裁缝做什么呢？”",
+      "睡美人皱眉，又走向了一家小餐馆，里面的厨师给了她相似的答复：“那条龙让所有人做出的食物都一样美味，我这个厨师算是彻底没用咯！”",
+      "睡美人走向乡村，田野上没有农人在劳作，麦子自己长得茂盛。",
+      "睡美人走向森林，没遇上一个猎人，只有布谷鸟低声吟唱。",
+      "睡美人来到森林小屋，仙女教母们横七竖八地躺在床上，嘴里嚼着面包，手中拿着果酒，像是昏睡了很久。",
+      "面包渣洒落在地上，那条龙不知从哪里飞过，地上又变得整洁一新。",
+      "“醒醒，”睡美人推搡着蓝天仙子，“蓝天教母，你快醒醒。”",
+      "“是你啊，我的宝贝。”蓝天仙子揉揉眼睛，语气平静。",
+      "睡美人惊讶的发现，她原本有些肥胖的身体变得更加臃肿了。",
+      "“你们这是睡了几天了？”睡美人问道。",
+      "“也就……也就自从那条龙来帮我们洗衣做饭以来吧。”翡翠仙子打着哈欠说道。",
+      "“快起来！”睡美人有些着急，“你们再这样睡下去，王国怎么办？王国还在等你们保佑。”",
+      "“王国？”花拉仙子砸吧着嘴，眼皮也懒得抬一下，“王国好着呢，那条龙解决了所有事情。”"
+    ]
+  },
+  {
+    title: "第三章 暴风雨",
+    lockedTitle: "第三章",
+    words: "约517字",
+    prompt: "那幅画：",
+    hintBefore: "The",
+    hintAfter: "",
+    password: "Storm",
+    unlocked: false,
+    content: [
+      "可就在此时，一阵狂风暴雨突然袭来。",
+      "狂风掀飞了森林小屋的屋顶和四壁，那是那条龙重新建造过的，很漂亮——布满了鲜花，但却一点也不结实。",
+      "暴雨吞噬着森林，水流匆匆而下。仙女们从梦中惊醒，想要飞到空中，可她们的法力再也拖不起她们沉重的身体。",
+      "她们在水中拼命呼救，龙飞了过来，却只驼起了睡美人。",
+      "睡美人这才发现，数年过去，当时的那条小龙如今已然长成了一条巨龙，硕大的翅膀遮蔽住了半边天空，虬实的肌肉刚劲有力，紫色的鳞片在暴风雨下仍然泛着漂亮的光泽。",
+      "睡美人在空中看着她的王国，连同城堡的阁楼在内，被巨龙翻盖过的房屋都被吹得七零八散，许多人在睡梦中仍未醒来，也有人醒来却因早已没有力气而无法迈开腿奔跑。",
+      "人们不记得如何躲避灾难，不记得如何疏通河道，就连负责此事的内阁大臣们都早已忘记了如何应对天灾。",
+      "“这就是你的目的？”睡美人忽然想明白了，她痛苦地说道。",
+      "“你不需要那些愚蠢又懒惰的人了，我亲爱的陛下，你需要的只有我。”巨龙回过头，暗黄色的眼睛里满是喜悦。",
+      "“你怎么能这样做？”睡美人拔出了腰间的佩剑，抵住巨龙的咽喉。",
+      "“哦？你要杀了我？”巨龙戏谑地说道，“你杀了我，只会掉下去和他们一同受死！想想吧！我聪明的陛下，你明明可以选择与我合作，打造出一个完美的王国！”"
+    ]
+  }
+];
+
+const endingChapter = {
+  title: "结局",
+  prompt: "结局：",
+  hintBefore: "Morse code",
+  hintAfter: "",
+  password: "Freedom is slavery",
+  unlocked: false,
+  isEnding: true
+};
+
+const endings = [
+  {
+    choice: "睡美人哭泣着摔了下去"
+  },
+  {
+    choice: "睡美人答应了巨龙的请求"
+  },
+  {
+    choice: "睡美人挥剑砍断了巨龙的脖子"
+  },
+  {
+    choice: "睡美人找准时机跳到了山坡上"
+  }
+];
+
+const authorOverlay = document.getElementById("authorOverlay");
+const loginView = document.getElementById("loginView");
+const workspace = document.getElementById("workspace");
+
+function showLoginView() {
+  loginView.style.display = "flex";
+  workspace.classList.remove("show");
+}
+function showWorkspace() {
+  loginView.style.display = "none";
+  workspace.classList.add("show");
+  renderChats();
+  renderChapters();
+}
+function openAuthorZone() {
+  authorOverlay.classList.add("show");
+  if (authorLoggedIn) showWorkspace(); else showLoginView();
+}
+function closeAuthorZone() {
+  authorOverlay.classList.remove("show");
+}
+
+document.getElementById("authorZoneLink").onclick = e => { e.preventDefault(); openAuthorZone(); };
+document.getElementById("authBack").onclick = closeAuthorZone;
+document.getElementById("authBackLogin").onclick = closeAuthorZone;
+
+function tryLogin() {
+  const name = document.getElementById("penName").value.trim();
+  const pass = document.getElementById("penPass").value;
+  if (name === authorAccount.name && pass === authorAccount.password) {
+    authorLoggedIn = true;
+    loginFailCount = 0;
+    document.getElementById("loginHint").classList.remove("show");
+    showWorkspace();
+    toast("登录成功，欢迎回来");
+  } else {
+    loginFailCount++;
+    if (loginFailCount >= 3) {
+      document.getElementById("loginHint").classList.add("show");
+    }
+    toast("笔名或密码不正确");
+  }
+}
+document.getElementById("loginBtn").onclick = tryLogin;
+document.getElementById("penPass").addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
+document.getElementById("authLogout").onclick = () => {
+  authorLoggedIn = false;
+  loginFailCount = 0;
+  document.getElementById("loginHint").classList.remove("show");
+  document.getElementById("penPass").value = "";
+  showLoginView();
+  toast("已退出作者专区");
+};
+
+document.querySelectorAll(".ws-tab").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".ws-tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".ws-pane").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById(tab.dataset.pane).classList.add("active");
+  };
+});
+
+function renderChats() {
+  const list = document.getElementById("chatList");
+  list.innerHTML = Object.keys(chatThreads).map(key => {
+    const t = chatThreads[key];
+    const last = t.messages[t.messages.length - 1];
+    return `<div class="chat-item ${key === currentChat ? "active" : ""}" data-key="${key}">
+      <b>${esc(t.name)}</b><span>${esc(last.text)}</span></div>`;
+  }).join("");
+  list.querySelectorAll(".chat-item").forEach(el => {
+    el.onclick = () => { currentChat = el.dataset.key; renderChats(); };
+  });
+  renderMessages();
+}
+function renderMessages() {
+  const thread = chatThreads[currentChat];
+  document.getElementById("chatTitle").textContent = thread.name;
+  const box = document.getElementById("chatMsgs");
+  box.innerHTML = thread.messages.map(m => `
+    <div class="msg ${m.from === "me" ? "me" : ""}">
+      <div class="who">${m.from === "me" ? "我" : esc(thread.name)}</div>
+      <div class="bubble">${esc(m.text)}</div>
+    </div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function sendChat() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) { toast("请输入消息内容"); return; }
+  const now = new Date();
+  const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  chatThreads[currentChat].messages.push({ from: "me", time, text });
+  input.value = "";
+  renderChats();
+}
+document.getElementById("chatSend").onclick = sendChat;
+document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+
+const lockSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const unlockSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7-2.6"/></svg>';
+
+function visibleChapters() {
+  return draftChapters.every(c => c.unlocked)
+    ? [...draftChapters, endingChapter]
+    : [...draftChapters];
+}
+
+function titleOf(c) {
+  // 未解锁时只显示章节序号；解锁后显示「密码直译 · 原标题」
+  return c.unlocked ? c.title : (c.lockedTitle || c.title);
+}
+
+function renderChapters() {
+  const tabs = document.getElementById("chapterTabs");
+  const detail = document.getElementById("chapterDetail");
+  const chapters = visibleChapters();
+  if (currentChapter >= chapters.length) currentChapter = chapters.length - 1;
+  const pwdWidth = Math.max(...draftChapters.map(c => c.password.length)) + 3;
+
+  tabs.innerHTML = chapters.map((c, i) => `
+    <div class="chapter-tab ${i === currentChapter ? "active" : ""}" data-i="${i}">
+      <span class="lock-icon ${c.unlocked ? "open" : ""}">${c.unlocked ? unlockSvg : lockSvg}</span>${esc(titleOf(c))}
+    </div>`).join("");
+  tabs.querySelectorAll(".chapter-tab").forEach(tab => {
+    tab.onclick = () => {
+      currentChapter = Number(tab.dataset.i);
+      var _ch = chapters[currentChapter];
+      if (window.GP) window.GP.show(_ch.isEnding ? 'ch:che' : ('ch:ch' + (draftChapters.indexOf(_ch) + 1)));
+      renderChapters();
+    };
+  });
+
+  const c = chapters[currentChapter];
+  const thisWidth = c.isEnding ? endingChapter.password.length + 3 : pwdWidth;
+  const body = c.unlocked
+    ? (c.isEnding
+        ? `<div class="ending-choices"><div class="ending-choices-title">请选择</div>${endings.map((e, idx) => `<button class="ending-choice" data-idx="${idx}">${esc(e.choice)}</button>`).join("")}</div>`
+        : c.content.map(p => `<p>${esc(p)}</p>`).join(""))
+    : '<span class="lock-tip">章节已加密，请输入密码后查看</span>';
+
+  detail.innerHTML = `
+    <h4><span class="lock-icon ${c.unlocked ? "open" : ""}">${c.unlocked ? unlockSvg : lockSvg}</span>${esc(titleOf(c))}</h4>
+    <div class="meta">${c.unlocked ? "已解锁" : "已加密"}</div>
+    ${c.unlocked ? "" : `
+    <div class="ch-row">
+      <label>${esc(c.prompt)}</label>
+      ${c.hintBefore ? `<span class="kw-hint before">${esc(c.hintBefore)}</span>` : ""}
+      <input id="unlockPwd" class="unlock-input" type="text" style="width:${thisWidth}ch">
+      ${c.hintAfter ? `<span class="kw-hint">${esc(c.hintAfter)}</span>` : ""}
+      <button class="solid" id="unlockBtn">解锁查看</button>
+    </div>`}
+    <div class="ch-content ${c.unlocked ? "show" : ""}">${body}</div>`;
+
+  const btn = document.getElementById("unlockBtn");
+  if (btn) {
+    btn.onclick = () => {
+      const value = document.getElementById("unlockPwd").value.trim().toLowerCase();
+      if (value === c.password.toLowerCase()) {
+        c.unlocked = true;
+        if (window.GP) window.GP.show(c.isEnding ? 'ch:che' : ('ch:ch' + (draftChapters.indexOf(c) + 1)));
+        toast(c.isEnding ? "结局已解锁" : "解锁成功");
+      } else {
+        toast("密码不正确");
+      }
+      renderChapters();
+    };
+  }
+
+  detail.querySelectorAll(".ending-choice").forEach(b => {
+    b.onclick = () => showEnding(Number(b.dataset.idx));
+  });
+}
+
+function showEnding(idx) {
+  window.open("ending.html?id=" + idx, "_blank");
+}
+</script>
+<script data-page-node-id="1uTVALvUUE0xGcvs7VShPS" data-pnid-children="DeGhvi2qXmnldTgGkQxJVa">
+(function () {
+  var NUM = {'page:index':1,'p:p1':2,'p:p2':3,'p:p3':4,'p:p4':5,'p:p5':6,'p:p6':7,'p:p7':8,'p:p8':9,'p:p14':10,'p:p17':11,'p:p18':12,'p:p19':13,'p:p22':14,'p:p33':15,'p:p10':16,'p:p15':17,'p:p16':18,'p:p24':19,'p:p28':20,'p:p29':21,'p:p31':22,'p:p32':23,'p:p23':24,'p:p25':25,'p:p26':26,'p:p27':27,'p:p34':28,'memo:168873':29,'memo:223464':30,'memo:265740':31,'memo:223465':32,'page:teams':33,'c:c11':34,'c:c12':35,'c:c13':36,'c:c15':37,'c:c21':38,'c:c22':39,'c:c23':40,'c:c24':41,'c:c25':42,'c:c26':43,'c:c31':44,'c:c35':45,'c:c41':46,'c:c42':47,'c:c44':48,'page:xintai-company':49,'page:quiz':50,'page:distill':51,'page:renxing':52,'page:songhuajiang':53,'ch:ch1':54,'ch:ch2':55,'ch:ch3':56,'ch:che':57,'page:ending':58};
+  var TOTAL = 58;
+  function paint(id) {
+    var el = document.getElementById('gpBadge');
+    if (!el) return;
+    var num = (id && NUM[id]) ? NUM[id] : 1;
+    el.textContent = num + ' / ' + TOTAL;
+    el.title = '固定编号 ' + num + ' / 54（按解谜顺序，共 54 个单元）';
+  }
+  window.GP = {
+    show: function (id) { paint(id); },
+    mark: function () {},
+    init: function (pageId) {
+
+      /* 返回论坛按钮（非首页，手机端固定可见） */
+      if (pageId && pageId !== 'index') {
+        var bs = document.createElement('style');
+        bs.id = 'gpBackStyle';
+        bs.textContent = '#gpBackBtn{position:fixed;right:12px;bottom:40px;z-index:2147483000;'
+          + 'font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#fff;background:#0066ff;border-radius:16px;padding:6px 12px;'
+          + 'box-shadow:0 2px 10px rgba(0,0,0,.22);text-decoration:none;'
+          + 'user-select:none;white-space:nowrap;}'
+          + '#gpBackBtn:hover{background:#0052cc;color:#fff;}';
+        (document.head || document.documentElement).appendChild(bs);
+        if (!document.getElementById('gpBackBtn')) {
+          var ba = document.createElement('a');
+          ba.id = 'gpBackBtn';
+          ba.textContent = '\u2190 \u8fd4\u56de\u8bba\u575b';
+          var _sc = new URLSearchParams(location.search).get('sharecode');
+          ba.href = 'forum.html' + (_sc ? ('?sharecode=' + encodeURIComponent(_sc)) : '');
+          (document.body || document.documentElement).appendChild(ba);
+        }
+      }
+      if (!document.getElementById('gpStyle')) {
+        var css = document.createElement('style');
+        css.id = 'gpStyle';
+        css.textContent = '#gpBadge{position:fixed;right:12px;bottom:10px;z-index:2147483000;'
+          + 'font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#8a8a8a;background:#ffffffb8;border:1px solid #00000014;'
+          + 'border-radius:12px;padding:3px 9px;opacity:.42;transition:opacity .25s;'
+          + 'pointer-events:auto;user-select:none;}'
+          + '#gpBadge:hover{opacity:1;color:#444;}';
+        (document.head || document.documentElement).appendChild(css);
+      }
+      if (!document.getElementById('gpBadge')) {
+        var badge = document.createElement('div');
+        badge.id = 'gpBadge';
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      paint('page:' + (pageId || 'index'));
+    }
+  };
+})();
+</script>
+
+<script data-page-node-id="S3QyKwUeJkHBCUsFQ1cotI" data-pnid-children="wYOLIzPucWQPTtOWv2CiYx">window.GP.init("songhuajiang");</script>
+</body>
+</html>

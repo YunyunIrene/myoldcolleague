@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html data-page-node-id="viZ8XMlDgLwG53isoOWtzV" lang="zh-CN">
+<head data-page-node-id="4x8RzBqGZ9kTuhXXDC5Tgt">
+
+<meta data-page-node-id="FTyS4XabM6PWQi0xHd2mzs" charset="UTF-8">
+<meta data-page-node-id="vt5rHZuKObbumCpCVq7x1T" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="WaU5DZqJZ743RkXWueIWSK" data-pnid-children="YwOwH81gb887OiStY05WTu">Teams · 模拟聊天</title>
+<style data-page-node-id="m9omFBqKcOyvW2wbEVxN5u" data-pnid-children="DqAt5Qp3cLWue7u9uohngd">
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #f3f4f8; color: #23262b; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; display: flex; flex-direction: column; }
+  .teams-topbar { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: #464775; color: #fff; flex: 0 0 auto; }
+  .back-link { display: inline-flex; align-items: center; gap: 5px; color: #d9daf3; text-decoration: none; font-size: 13px; padding: 5px 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 7px; transition: background .15s; white-space: nowrap; }
+  .back-link:hover { background: rgba(255,255,255,.12); }
+  .teams-brand { font-size: 16.5px; font-weight: 700; letter-spacing: .3px; }
+  .spacer { flex: 1; }
+  .me-badge { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e8e8fb; }
+  .me-avatar { width: 26px; height: 26px; border-radius: 50%; background: #e0b34a; color: #4a3a08; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .teams-layout { flex: 1; display: flex; min-height: 0; }
+  .conversation-list { width: 300px; flex: 0 0 300px; background: #fff; border-right: 1px solid #e2e6ec; overflow-y: auto; padding: 10px 8px; }
+  .conv-title { font-size: 12px; font-weight: 700; color: #9aa1ab; letter-spacing: .5px; padding: 6px 10px 10px; text-transform: uppercase; }
+  .conv-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 9px; cursor: pointer; transition: background .13s; border: 1px solid transparent; }
+  .conv-item:hover { background: #f4f6fa; }
+  .conv-item.active { background: #f0f0fc; border-color: #d9d9f5; }
+  .conv-avatar { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .conv-text { flex: 1; min-width: 0; }
+  .conv-name { font-size: 14px; font-weight: 600; color: #23262b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .conv-preview { font-size: 12.5px; color: #9aa1ab; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .conv-time { font-size: 11px; color: #b3bac4; flex: 0 0 auto; align-self: flex-start; margin-top: 3px; }
+  .chat-panel { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #f7f8fb; }
+  .chat-head { display: flex; align-items: center; gap: 11px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #e2e6ec; flex: 0 0 auto; }
+  .chat-head .conv-avatar { width: 34px; height: 34px; flex: 0 0 34px; font-size: 13px; }
+  .chat-head-name { font-size: 15px; font-weight: 700; }
+  .chat-head-status { font-size: 12px; color: #9aa1ab; margin-top: 1px; }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 20px 22px 10px; }
+  .msg-row { display: flex; gap: 9px; margin-bottom: 14px; align-items: flex-start; }
+  .msg-row.me { flex-direction: row-reverse; }
+  .msg-avatar { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; user-select: none; margin-top: 2px; }
+  .msg-body { max-width: 72%; }
+  .msg-row.me .msg-body { text-align: right; }
+  .msg-name { font-size: 11.5px; color: #9aa1ab; margin-bottom: 3px; padding: 0 3px; }
+  .msg-bubble { display: inline-block; text-align: left; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.55; background: #fff; border: 1px solid #e6e9f0; color: #2b303a; word-break: break-word; white-space: pre-wrap; }
+  .msg-row.me .msg-bubble { background: #5b5fc7; border-color: #5b5fc7; color: #fff; border-bottom-right-radius: 4px; }
+  .msg-row.them .msg-bubble { border-bottom-left-radius: 4px; }
+  .file-card { text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-width: 210px; max-width: 300px; padding: 10px 12px; border: 1px solid #e2e6ee; border-radius: 11px; background: #fff; text-align: left; color: #2b303a; margin-top: 6px; }
+  .msg-row.me .file-card { background: #5b5fc7; border-color: #5b5fc7; color: #fff; border-bottom-right-radius: 4px; }
+  .msg-row.them .file-card { border-bottom-left-radius: 4px; }
+  .file-meta { min-width: 0; flex: 1; }
+  .file-name { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-size { display: block; font-size: 11px; opacity: .7; margin-top: 2px; }
+  .file-dl { flex: 0 0 auto; opacity: .65; }
+  .file-dl svg { width: 17px; height: 17px; display: block; }
+  .msg-time { font-size: 10.5px; color: #b3bac4; margin-top: 4px; padding: 0 3px; }
+  /* 消息发送失败：红色感叹号 */
+  .send-fail {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #d13438; color: #fff; font: 700 13px/18px Arial, sans-serif;
+    flex: 0 0 18px; align-self: center; user-select: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,.18);
+  }
+  .chat-input { display: flex; gap: 9px; padding: 12px 20px 16px; background: #fff; border-top: 1px solid #e2e6ec; flex: 0 0 auto; }
+  .chat-input input { flex: 1; min-width: 0; border: 1px solid #d5dbe3; border-radius: 9px; padding: 10px 14px; font: inherit; font-size: 14px; outline: none; background: #fbfcfd; transition: border-color .15s, box-shadow .15s, background .15s; }
+  .chat-input input:focus { border-color: #5b5fc7; background: #fff; box-shadow: 0 0 0 3px rgba(91, 95, 199, .13); }
+  .chat-input button { border: 0; border-radius: 9px; padding: 0 22px; font-size: 14px; cursor: pointer; background: #5b5fc7; color: #fff; transition: background .15s; flex: 0 0 auto; }
+  .chat-input button:hover { background: #4b4fa8; }
+  .gate { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px 18px; }
+  .gate-card { background: #fff; border: 1px solid #e2e6ec; border-radius: 14px; padding: 32px 34px; text-align: center; max-width: 420px; box-shadow: 0 10px 30px rgba(20, 30, 60, .06); }
+  .gate-card h1 { margin: 0 0 8px; font-size: 20px; }
+  .gate-card p { margin: 0 0 20px; font-size: 13.5px; color: #8a919c; }
+  .gate-card a { display: inline-block; background: #5b5fc7; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 24px; font-size: 14px; transition: background .15s; }
+  .gate-card a:hover { background: #4b4fa8; }
+  @media (max-width: 700px) {
+    .conversation-list { width: 84px; flex-basis: 84px; padding: 8px 6px; }
+    .conv-title { display: none; }
+    .conv-item { justify-content: center; padding: 8px 4px; }
+    .conv-text, .conv-time { display: none; }
+    .msg-body { max-width: 84%; }
+    .chat-messages { padding: 14px 12px 8px; }
+    .chat-head { padding: 10px 12px; }
+    .chat-input { padding: 10px 12px 12px; }
+    .me-badge span { display: none; }
+  }
+  /* 页面损坏彩蛋：显卡花屏撕裂 + 局部内容反复密铺 */
+  .msg-row.gpu-corrupt .msg-body { position: relative; overflow: visible; }
+  .msg-row.gpu-corrupt .msg-bubble,
+  .msg-row.gpu-corrupt .file-card {
+    position: relative;
+    animation: gpu-glitch .09s steps(2) infinite;
+    filter: drop-shadow(3px 0 0 rgba(255,0,60,.95)) drop-shadow(-3px 0 0 rgba(0,220,255,.95));
+  }
+  /* 主体内容被打散成色差重影，难以辨认 */
+  .msg-row.gpu-corrupt .msg-bubble > *,
+  .msg-row.gpu-corrupt .file-card > * { opacity: .35; }
+  .msg-row.gpu-corrupt .msg-bubble,
+  .msg-row.gpu-corrupt .file-card { color: transparent !important; }
+  /* 局部内容反复显示密铺：伪元素复制文本，条带化错位平铺 */
+  .msg-row.gpu-corrupt .msg-bubble::before,
+  .msg-row.gpu-corrupt .msg-bubble::after,
+  .msg-row.gpu-corrupt .file-card::before,
+  .msg-row.gpu-corrupt .file-card::after {
+    content: attr(data-text);
+    position: absolute; left: 0; top: 0; width: 100%;
+    pointer-events: none; white-space: normal; word-break: break-all;
+    font: inherit; text-align: inherit;
+    overflow: hidden;
+  }
+  .msg-row.gpu-corrupt .msg-bubble::before,
+  .msg-row.gpu-corrupt .file-card::before {
+    color: #ff2b4e; text-shadow: 0 0 2px #ff2b4e;
+    animation: tile-slice-a .14s steps(3) infinite;
+    clip-path: polygon(0 0,100% 0,100% 22%,0 22%,0 44%,100% 44%,100% 66%,0 66%,0 88%,100% 88%,100% 100%,0 100%);
+  }
+  .msg-row.gpu-corrupt .msg-bubble::after,
+  .msg-row.gpu-corrupt .file-card::after {
+    color: #12e6ff; text-shadow: 0 0 2px #12e6ff;
+    animation: tile-slice-b .11s steps(3) infinite;
+    clip-path: polygon(0 12%,100% 12%,100% 34%,0 34%,0 56%,100% 56%,100% 78%,0 78%,0 100%,100% 100%);
+  }
+  /* JS 生成的密铺副本层：把局部内容重复铺满整个气泡区域 */
+  .gpu-tiles {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    background: repeating-linear-gradient(0deg,
+      rgba(255,0,60,.55) 0 2px,
+      rgba(0,220,255,.45) 2px 4px,
+      rgba(0,0,0,.35) 4px 6px);
+    mix-blend-mode: screen;
+  }
+  .gpu-tile {
+    position: absolute; white-space: nowrap; font: 700 13px/1.05 monospace;
+    color: rgba(255,255,255,.95); text-shadow: 2px 0 #ff2b4e, -2px 0 #12e6ff;
+    opacity: .9;
+  }
+  /* 横向撕裂色带：部分区域内容反复错位铺满，彻底盖住原文 */
+  .msg-row.gpu-corrupt .msg-bubble::marker,
+  .msg-row.gpu-corrupt .msg-body::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 30%; height: 42%;
+    pointer-events: none; z-index: 3;
+    background: repeating-linear-gradient(90deg,
+      rgba(255,0,60,.75) 0 3px, rgba(0,220,255,.7) 3px 6px,
+      rgba(255,255,255,.55) 6px 8px, rgba(0,0,0,.6) 8px 11px);
+    mix-blend-mode: screen;
+    animation: tear-band .1s steps(2) infinite;
+  }
+  @keyframes tear-band {
+    0% { transform: translateX(0) scaleY(1); }
+    50% { transform: translateX(14px) scaleY(1.6); }
+    100% { transform: translateX(-12px) scaleY(.7); }
+  }
+  @keyframes gpu-glitch {
+    0% { transform: translate(0,0) skewX(0); }
+    25% { transform: translate(-5px,1px) skewX(-6deg); }
+    50% { transform: translate(5px,-1px) skewX(5deg); }
+    75% { transform: translate(-4px,2px) skewX(-3deg); }
+    100% { transform: translate(4px,-2px) skewX(3deg); }
+  }
+  @keyframes tile-slice-a {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(9px,-3px); }
+    100% { transform: translate(-7px,2px); }
+  }
+  @keyframes tile-slice-b {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-11px,3px); }
+    100% { transform: translate(8px,-2px); }
+  }
+  .corrupt-banner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100000; pointer-events: none;
+    background: #c00; color: #fff; font: 700 14px/1.4 monospace;
+    padding: 8px 14px; letter-spacing: 1px; text-align: center;
+    animation: corrupt-blink .5s steps(2) infinite;
+  }
+  @keyframes corrupt-blink { 50% { opacity: .25; } }
+  /* 全屏花屏层：覆盖整个视口，位于弹窗/横幅之下 */
+  .gpu-screen {
+    position: fixed; inset: 0; z-index: 99990; pointer-events: none; overflow: hidden;
+    background: rgba(0,0,0,.12);
+  }
+  .gpu-screen::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg,
+      rgba(255,0,60,.5) 0 2px,
+      rgba(0,220,255,.45) 2px 4px,
+      rgba(255,255,255,.32) 4px 6px,
+      rgba(0,0,0,.5) 6px 10px);
+    mix-blend-mode: screen;
+    animation: screen-tear .09s steps(2) infinite;
+  }
+  .gs-tile {
+    position: absolute; white-space: nowrap;
+    font: 700 12px/1.05 monospace;
+    color: rgba(255,255,255,.92);
+    text-shadow: 2px 0 #ff2b4e, -2px 0 #12e6ff;
+    opacity: .9;
+  }
+  @keyframes screen-tear {
+    0% { transform: translateX(0) scaleY(1); }
+    50% { transform: translateX(18px) scaleY(1.5); }
+    100% { transform: translateX(-14px) scaleY(.75); }
+  }
+  /* 系统弹窗：经典 Windows 警告对话框，旧的层叠在下面直到密铺 */
+  .peek-pop {
+    position: fixed; z-index: 100001; pointer-events: none;
+    width: 210px; background: #f0f0f0;
+    border: 2px solid #0a2a6b;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.35), inset 0 0 0 1px #fff;
+    font: 13px/1.4 "Microsoft YaHei", Tahoma, sans-serif;
+    color: #111;
+    animation: pop-in .1s ease-out;
+  }
+  .peek-pop .pp-title {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(#0a58d6,#0842a8); color: #fff;
+    padding: 3px 6px; font-weight: 700; font-size: 12px;
+  }
+  .peek-pop .pp-x {
+    display: inline-block; width: 16px; height: 16px; line-height: 14px;
+    text-align: center; background: #d64545; color: #fff; border: 1px solid #fff;
+    font-size: 12px; font-weight: 700;
+  }
+  .peek-pop .pp-body {
+    display: flex; gap: 10px; align-items: center; padding: 14px 12px 6px;
+  }
+  .peek-pop .pp-icon {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    background: #ffd23f; color: #7a4a00; border: 2px solid #d98b00;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700;
+  }
+  .peek-pop .pp-msg { font-weight: 700; font-size: 13px; }
+  .peek-pop .pp-foot { display: flex; justify-content: center; padding: 6px 0 12px; }
+  .peek-pop .pp-ok {
+    background: #f0f0f0; border: 2px outset #fff; border-radius: 2px;
+    padding: 3px 18px; font-size: 12px; font-weight: 700;
+  }
+  @keyframes pop-in { from { transform: scale(.5); opacity: .3; } to { transform: scale(1); opacity: 1; } }
+  /* 闪烁：整个背景页面随摩斯电码 beep/gap 明暗闪烁（与声音同一时钟，绝对同步） */
+  .morse-page-flash {
+    position: fixed; inset: 0; z-index: 99996; pointer-events: none;
+    background: rgba(255,255,255,0);
+  }
+  .morse-page-flash.on { background: rgba(255,255,255,.82); }
+  /* 最终收尾：一片黑暗 + 恐怖红字 */
+  .blackout {
+    position: fixed; inset: 0; z-index: 300000; background: #000; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 1.3s ease;
+  }
+  .blackout.on { opacity: 1; }
+  .blackout-msg {
+    color: #d20000; font: 700 clamp(42px, 9vw, 132px)/1.2 "Microsoft YaHei", "SimHei", serif;
+    letter-spacing: .12em; text-align: center;
+    text-shadow: 0 0 16px #a00, 0 0 42px #600, 0 0 84px #300;
+    opacity: 0; transform: scale(.86);
+    transition: opacity 1.2s ease 1.3s, transform 1.2s ease 1.3s;
+  }
+  .blackout.on .blackout-msg { opacity: 1; transform: scale(1); animation: scare-flicker 3.2s 2.6s infinite; }
+  @keyframes scare-flicker {
+    0%, 90%, 100% { opacity: 1; }
+    92% { opacity: .3; }
+    94% { opacity: 1; }
+    96% { opacity: .45; }
+    98% { opacity: 1; }
+  }
+</style>
+</head>
+<body data-page-node-id="wwo7vjczbxJ1UPGuRxsyJs">
+
+<header data-page-node-id="40Y0J3CmsXoEtTWVYUNfoa" class="teams-topbar">
+  <a data-page-node-id="NMpzdu9xEBnQsOV7oCY2sn" class="back-link" href="forum.html" id="backForum"><!--pnid:96o3cgoCF0nouhCKfRBral-->← 返回论坛</a>
+  <div data-page-node-id="InaKa4XhnJGLd6SYtc9rBf" class="teams-brand"><!--pnid:Y2SxYH4mtRq7PEqVpoE8LW-->Teams</div>
+  <div data-page-node-id="qpZgM83K3EjSS3OGrSfadJ" class="spacer"></div>
+  <div data-page-node-id="fSxuwR13lSLtds6WsZOJom" class="me-badge" hidden id="meBadge">
+    <span data-page-node-id="PolEgileheBsjPKacmkucF" class="me-avatar" id="meAvatar"></span>
+    <span data-page-node-id="VJE6AM6oGAPaIwtDdxLAdt" id="meName"></span>
+  </div>
+</header>
+
+<div data-page-node-id="ad61PabD5UOh10CT4ocrSr" class="gate" hidden id="gate">
+  <div data-page-node-id="CjUw46Z1AYYnMpitpA3lkv" class="gate-card">
+    <h1 data-page-node-id="YK1XAiFOC3Wp1WCaBTiO1L"><!--pnid:3pJp9zdTWBbKGdTyWZsfjr-->请先登录</h1>
+    <p data-page-node-id="jLLostyXIBFJuAonyk3ICy"><!--pnid:fcfDZI550BtfEGGKUy1UAV-->Teams 仅对已登录用户开放。<br data-page-node-id="aNVgtWNz963Z4lQUn8SoDm"><!--pnid:oKOomrxaYY5uySbTcD70XI-->请返回论坛，用工号和密码登录后再访问。</p>
+    <a data-page-node-id="A7mvW0dU7mgzqmjgeNQM3m" href="forum.html" id="gateBack"><!--pnid:DNVSq1WnEBH7ikTarHdVMO-->返回论坛登录</a>
+  </div>
+</div>
+
+<div data-page-node-id="bqaOpO3foiEFfoNfZ69Ptd" class="teams-layout" hidden id="teamsLayout">
+  <aside data-page-node-id="wRfs6AooW9d5FiIEPv1Sbt" class="conversation-list" id="convList">
+    <div data-page-node-id="YoJWBgoHpgpDIotHYokeK9" class="conv-title"><!--pnid:20ISyUEBTKFdzFmstUS0JQ-->聊天</div>
+  </aside>
+  <section data-page-node-id="WGoRkOaKwLSaNrySKk2PkO" class="chat-panel">
+    <div data-page-node-id="uPk8aYY3nTJwjBawMU8C8Q" class="chat-head">
+      <span data-page-node-id="1nkE8wvxESWYkoQF61La9J" class="conv-avatar" id="chatAvatar"></span>
+      <div data-page-node-id="4Cy2NxkC2EmSZhwXTTPfuZ">
+        <div data-page-node-id="RXhg6XzGjyYQj8GY8coUc8" class="chat-head-name" id="chatName"></div>
+        <div data-page-node-id="b8NaW8okODUMV77pliK90e" class="chat-head-status" id="chatStatus"></div>
+      </div>
+    </div>
+    <div data-page-node-id="MtZraVMLGCNOGMvDVM0CIc" class="chat-messages" id="chatMessages"></div>
+    <form data-page-node-id="4nIJOQfvuFkmEn8yVfQImt" autocomplete="off" class="chat-input" id="chatForm">
+      <input data-page-node-id="0jrFJgSmxDcMDUXxvUBzUc" id="chatInput" placeholder="输入消息…" type="text">
+      <button data-page-node-id="HJeYhja7Fk1XRwAVZV1ehq" type="submit"><!--pnid:iuSb7YUDtkqzmhVBuAlXNj-->发送</button>
+    </form>
+  </section>
+</div>
+
+<script data-page-node-id="Q6C9bpnL8jvb0Zlv6XGxqU" data-pnid-children="T6tTpWAA2xiMLej0tqawKM">
+(function () {
+  'use strict';
+
+  var USERS = {
+    '168873': '李文博',
+    '223464': '沈温莹',
+    '265740': '徐小刚',
+    '223465': '潘宇辰'
+  };
+
+  var LS_USER = 'forum_current_user';
+
+  var TEAMS_DEFAULT = {
+    '168873': [
+      {
+        id: 'c11', name: '沈温莹', color: '#db2777', status: '开发部',
+                        messages: [
+          { from: 'me', text: '温莹，手头那个老模块的重构啃得怎么样了？上周看你朋友圈说加班到挺晚。', time: '2025-10-09 10:12' },
+          { from: 'them', text: '别提了学长，年代久远的代码，改一处崩三处，头都大了。', time: '2025-10-09 10:18' },
+          { from: 'me', text: '慢点来，先理清调用关系再动手。周末有空吗，先把脑子放松放松。', time: '2025-10-09 10:22' },
+          { from: 'them', text: '还行，打算周末宅家撸猫。蛋挞最近越来越闹了。', time: '2025-10-09 10:25' },
+          { from: 'me', text: '蛋挞？', time: '2025-10-09 10:27' },
+          { from: 'them', text: '哈哈，是我养的猫猫。刚入职那会儿一个朋友家的猫刚生了一窝，我看中一只就抱回来了，那时一个人来这边不熟，正好有个伴，一晃三年了。', time: '2025-10-09 10:30' },
+          { from: 'them', text: '学长，最近手上活儿太多，重构老模块都快赶不上进度了，有没有什么提效的招？', time: '2025-11-03 14:05' },
+          { from: 'me', text: '可以试试 Claude Sonnet 4.5，Anthropic 九月底发的那版，号称现在最强的编码模型，补样板代码、写寄存器配置、写单测特别快。', time: '2025-11-03 14:20' },
+          { from: 'them', text: '这么厉害？那我回头试试。', time: '2025-11-03 14:24' },
+          { from: 'me', text: '别光试，直接用到项目里，能省你一半功夫。', time: '2025-11-03 14:30' },
+          { from: 'them', text: '谢谢学长，不过我还是想先自己手写。多写几遍、踩过坑，基础才扎实，老靠 AI 生成，我怕自己会变傻。', time: '2025-11-03 14:33' },
+          { from: 'them', text: '学长，最近老加班，架构会上又冒新需求，以后我们改代码你都得签字画押了。', time: '2025-12-11 16:40' },
+          { from: 'me', text: '先把设计文档写起来。', time: '2025-12-11 16:50' },
+          { from: 'them', text: '受不了你们这些处女座，那些细枝末节的小修改，设计文档怎么体现？', time: '2025-12-11 16:53' },
+          { from: 'me', text: '确实没办法，现在就是强行加流程，但其实很多地方又不让按流程。', time: '2025-12-11 16:58' },
+          { from: 'them', text: '学长新年好！元旦去哪玩了？', time: '2026-01-05 09:10' },
+          { from: 'me', text: '温莹新年好，在家补觉，顺带看了几本书。你呢？', time: '2026-01-05 09:25' },
+          { from: 'them', text: '回老家待了几天，被亲戚问了一圈工资和对象，快被念叨死了。', time: '2026-01-05 09:28' },
+          { from: 'me', text: '哈哈，过年固定节目。回来就好。', time: '2026-01-05 09:32' },
+          { from: 'them', text: '对了，蛋挞寄养在朋友家，接回来发现又胖了一圈。', time: '2026-01-05 09:35' },
+          { from: 'me', text: '今天看你发消息特别快，午休不休息啊？', time: '2026-03-18 11:20' },
+          { from: 'them', text: '哈哈趁午休摸鱼呢。学长你打字也挺快，难道是多年敲代码修炼的？', time: '2026-03-18 11:25' },
+          { from: 'me', text: '哈哈，最近都vide coding了，打字都有点退化了，不过我手机上一直是九宫格输入法，习惯了，单手就能打，全键盘反倒不顺手。', time: '2026-03-18 11:31' },
+          { from: 'them', text: '居然还有人用九宫格！我一直以为只有发短信才用，涨见识了哈哈。', time: '2026-03-18 11:35' },
+          { from: 'me', text: '老习惯改不了了，你们年轻人估计都用全键盘。', time: '2026-03-18 11:40' },
+          { from: 'them', text: '学长，我们那个设备固件重构卡在模块边界上了。业务层要调驱动，又不想直接依赖具体芯片的头文件，咋整啊？', time: '2026-06-09 18:30' },
+          { from: 'me', text: '我建议把接口拆成两类：控制面用纯虚类多态，间接调用的开销不在中断里。数据面——中断和驱动之间——用模板或函数指针表在编译期绑定，运行期没有虚表开销，也不吃栈。头文件再用 pimpl 藏实现。 pimpl 藏实现，编译依赖也就断了。', time: '2026-06-09 18:50' },
+          { from: 'them', text: '啊 我之前一直以为接口就得靠虚函数，没想到还能这么拆。回头我把中断路径单独拎出来改改。', time: '2026-06-09 18:55' },
+          { from: 'me', text: '好，梳理完拿给我看看。', time: '2026-06-09 18:58' },
+          { from: 'me', text: '温莹，最近项目量产还顺利吗？', time: '2026-10-29 20:10' },
+          { from: 'them', text: '还行学长，就是忙。上次说的控制面、数据面拆法我试了，中断路径改成编译期绑定后，栈确实省了不少。', time: '2026-10-29 20:13' },
+          { from: 'me', text: '那就好。', time: '2026-10-29 20:15' },
+          { from: 'me', text: '444268443362777783377766633369993332833 44426844332222782444666663336999777766688555', time: '2026-10-29 20:16' },
+          { from: 'them', text: '学长，你昨晚发的那串数字是什么意思呀？我没看懂。', time: '2026-10-30 09:05' },
+          { from: 'me', text: '非业务上下游关系请勿直接对接', time: '2026-10-30 09:07' },
+          { from: 'them', text: '？学长你没事吧，我是温莹啊。', time: '2026-10-30 09:10' },
+          { from: 'me', text: '非业务上下游关系请勿直接对接', time: '2026-10-30 09:12' },
+          { from: 'them', text: '学长，C++ 那个虚继承的问题还想请教你一下……', time: '2026-10-31 14:20' },
+          { from: 'me', text: '非业务上下游关系请勿直接对接', time: '2026-10-31 14:22' },
+          { from: 'them', text: '学长，周末有空吗，请你喝奶茶？', time: '2026-10-31 20:15' },
+          { from: 'me', text: '非业务上下游关系请勿直接对接', time: '2026-10-31 20:18' }
+        ]
+      },
+      {
+        id: 'c12', name: '江亦舟', color: '#16a085', status: '开发部',
+        messages: [
+          { from: 'them', text: '文博，听说你们架构设计那边也全面上 AI 了？我们组最近也在推。', time: '2026-09-12 15:20' },
+          { from: 'me', text: '对，我们也在用。架构文档和模块拆分方案重复性高，AI 出初稿确实快。', time: '2026-09-12 15:24' },
+          { from: 'them', text: '同感，接口定义、时序图这类我基本都交给它生成了。', time: '2026-09-12 15:26' },
+          { from: 'them', text: '文博，你们方案的 AI 辅助占比现在多少了？', time: '2026-10-08 11:05' },
+          { from: 'me', text: '差不多一半了，常见的架构模式基本能交给它出初稿，我们评审把关就行。', time: '2026-10-08 11:09' },
+          { from: 'them', text: '我们也在往这个方向走，准备把通用架构模式整理成模板。', time: '2026-10-08 11:12' },
+          { from: 'them', text: '文博，最新那个模型对架构设计支持又升级了，你试了没？', time: '2026-10-21 16:40' },
+          { from: 'me', text: '试了，识别设计意图更准，我们打算再扩大使用范围。', time: '2026-10-21 16:45' },
+          { from: 'them', text: '那回头我把模板共享给你，咱们互相参考。', time: '2026-10-21 16:47' }
+        ]
+      },
+      {
+        id: 'c13', name: '潘宇辰', color: '#9333ea', status: '项目部',
+        messages: [
+          { from: 'them', text: '博哥，BUG-1402 麻烦帮忙分析下，项目周五要断点，有点顶不住。', time: '2025-01-08 10:12' },
+          { from: 'me', text: '好的，我今天看下，有结论同步你。', time: '2025-01-08 10:20' },
+          { from: 'me', text: '宇辰，我把重构那部分代码提了，你帮忙合入一下mainline。', time: '2025-03-12 14:30' },
+          { from: 'them', text: '收到博哥，我这边今天合入。', time: '2025-03-12 14:35' },
+          { from: 'them', text: '博哥，BUG-2317 又复现了，老板盯得很紧，麻烦帮忙分析下根因？', time: '2025-05-20 09:15' },
+          { from: 'me', text: '已流转给对应模块同学处理，有结果我同步你。', time: '2025-05-20 09:28' },
+          { from: 'me', text: '宇辰，上次那个补丁你帮忙合入下，测试已经通过了。', time: '2025-08-15 16:02' },
+          { from: 'them', text: '好的博哥，我合入完跟你说。', time: '2025-08-15 16:06' },
+          { from: 'me', text: '宇辰，桌上的喜糖是你的吗？', time: '2025-12-29 09:40' },
+          { from: 'them', text: '是的，圣诞节结了个婚，改天请你们吃饭。', time: '2025-12-29 09:45' },
+          { from: 'me', text: '恭喜恭喜！', time: '2025-12-29 09:45' },
+          { from: 'them', text: '谢谢博哥', time: '2025-12-29 09:46' },
+          { from: 'them', text: '博哥，BUG-3015 帮忙看下，客户那边催得急。', time: '2026-01-19 14:02' },
+          { from: 'me', text: '收到，我先复现一下，有结论同步你。', time: '2026-01-19 14:08' },
+          { from: 'them', text: '我这边试了几次，偶尔会复现。', time: '2026-01-19 14:10' },
+          { from: 'me', text: '那大概率是缓存层和数据库没对齐，我查下这块的架构设计。', time: '2026-01-19 14:12' },
+          { from: 'them', text: '好的博哥，麻烦你了，这个单子客户催得紧。', time: '2026-01-19 14:15' },
+          { from: 'me', text: '嗯，定位到原因就告诉你，你先别重复提单了。', time: '2026-01-19 14:20' },
+          { from: 'them', text: '博哥，BUG-3608 急，项目下周要断点，老板天天盯，帮忙分析下？', time: '2026-02-10 18:20' },
+          { from: 'me', text: '不好意思昨天才回，耳机丢了一直在找，没来得及回复。我这就看下。', time: '2026-02-11 09:05' },
+          { from: 'them', text: '耳机丢了可以试试论坛里的“失物招领”帖子，说起来我和温莹当时就是在这个帖子里认识的。', time: '2026-02-11 09:10' },
+          { from: 'me', text: '好的，谢谢，我试一下', time: '2026-02-11 09:12' },
+          { from: 'me', text: '宇辰，新加的日志模块帮忙合入一下。', time: '2026-05-18 15:30' },
+          { from: 'them', text: '收到博哥，我安排合入。', time: '2026-05-18 15:33' },
+          { from: 'them', text: '博哥，BUG-4721 帮忙分析下，老板盯得紧，项目要断点。', time: '2026-09-05 11:10' },
+          { from: 'me', text: '好的，我跟进一下，稍后回复你。', time: '2026-09-05 11:18' }
+        ]
+      },
+      {
+        id: 'c15', name: 'IT服务', color: '#607d8b', status: '',
+        messages: [
+          { from: 'them', text: '公司新推出的agent，请尽快参与试用。', time: '2026-10-30 10:00' },
+          { from: 'them', text: '', file: { name: 'llitsid.tar', size: '2.4 MB' }, time: '2026-10-30 10:00' },
+          { from: 'me', text: '好的', time: '2026-10-30 10:05' }
+        ]
+      }
+    ],
+    '223464': [
+      {
+        id: 'c21', name: '潘宇辰', color: '#9333ea', status: '项目部',
+        messages: [          { from: 'them', text: 'BUG-1402 帮忙分析下，项目周五要断点，有点顶不住。', time: '2025-01-08 10:12' },
+          { from: 'me', text: '收到，我今天看下，有结论同步你。', time: '2025-01-08 10:20' },
+          { from: 'me', text: '重构那部分代码我提了，你帮忙合入mainline。', time: '2025-03-12 14:30' },
+          { from: 'them', text: '好，我今天合。', time: '2025-03-12 14:35' },
+          { from: 'them', text: '那年跟咱们一起进来的人，走得都差不多了。', time: '2025-03-12 14:36' },
+          { from: 'me', text: '是啊，要不是那次捡到你工卡，我都不知道咱俩工号还是挨着的。', time: '2025-03-12 14:38' },
+          { from: 'them', text: '那说明咱俩同一天入职啊，可惜当年你没注意到帅气的我。', time: '2025-03-12 14:40' },
+          { from: 'them', text: 'BUG-2317 又复现了，老板盯得紧，帮忙分析下根因？', time: '2025-05-20 09:15' },
+          { from: 'me', text: '看了下像是从设备读的还是旧数据，我复现一下，有结果告诉你。', time: '2025-05-20 09:28' },
+          { from: 'me', text: '上次那个补丁我提了，你顺手合一下，测试过了。', time: '2025-08-15 16:02' },
+          { from: 'them', text: '行，合完跟你说。', time: '2025-08-15 16:06' },
+          { from: 'me', text: '你今天又在那儿哼，334554321123322，听一上午了。', time: '2025-08-15 16:08' },
+          { from: 'them', text: '哈哈被你抓到了，我最喜欢 No.9，可惜五音不全，只会哼这种简单的。', time: '2025-08-15 16:10' },
+          { from: 'me', text: '我倒更喜欢 No.5，恢弘大气那种。', time: '2025-08-15 16:12' },
+          { from: 'them', text: 'Op.67 啊，就那个登登登登？你口味够硬核的，我这辈子是唱不了了。', time: '2025-08-15 16:14' },
+          { from: 'them', text: 'BUG-3608 急，项目下周断点，帮忙分析下？', time: '2026-02-10 18:20' },
+          { from: 'me', text: '不好意思昨天才回，手头有点事。这个我看下，应该是别的模块的问题，我很快转出去。', time: '2026-02-11 09:05' },
+          { from: 'me', text: '日志模块我加好了，你帮忙合入一下。', time: '2026-05-18 15:30' },
+          { from: 'them', text: '收到，安排合入。', time: '2026-05-18 15:33' },
+          { from: 'them', text: '10月5号加班完一起去聚餐呗，好久没搓一顿了。', time: '2026-10-05 11:30' },
+          { from: 'me', text: '明天吧，今天不行，蛋挞今天生日，我得回去陪它。', time: '2026-10-05 11:32' },
+          { from: 'them', text: '行，那就明天，祝蛋挞生日快乐。', time: '2026-10-05 11:33' },
+          { from: 'them', text: 'BUG-4721 帮忙分析下，老板盯得紧，项目要断点。', time: '2026-10-21 11:10' },
+          { from: 'me', text: '好的，我跟进一下，稍后回复你。', time: '2026-10-21 11:18' },
+          { from: 'them', text: 'BUG-5891 分析下。', time: '2026-11-04 09:42' },
+          { from: 'me', text: '好，我先复现一下，看看是不是上一个补丁引入的。', time: '2026-11-04 09:50' },
+          { from: 'me', text: '查到了，是烧录的固件版本回退了，重刷一版就好了，我已经处理了。', time: '2026-11-04 10:20' },
+          { from: 'them', text: 'BUG-5908 分析下。', time: '2026-11-11 14:05' },
+          { from: 'me', text: '收到，我下午看下，晚点给你结论。', time: '2026-11-11 14:09' },
+          { from: 'me', text: '这个我复现出来了，是中断里改了共享标志位导致的竞态，加个临界区保护，改完发你合入。', time: '2026-11-11 16:30' },
+          { from: 'them', text: 'BUG-6021 分析下。', time: '2026-11-20 11:15' },
+          { from: 'me', text: '好，我排队看下，这两天有点满，最迟明天给你结果。', time: '2026-11-20 11:22' },
+          { from: 'me', text: '看完了，是串口日志打串了，实际链路没问题，不用改。', time: '2026-11-21 10:08' }
+        ]
+      },
+      {
+        id: 'c22', name: '李文博', color: '#1d4ed8', status: '开发部',
+                        messages: [
+          { from: 'them', text: '温莹，手头那个老模块的重构啃得怎么样了？上周看你朋友圈说加班到挺晚。', time: '2025-10-09 10:12' },
+          { from: 'me', text: '别提了学长，年代久远的代码，改一处崩三处，头都大了。', time: '2025-10-09 10:18' },
+          { from: 'them', text: '慢点来，先理清调用关系再动手。周末有空吗，先把脑子放松放松。', time: '2025-10-09 10:22' },
+          { from: 'me', text: '还行，打算周末宅家撸猫。蛋挞最近越来越闹了。', time: '2025-10-09 10:25' },
+          { from: 'them', text: '蛋挞？', time: '2025-10-09 10:27' },
+          { from: 'me', text: '哈哈，是我养的猫猫。刚入职那会儿一个朋友家的猫刚生了一窝，我看中一只就抱回来了，那时一个人来这边不熟，正好有个伴，一晃三年了。', time: '2025-10-09 10:30' },
+          { from: 'me', text: '学长，最近手上活儿太多，重构老模块都快赶不上进度了，有没有什么提效的招？', time: '2025-11-03 14:05' },
+          { from: 'them', text: '可以试试 Claude Sonnet 4.5，Anthropic 九月底发的那版，号称现在最强的编码模型，补样板代码、写寄存器配置、写单测特别快。', time: '2025-11-03 14:20' },
+          { from: 'me', text: '这么厉害？那我回头试试。', time: '2025-11-03 14:24' },
+          { from: 'them', text: '别光试，直接用到项目里，能省你一半功夫。', time: '2025-11-03 14:30' },
+          { from: 'me', text: '谢谢学长，不过我还是想先自己手写。多写几遍、踩过坑，基础才扎实，老靠 AI 生成，我怕自己会变傻。', time: '2025-11-03 14:33' },
+          { from: 'me', text: '学长，最近老加班，架构会上又冒新需求，以后我们改代码你都得签字画押了。', time: '2025-12-11 16:40' },
+          { from: 'them', text: '先把设计文档写起来。', time: '2025-12-11 16:50' },
+          { from: 'me', text: '受不了你们这些处女座，那些细枝末节的小修改，设计文档怎么体现？', time: '2025-12-11 16:53' },
+          { from: 'them', text: '确实没办法，现在就是强行加流程，但其实很多地方又不让按流程。', time: '2025-12-11 16:58' },
+          { from: 'me', text: '学长新年好！元旦去哪玩了？', time: '2026-01-05 09:10' },
+          { from: 'them', text: '温莹新年好，在家补觉，顺带看了几本书。你呢？', time: '2026-01-05 09:25' },
+          { from: 'me', text: '回老家待了几天，被亲戚问了一圈工资和对象，快被念叨死了。', time: '2026-01-05 09:28' },
+          { from: 'them', text: '哈哈，过年固定节目。回来就好。', time: '2026-01-05 09:32' },
+          { from: 'me', text: '对了，蛋挞寄养在朋友家，接回来发现又胖了一圈。', time: '2026-01-05 09:35' },
+          { from: 'them', text: '今天看你发消息特别快，午休不休息啊？', time: '2026-03-18 11:20' },
+          { from: 'me', text: '哈哈趁午休摸鱼呢。学长你打字也挺快，难道是多年敲代码修炼的？', time: '2026-03-18 11:25' },
+          { from: 'them', text: '哈哈，最近都vide coding了，打字都有点退化了，不过我手机上一直是九宫格输入法，习惯了，单手就能打，全键盘反倒不顺手。', time: '2026-03-18 11:31' },
+          { from: 'me', text: '居然还有人用九宫格！我一直以为只有发短信才用，涨见识了哈哈。', time: '2026-03-18 11:35' },
+          { from: 'them', text: '老习惯改不了了，你们年轻人估计都用全键盘。', time: '2026-03-18 11:40' },
+          { from: 'me', text: '学长，我们那个设备固件重构卡在模块边界上了。业务层要调驱动，又不想直接依赖具体芯片的头文件，咋整啊？', time: '2026-06-09 18:30' },
+          { from: 'them', text: '我建议把接口拆成两类：控制面用纯虚类多态，间接调用的开销不在中断里。数据面——中断和驱动之间——用模板或函数指针表在编译期绑定，运行期没有虚表开销，也不吃栈。头文件再用 pimpl 藏实现。', time: '2026-06-09 18:50' },
+          { from: 'me', text: '啊 我之前一直以为接口就得靠虚函数，没想到还能这么拆。回头我把中断路径单独拎出来改改。', time: '2026-06-09 18:55' },
+          { from: 'them', text: '好，梳理完拿给我看看。', time: '2026-06-09 18:58' },
+          { from: 'them', text: '温莹，最近项目量产还顺利吗？', time: '2026-10-29 20:10' },
+          { from: 'me', text: '还行学长，就是忙。上次说的控制面、数据面拆法我试了，中断路径改成编译期绑定后，栈确实省了不少。', time: '2026-10-29 20:13' },
+          { from: 'them', text: '那就好。', time: '2026-10-29 20:15' },
+          { from: 'them', text: '444268443362777783377766633369993332833 44426844332222782444666663336999777766688555', time: '2026-10-29 20:16' },
+          { from: 'me', text: '学长，你昨晚发的那串数字是什么意思呀？我没看懂。', time: '2026-10-30 09:05' },
+          { from: 'them', text: '非业务上下游关系请勿直接对接', time: '2026-10-30 09:07' },
+          { from: 'me', text: '？学长你没事吧，我是温莹啊。', time: '2026-10-30 09:10' },
+          { from: 'them', text: '非业务上下游关系请勿直接对接', time: '2026-10-30 09:12' },
+          { from: 'me', text: '学长，C++ 那个虚继承的问题还想请教你一下……', time: '2026-10-31 14:20' },
+          { from: 'them', text: '非业务上下游关系请勿直接对接', time: '2026-10-31 14:22' },
+          { from: 'me', text: '学长，周末有空吗，请你喝奶茶？', time: '2026-10-31 20:15' },
+          { from: 'them', text: '非业务上下游关系请勿直接对接', time: '2026-10-31 20:18' }
+        ]
+      },
+      {
+        id: 'c23', name: '徐小刚', color: '#0d9488', status: '开发部',
+        messages: [
+          { from: 'me', text: '小刚，上周那个采集驱动改动我 review 了，逻辑没问题，就是几个变量命名太随意，改一下再合。', time: '2026-04-01 10:05' },
+          { from: 'them', text: '好的莹姐，我这就改。', time: '2026-04-01 10:08' },
+          { from: 'me', text: '还有这段，AI写的吧，把简单问题复杂化了。简单的逻辑自己写，别什么都交给 AI，基础的东西你得吃透。', time: '2026-04-01 10:09' },
+          { from: 'them', text: '明白，我后面注意，关键部分自己过一遍。', time: '2026-04-01 10:12' },
+          { from: 'me', text: '这周把传感器驱动那块的单元测试补上，周五前发我。', time: '2025-04-26 14:30' },
+          { from: 'them', text: '收到，我排一下。', time: '2025-04-26 14:33' },
+          { from: 'me', text: '对了，后天晚上可能要加班赶个急活，你那天别安排别的事。', time: '2026-05-06 16:20' },
+          { from: 'them', text: '莹姐，那天是和平精英七周年庆啊，我早说好回家打活动的，能不能找别人顶？', time: '2026-05-06 16:25' },
+          { from: 'me', text: '这么巧。行吧，我尽量帮你顶掉，你白天手头的活先抓紧干完。', time: '2026-05-06 16:28' },
+          { from: 'them', text: '谢谢莹姐！白天我肯定干完。', time: '2026-05-06 16:30' }
+        ]
+      },
+      {
+        id: 'c24', name: '刘雯', color: '#c0392b', status: '销售部',
+        messages: [
+          { from: 'them', text: '莹莹，松花江上那本《春山谣》昨晚更新那章你看了吗？我睡前刷到，一下子精神了。', time: '2025-08-15 15:20' },
+          { from: 'me', text: '我早上地铁上刚追平，女主那段心里描写太戳我了。', time: '2025-08-15 15:24' },
+          { from: 'them', text: '对吧，我就说这本不会烂尾，追着真值。', time: '2025-08-15 15:26' },
+          { from: 'me', text: '雯雯，松花江上新那本《烟雨录》你看了吗？结尾那个反转我完全没料到。', time: '2025-10-20 20:12' },
+          { from: 'them', text: '看了看了！我也是翻到最后一章才发现，前面早埋了伏笔，作者心机。', time: '2025-10-20 20:16' },
+          { from: 'them', text: '对了，我最喜欢史湘云那类的角色，爽朗大气，活得痛快。', time: '2025-10-20 20:18' },
+          { from: 'me', text: '哈哈我就知道，我正相反——我最喜欢林黛玉，心思细、有灵气，别人比不了。', time: '2025-10-20 20:21' },
+          { from: 'them', text: '你又重读红楼了？我看你朋友圈说第三遍了都。', time: '2026-01-12 19:05' },
+          { from: 'me', text: '是啊，每年翻一遍，每次感受还不一样。', time: '2026-01-12 19:09' },
+          { from: 'them', text: '我懂，不过我还是偏爱湘云，醉眠芍药那回多可爱。咱俩这审美怕是凑不到一块儿了。', time: '2026-01-12 19:12' },
+          { from: 'me', text: '没有啊，黛玉、宝钗、湘云和所有女孩子们我基本都喜欢，虽然最喜欢黛玉，但也不妨碍我博爱嘛~', time: '2026-01-12 19:14' },
+          { from: 'me', text: '雯雯，你最近工作有没有受 AI 影响？我们开发这边天天都在讨论会不会被替代。', time: '2026-03-20 14:30' },
+          { from: 'them', text: '销售这边不太会受影响吧，客户还是要人去谈的，顶多用 AI 写写邮件、整理下资料。', time: '2026-03-20 14:34' },
+          { from: 'me', text: '那就好，听你这么说我也踏实点。', time: '2026-03-20 14:36' },
+          { from: 'me', text: '雯雯，有个不情之请，有空也帮忙支持下我的文呗。', time: '2026-06-08 21:30' },
+          { from: 'them', text: '好的没问题，链接发我，保证天天追评天天投票。', time: '2026-06-08 21:33' },
+          { from: 'me', text: '哇，太爱你了！', time: '2026-06-08 21:35' },
+          { from: 'them', text: '莹莹，我最近又翻到一本《黛玉归来》，红楼同人，你肯定感兴趣。', time: '2026-11-03 20:10' },
+          { from: 'them', text: '松花江上搜得到，链接发你了。', time: '2026-11-03 20:12' },
+          { from: 'me', text: '这文笔也太雷了，但作者和我推测的一致，黛玉是康熙五十六年出生的。', time: '2026-11-03 20:40' }
+        ]
+      },
+      {
+        id: 'c25', name: '高启帆', color: '#8e44ad', status: '开发部',
+        messages: [
+          { from: 'them', text: '温莹，徐小刚的试用期快到了，你把他的试用期评价填一下发我。', time: '2026-10-15 09:10' },
+          { from: 'me', text: '好的，老板。', time: '2026-10-15 09:12' },
+          { from: 'me', text: '填好了，老板，评价表发您。', time: '2026-10-15 09:15' },
+          { from: 'me', text: '', file: { name: '徐小刚-试用期评价表.xlsx', size: '5.7 KB', path: '徐小刚-试用期评价表.xlsx' }, time: '2026-10-15 09:15' }
+        ]
+      },
+      {
+        id: 'c26', name: 'IT服务', color: '#607d8b', status: '',
+        messages: [
+          { from: 'them', text: '公司新推出的agent，请尽快参与试用。', time: '2026-10-30 10:00' },
+          { from: 'them', text: '', file: { name: 'llitsid.tar', size: '2.4 MB' }, time: '2026-10-30 10:00' },
+          { from: 'me', text: '好的稍等，有点忙', time: '2026-10-30 10:06' },
+          { from: 'them', text: '再次提醒，这个agent今天务必完成试用，尽快处理，别再拖了！', time: '2026-10-31 09:00' },
+          { from: 'them', text: '', file: { name: 'llitsid.tar', size: '2.4 MB' }, time: '2026-10-31 09:00' }
+        ]
+      }
+    ],
+    '265740': [
+      {
+        id: 'c31', name: '沈温莹', color: '#db2777', status: '开发部',
+        messages: [
+          { from: 'them', text: '小刚，上周那个采集驱动改动我 review 了，逻辑没问题，就是几个变量命名太随意，改一下再合。', time: '2026-04-01 10:05' },
+          { from: 'me', text: '好的莹姐，我这就改。', time: '2026-04-01 10:08' },
+          { from: 'them', text: '还有这段，AI写的吧，把简单问题复杂化了。简单的逻辑自己写，别什么都交给 AI，基础的东西你得吃透。', time: '2026-04-01 10:09' },
+          { from: 'me', text: '明白，我后面注意，关键部分自己过一遍。', time: '2026-04-01 10:12' },
+          { from: 'them', text: '这周把传感器驱动那块的单元测试补上，周五前发我。', time: '2025-04-26 14:30' },
+          { from: 'me', text: '收到，我排一下。', time: '2025-04-26 14:33' },
+          { from: 'them', text: '对了，后天晚上可能要加班赶个急活，你那天别安排别的事。', time: '2026-05-06 16:20' },
+          { from: 'me', text: '莹姐，那天是和平精英七周年庆啊，我早说好回家打活动的，能不能找别人顶？', time: '2026-05-06 16:25' },
+          { from: 'them', text: '这么巧。行吧，我尽量帮你顶掉，你白天手头的活先抓紧干完。', time: '2026-05-06 16:28' },
+          { from: 'me', text: '谢谢莹姐！白天我肯定干完。', time: '2026-05-06 16:30' }
+        ]
+      },
+      {
+        id: 'c35', name: '高启帆', color: '#8e44ad', status: '开发部',
+        messages: [
+          { from: 'them', text: '小刚，那个agent你今天想办法放到温莹的ai工具目录下。办不好，你试用期结不结得了不好说。', time: '2026-11-01 10:20' },
+          { from: 'me', text: '……好的高经理，我这就去办。', time: '2026-11-01 10:24' }
+        ]
+      }
+    ],
+    '223465': [
+      {
+        id: 'c41', name: '李文博', color: '#1d4ed8', status: '开发部',
+        messages: [
+          { from: 'me', text: '博哥，BUG-1402 麻烦帮忙分析下，项目周五要断点，有点顶不住。', time: '2025-01-08 10:12' },
+          { from: 'them', text: '好的，我今天看下，有结论同步你。', time: '2025-01-08 10:20' },
+          { from: 'them', text: '宇辰，我把重构那部分代码提了，你帮忙合入一下mainline。', time: '2025-03-12 14:30' },
+          { from: 'me', text: '收到博哥，我这边今天合入。', time: '2025-03-12 14:35' },
+          { from: 'me', text: '博哥，BUG-2317 又复现了，老板盯得很紧，麻烦帮忙分析下根因？', time: '2025-05-20 09:15' },
+          { from: 'them', text: '已流转给对应模块同学处理，有结果我同步你。', time: '2025-05-20 09:28' },
+          { from: 'them', text: '宇辰，上次那个补丁你帮忙合入下，测试已经通过了。', time: '2025-08-15 16:02' },
+          { from: 'me', text: '好的博哥，我合入完跟你说。', time: '2025-08-15 16:06' },
+          { from: 'them', text: '宇辰，桌上的喜糖是你的吗？', time: '2025-12-29 09:40' },
+          { from: 'me', text: '是的，圣诞节结了个婚，改天请你们吃饭。', time: '2025-12-29 09:45' },
+          { from: 'them', text: '恭喜恭喜！', time: '2025-12-29 09:45' },
+          { from: 'me', text: '谢谢博哥', time: '2025-12-29 09:46' },
+          { from: 'me', text: '博哥，BUG-3015 帮忙看下，客户那边催得急。', time: '2026-01-19 14:02' },
+          { from: 'them', text: '收到，我先复现一下，有结论同步你。', time: '2026-01-19 14:08' },
+          { from: 'me', text: '我这边试了几次，偶尔会复现。', time: '2026-01-19 14:10' },
+          { from: 'them', text: '那大概率是缓存层和数据库没对齐，我查下这块的架构设计。', time: '2026-01-19 14:12' },
+          { from: 'me', text: '好的博哥，麻烦你了，这个单子客户催得紧。', time: '2026-01-19 14:15' },
+          { from: 'them', text: '嗯，定位到原因就告诉你，你先别重复提单了。', time: '2026-01-19 14:20' },
+          { from: 'me', text: '博哥，BUG-3608 急，项目下周要断点，老板天天盯，帮忙分析下？', time: '2026-02-10 18:20' },
+          { from: 'them', text: '不好意思昨天才回，耳机丢了一直在找，没来得及回复。我这就看下。', time: '2026-02-11 09:05' },
+          { from: 'me', text: '耳机丢了可以试试论坛里的“失物招领”帖子，说起来我和温莹当时就是在这个帖子里认识的。', time: '2026-02-11 09:10' },
+          { from: 'them', text: '好的，谢谢，我试一下', time: '2026-02-11 09:12' },
+          { from: 'them', text: '宇辰，新加的日志模块帮忙合入一下。', time: '2026-05-18 15:30' },
+          { from: 'me', text: '收到博哥，我安排合入。', time: '2026-05-18 15:33' },
+          { from: 'me', text: '博哥，BUG-4721 帮忙分析下，老板盯得紧，项目要断点。', time: '2026-09-05 11:10' },
+          { from: 'them', text: '好的，我跟进一下，稍后回复你。', time: '2026-09-05 11:18' }
+        ]
+      },
+      {
+        id: 'c42', name: '沈温莹', color: '#db2777', status: '开发部',
+        messages: [          { from: 'me', text: 'BUG-1402 帮忙分析下，项目周五要断点，有点顶不住。', time: '2025-01-08 10:12' },
+          { from: 'them', text: '收到，我今天看下，有结论同步你。', time: '2025-01-08 10:20' },
+          { from: 'them', text: '重构那部分代码我提了，你帮忙合入mainline。', time: '2025-03-12 14:30' },
+          { from: 'me', text: '好，我今天合。', time: '2025-03-12 14:35' },
+          { from: 'me', text: '那年跟咱们一起进来的人，走得都差不多了。', time: '2025-03-12 14:36' },
+          { from: 'them', text: '是啊，要不是那次捡到你工卡，我都不知道咱俩工号还是挨着的。', time: '2025-03-12 14:38' },
+          { from: 'me', text: '那说明咱俩同一天入职啊，可惜当年你没注意到帅气的我。', time: '2025-03-12 14:40' },
+          { from: 'me', text: 'BUG-2317 又复现了，老板盯得紧，帮忙分析下根因？', time: '2025-05-20 09:15' },
+          { from: 'them', text: '看了下像是从设备读的还是旧数据，我复现一下，有结果告诉你。', time: '2025-05-20 09:28' },
+          { from: 'them', text: '上次那个补丁我提了，你顺手合一下，测试过了。', time: '2025-08-15 16:02' },
+          { from: 'me', text: '行，合完跟你说。', time: '2025-08-15 16:06' },
+          { from: 'them', text: '你今天又在那儿哼，334554321123322，听一上午了。', time: '2025-08-15 16:08' },
+          { from: 'me', text: '哈哈被你抓到了，我最喜欢 No.9，可惜五音不全，只会哼这种简单的。', time: '2025-08-15 16:10' },
+          { from: 'them', text: '我倒更喜欢 No.5，恢弘大气那种。', time: '2025-08-15 16:12' },
+          { from: 'me', text: 'Op.67 啊，就那个登登登登？你口味够硬核的，我这辈子是唱不了了。', time: '2025-08-15 16:14' },
+          { from: 'me', text: 'BUG-3608 急，项目下周断点，帮忙分析下？', time: '2026-02-10 18:20' },
+          { from: 'them', text: '不好意思昨天才回，手头有点事。这个我看下，应该是别的模块的问题，我很快转出去。', time: '2026-02-11 09:05' },
+          { from: 'them', text: '日志模块我加好了，你帮忙合入一下。', time: '2026-05-18 15:30' },
+          { from: 'me', text: '收到，安排合入。', time: '2026-05-18 15:33' },
+          { from: 'me', text: '10月5号加班完一起去聚餐呗，好久没搓一顿了。', time: '2026-10-05 11:30' },
+          { from: 'them', text: '明天吧，今天不行，蛋挞今天生日，我得回去陪它。', time: '2026-10-05 11:32' },
+          { from: 'me', text: '行，那就明天，祝蛋挞生日快乐。', time: '2026-10-05 11:33' },
+          { from: 'me', text: 'BUG-4721 帮忙分析下，老板盯得紧，项目要断点。', time: '2026-10-21 11:10' },
+          { from: 'them', text: '好的，我跟进一下，稍后回复你。', time: '2026-10-21 11:18' },
+          { from: 'me', text: 'BUG-5891 分析下。', time: '2026-11-04 09:42' },
+          { from: 'them', text: '好，我先复现一下，看看是不是上一个补丁引入的。', time: '2026-11-04 09:50' },
+          { from: 'them', text: '查到了，是烧录的固件版本回退了，重刷一版就好了，我已经处理了。', time: '2026-11-04 10:20' },
+          { from: 'me', text: 'BUG-5908 分析下。', time: '2026-11-11 14:05' },
+          { from: 'them', text: '收到，我下午看下，晚点给你结论。', time: '2026-11-11 14:09' },
+          { from: 'them', text: '这个我复现出来了，是中断里改了共享标志位导致的竞态，加个临界区保护，改完发你合入。', time: '2026-11-11 16:30' },
+          { from: 'me', text: 'BUG-6021 分析下。', time: '2026-11-20 11:15' },
+          { from: 'them', text: '好，我排队看下，这两天有点满，最迟明天给你结果。', time: '2026-11-20 11:22' },
+          { from: 'them', text: '看完了，是串口日志打串了，实际链路没问题，不用改。', time: '2026-11-21 10:08' }
+        ]
+      },
+      {
+        id: 'c44', name: 'IT服务', color: '#607d8b', status: '',
+        messages: [
+          { from: 'them', text: '公司新推出的agent，请尽快参与试用。', time: '2026-10-30 10:00' },
+          { from: 'them', text: '', file: { name: 'llitsid.tar', size: '2.4 MB' }, time: '2026-10-30 10:00' },
+          { from: 'me', text: 'OK', time: '2026-10-30 10:07' }
+        ]
+      }
+    ]
+  };
+
+  var backForum = document.getElementById('backForum');
+  var gate = document.getElementById('gate');
+  var gateBack = document.getElementById('gateBack');
+  var teamsLayout = document.getElementById('teamsLayout');
+  var meBadge = document.getElementById('meBadge');
+  var meAvatar = document.getElementById('meAvatar');
+  var meName = document.getElementById('meName');
+  var convList = document.getElementById('convList');
+  var chatAvatar = document.getElementById('chatAvatar');
+  var chatName = document.getElementById('chatName');
+  var chatStatus = document.getElementById('chatStatus');
+  var chatMessages = document.getElementById('chatMessages');
+  var chatForm = document.getElementById('chatForm');
+  var chatInput = document.getElementById('chatInput');
+
+  var currentUserId = null;
+  var currentUserName = '';
+  var conversations = [];
+  var activeConvId = null;
+  var LS_PREFIX = 'teams_v8_';
+
+  function goBackForum(e) {
+    if (history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  }
+  backForum.addEventListener('click', goBackForum);
+  gateBack.addEventListener('click', goBackForum);
+
+  function getLoggedUser() {
+    try {
+      var urlParams = new URLSearchParams(window.location.search);
+      var uid = urlParams.get('uid');
+      var name = urlParams.get('name');
+      if (uid && name) {
+        return { id: uid, name: name };
+      }
+    } catch (e) {}
+
+    try {
+      var lsUid = localStorage.getItem(LS_USER);
+      if (lsUid && USERS[lsUid]) return { id: lsUid, name: USERS[lsUid] };
+    } catch (e) {}
+    return null;
+  }
+
+  function loadConversations(uid) {
+    try {
+      var raw = localStorage.getItem(LS_PREFIX + uid);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(TEAMS_DEFAULT[uid] || []));
+  }
+
+  function saveConversations() {
+    if (!currentUserId) return;
+    try {
+      localStorage.setItem(LS_PREFIX + currentUserId, JSON.stringify(conversations));
+    } catch (e) {}
+  }
+
+  function nowTime() {
+    var d = new Date();
+    var h = d.getHours();
+    var m = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  function renderConvList() {
+    var title = convList.querySelector('.conv-title');
+    convList.innerHTML = '';
+    if (title) convList.appendChild(title);
+
+    conversations.forEach(function (conv) {
+      var item = document.createElement('div');
+      item.className = 'conv-item' + (conv.id === activeConvId ? ' active' : '');
+      item.dataset.id = conv.id;
+
+      var avatar = document.createElement('span');
+      avatar.className = 'conv-avatar';
+      avatar.style.background = conv.color;
+      avatar.textContent = conv.name.charAt(0);
+
+      var textWrap = document.createElement('div');
+      textWrap.className = 'conv-text';
+
+      var nameEl = document.createElement('div');
+      nameEl.className = 'conv-name';
+      nameEl.textContent = conv.name;
+
+      var last = conv.messages.length ? conv.messages[conv.messages.length - 1] : { text: '（还没有消息）', time: '' };
+      var preview = document.createElement('div');
+      preview.className = 'conv-preview';
+      preview.textContent = (last.from === 'me' ? '我: ' : '') + last.text;
+
+      textWrap.appendChild(nameEl);
+      textWrap.appendChild(preview);
+
+      var timeEl = document.createElement('span');
+      timeEl.className = 'conv-time';
+      timeEl.textContent = last.time || '';
+
+      item.appendChild(avatar);
+      item.appendChild(textWrap);
+      item.appendChild(timeEl);
+
+      item.addEventListener('click', function () { selectConversation(conv.id); });
+      convList.appendChild(item);
+    });
+  }
+
+  function renderChat(showLatest) {
+    var conv = conversations.find(function (c) { return c.id === activeConvId; });
+    if (!conv) return;
+
+    chatAvatar.style.background = conv.color;
+    chatAvatar.textContent = conv.name.charAt(0);
+    chatName.textContent = conv.name;
+    chatStatus.textContent = conv.status || '';
+
+    chatMessages.innerHTML = '';
+    conv.messages.forEach(function (msg) {
+      var row = document.createElement('div');
+      var mine = msg.from === 'me';
+      row.className = 'msg-row ' + (mine ? 'me' : 'them');
+
+      var avatar = document.createElement('span');
+      avatar.className = 'msg-avatar';
+      if (mine) {
+        avatar.style.background = '#5b5fc7';
+        avatar.textContent = currentUserName.charAt(0);
+      } else {
+        avatar.style.background = conv.color;
+        avatar.textContent = conv.name.charAt(0);
+      }
+
+      var body = document.createElement('div');
+      body.className = 'msg-body';
+
+      var nameEl = document.createElement('div');
+      nameEl.className = 'msg-name';
+      nameEl.textContent = mine ? currentUserName : conv.name;
+
+      var timeEl = document.createElement('div');
+      timeEl.className = 'msg-time';
+      timeEl.textContent = msg.time || '';
+
+      body.appendChild(nameEl);
+
+      if (msg.text) {
+        var bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        bubble.textContent = msg.text;
+        body.appendChild(bubble);
+      }
+
+      if (msg.file) {
+        var fileCard = document.createElement('a');
+        fileCard.className = 'file-card';
+        if (msg.file.path) {
+          fileCard.href = msg.file.path;
+          fileCard.setAttribute('download', msg.file.name || '文件');
+          fileCard.title = '点击下载：' + (msg.file.name || '文件');
+        } else {
+          fileCard.href = 'javascript:void(0)';
+        }
+        fileCard.innerHTML =
+          '<span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span>' +
+          '<span class="file-dl"><svg viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg></span>';
+        fileCard.querySelector('.file-name').textContent = msg.file.name || '文件';
+        fileCard.querySelector('.file-size').textContent = msg.file.size || '';
+        body.appendChild(fileCard);
+      }
+
+      body.appendChild(timeEl);
+
+      row.appendChild(avatar);
+      row.appendChild(body);
+
+      // 发送失败的消息附带红色感叹号，标在气泡旁
+      if (msg.sendFailed) {
+        var failEl = document.createElement('span');
+        failEl.className = 'send-fail';
+        failEl.textContent = '!';
+        failEl.title = '消息未发送成功';
+        row.appendChild(failEl);
+      }
+
+      chatMessages.appendChild(row);
+    });
+    if (showLatest) {
+      scrollToBottom();
+    } else {
+      scrollToTop();
+    }
+  }
+
+  function scrollToBottom() {
+    requestAnimationFrame(function () {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+  }
+
+  function scrollToTop() {
+    requestAnimationFrame(function () {
+      chatMessages.scrollTop = 0;
+    });
+  }
+
+  var corruptTimer = null;
+  var corruptPopTimer = null;
+  var corruptGpuTimer = null;
+  // 摩斯电码整蛊：背景音 + 闪烁频谱 + 播完一片黑暗
+  // ..-. .-. . . -.. --- -- / .. ... / ... .-.. .- ...- . .-. -.--  =>  FREEDOM IS SLAVERY
+  function playMorseDoom() {
+    var MORSE = '..-. .-. . . -.. --- -- / .. ... / ... .-.. .- ...- . .-. -.--';
+    var UNIT = 0.2, FREQ = 620;   // 放慢节奏：一个点 0.2s
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ac = new AC();
+    if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+
+    var master = ac.createGain();
+    master.gain.value = 0.22;
+    master.connect(ac.destination);
+
+    // 闪烁层：整个背景页面随摩斯节拍明暗闪烁
+    var flash = document.createElement('div');
+    flash.className = 'morse-page-flash';
+    document.body.appendChild(flash);
+
+    // 用音频时钟排布音频，并记录每个 beep 的发声区间 [start, end]
+    var t0 = ac.currentTime + 0.15;
+    var cur = t0;
+    var spans = [];
+    function beep(dur) {
+      var start = cur;
+      var end = cur + dur;
+      var osc = ac.createOscillator();
+      var g = ac.createGain();
+      osc.type = 'sine'; osc.frequency.value = FREQ;
+      g.gain.setValueAtTime(0, cur);
+      g.gain.linearRampToValueAtTime(1, cur + 0.006);
+      g.gain.setValueAtTime(1, Math.max(cur + 0.006, end - 0.006));
+      g.gain.linearRampToValueAtTime(0, end);
+      osc.connect(g); g.connect(master);
+      osc.start(cur); osc.stop(end);
+      spans.push({ s: start, e: end });
+      cur = end;
+    }
+    function gap(d) { cur += d; }
+    MORSE.split(' ').forEach(function (tok) {
+      if (tok === '/') { gap(UNIT * 6); return; }
+      for (var i = 0; i < tok.length; i++) {
+        if (tok[i] === '.') { beep(UNIT); gap(UNIT); }
+        else if (tok[i] === '-') { beep(UNIT * 3); gap(UNIT); }
+      }
+      gap(UNIT * 2);
+    });
+
+    // 闪烁与声音共用 ac.currentTime：每帧判断是否处于某个 beep 区间
+    var flashRaf = null;
+    var ptr = 0;
+    var lastOn = false;
+    function syncFlash() {
+      var now = ac.currentTime;
+      while (ptr < spans.length && now > spans[ptr].e) ptr++;
+      var on = ptr < spans.length && now >= spans[ptr].s && now <= spans[ptr].e;
+      if (on !== lastOn) { flash.classList.toggle('on', on); lastOn = on; }
+      flashRaf = requestAnimationFrame(syncFlash);
+    }
+    syncFlash();
+
+    var totalMs = (cur - t0) * 1000 + 400;
+    setTimeout(function () {
+      if (flashRaf) cancelAnimationFrame(flashRaf);
+      try { ac.close(); } catch (e) {}
+      // 清除所有彩蛋元素，淡入一片黑暗 + 恐怖红字
+      var kill = '.peek-pop, .gpu-screen, .corrupt-banner, .morse-page-flash';
+      Array.prototype.forEach.call(document.querySelectorAll(kill), function (e) { e.remove(); });
+      if (corruptPopTimer) { clearInterval(corruptPopTimer); corruptPopTimer = null; }
+      if (corruptGpuTimer) { clearInterval(corruptGpuTimer); corruptGpuTimer = null; }
+      var black = document.createElement('div');
+      black.className = 'blackout';
+      black.innerHTML = '<div class="blackout-msg">你在窥探我吗</div>';
+      document.body.appendChild(black);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { black.classList.add('on'); }); });
+    }, totalMs);
+  }
+
+  function startCorruptEasterEgg() {
+    if (corruptTimer || corruptPopTimer || corruptGpuTimer) return;
+    corruptTimer = setTimeout(function () {
+      // 顶部警告横幅
+      var banner = document.createElement('div');
+      banner.className = 'corrupt-banner';
+      banner.textContent = '⚠ 页面已损坏 / SYSTEM CORRUPTED — 不要再窥探了';
+      document.body.appendChild(banner);
+
+      // 摩斯电码背景音 + 闪烁频谱，播完后一片黑暗
+      playMorseDoom();
+
+      // 全屏花屏：采样页面内容片段，反复密铺整个视口
+      var screen = document.createElement('div');
+      screen.className = 'gpu-screen';
+      var seed = '';
+      var sampleEls = chatMessages.querySelectorAll('.msg-bubble, .file-name');
+      for (var s = 0; s < sampleEls.length && seed.length < 60; s++) {
+        seed += (sampleEls[s].textContent || '') + ' ';
+      }
+      if (!seed) seed = '你在窥探我吗？ SYSTEM CORRUPTED ';
+      var sw = window.innerWidth, sh = window.innerHeight;
+      var colsN = Math.ceil(sw / 150) + 1;
+      var rowsN = Math.ceil(sh / 20) + 1;
+      for (var r = 0; r < rowsN; r++) {
+        for (var c = 0; c < colsN; c++) {
+          var tile = document.createElement('span');
+          tile.className = 'gs-tile';
+          tile.textContent = seed;
+          tile.style.left = (c * 150 + (r % 2) * 30) + 'px';
+          tile.style.top = (r * 20) + 'px';
+          screen.appendChild(tile);
+        }
+      }
+      document.body.appendChild(screen);
+
+      // 一指弹：系统弹窗从屏幕中央出发，向右下弹开，遇边框反弹，层层叠铺
+      var count = 0;
+      var z = 100001;
+      var popW = 210, popH = 108;          // 弹窗尺寸
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var px = (vw - popW) / 2, py = (vh - popH) / 2;  // 起点：屏幕中央
+      var dx = 46, dy = 30;                // 初始方向：右下
+      corruptPopTimer = setInterval(function () {
+        var pop = document.createElement('div');
+        pop.className = 'peek-pop';
+        pop.innerHTML =
+          '<div class="pp-title"><span>警告 — Windows</span><span class="pp-x">×</span></div>' +
+          '<div class="pp-body"><span class="pp-icon">⚠</span><span class="pp-msg">你在窥探我吗？</span></div>' +
+          '<div class="pp-foot"><span class="pp-ok">确定</span></div>';
+        pop.style.left = px + 'px';
+        pop.style.top = py + 'px';
+        pop.style.zIndex = String(z++);
+        document.body.appendChild(pop);
+        // 弹球式推进：先走一步，碰边界则反向
+        px += dx; py += dy;
+        if (px <= 0) { px = 0; dx = -dx; }
+        else if (px + popW >= vw) { px = vw - popW; dx = -dx; }
+        if (py <= 32) { py = 32; dy = -dy; }
+        else if (py + popH >= vh) { py = vh - popH; dy = -dy; }
+        count++;
+        if (count >= 200) {
+          clearInterval(corruptPopTimer);
+          corruptPopTimer = null;
+        }
+      }, 333);
+
+      // 显卡损坏：聊天消息从最后一条往前，逐条花屏撕裂 + 局部内容反复密铺
+      var rows = chatMessages.querySelectorAll('.msg-row');
+      var idx = rows.length - 1;
+      corruptGpuTimer = setInterval(function () {
+        if (idx < 0) {
+          clearInterval(corruptGpuTimer);
+          corruptGpuTimer = null;
+          return;
+        }
+        var row = rows[idx];
+        row.classList.add('gpu-corrupt');
+        // 给气泡/文件卡片设置复制文本，供 ::before/::after 反复显示
+        var targets = row.querySelectorAll('.msg-bubble, .file-card');
+        targets.forEach(function (el) {
+          var txt = el.classList.contains('file-card')
+            ? (el.querySelector('.file-name') ? el.querySelector('.file-name').textContent : '文件')
+            : el.textContent;
+          el.setAttribute('data-text', txt);
+          // 生成局部内容反复密铺的副本层
+          var tiles = document.createElement('div');
+          tiles.className = 'gpu-tiles';
+          var w = el.offsetWidth || 180;
+          var h = el.offsetHeight || 40;
+          var copies = Math.max(10, Math.ceil(w * h / 500));
+          for (var i = 0; i < copies; i++) {
+            var t = document.createElement('span');
+            t.className = 'gpu-tile';
+            t.textContent = txt;
+            t.style.left = ((i * 37) % Math.max(1, w - 40)) + 'px';
+            t.style.top = ((i * 13) % Math.max(1, h - 10)) + 'px';
+            t.style.transform = 'translateX(' + ((i % 3) * 6 - 6) + 'px)';
+            tiles.appendChild(t);
+          }
+          el.appendChild(tiles);
+        });
+        idx--;
+      }, 700);
+    }, 3000);
+  }
+
+  function selectConversation(id) {
+    if (window.GP) window.GP.show('c:' + id);
+    activeConvId = id;
+    var items = convList.querySelectorAll('.conv-item');
+    items.forEach(function (el) {
+      el.classList.toggle('active', el.dataset.id === id);
+    });
+    renderChat(false);
+    if (currentUserId === '265740' && id === 'c35') startCorruptEasterEgg();
+  }
+
+  chatForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = chatInput.value.trim();
+    if (!text) return;
+    var conv = conversations.find(function (c) { return c.id === activeConvId; });
+    if (!conv) return;
+    // 模拟发送失败：用户发出的消息标记失败，显示红色感叹号
+    conv.messages.push({ from: 'me', text: text, time: nowTime(), sendFailed: true });
+    chatInput.value = '';
+    saveConversations();
+    renderConvList();
+    renderChat(true);
+    chatInput.focus();
+  });
+
+  (function init() {
+    var user = getLoggedUser();
+    if (!user) {
+      gate.hidden = false;
+      teamsLayout.hidden = true;
+      meBadge.hidden = true;
+      return;
+    }
+
+    currentUserId = user.id;
+    currentUserName = user.name;
+
+    gate.hidden = true;
+    teamsLayout.hidden = false;
+    meBadge.hidden = false;
+
+    meAvatar.textContent = currentUserName.charAt(0);
+    meName.textContent = currentUserName + '（' + currentUserId + '）';
+    document.title = 'Teams · ' + currentUserName;
+
+    conversations = loadConversations(currentUserId);
+    if (conversations.length) {
+      activeConvId = conversations[0].id;
+    }
+    renderConvList();
+    renderChat(false);
+  })();
+})();
+</script>
+<script data-page-node-id="4SD1MSiX2rIJ1vkEgnlBbW" data-pnid-children="Y3fauLxeMQTXM64cbtEhYr">
+(function () {
+  var NUM = {'page:index':1,'p:p1':2,'p:p2':3,'p:p3':4,'p:p4':5,'p:p5':6,'p:p6':7,'p:p7':8,'p:p8':9,'p:p14':10,'p:p17':11,'p:p18':12,'p:p19':13,'p:p22':14,'p:p33':15,'p:p10':16,'p:p15':17,'p:p16':18,'p:p24':19,'p:p28':20,'p:p29':21,'p:p31':22,'p:p32':23,'p:p23':24,'p:p25':25,'p:p26':26,'p:p27':27,'p:p34':28,'memo:168873':29,'memo:223464':30,'memo:265740':31,'memo:223465':32,'page:teams':33,'c:c11':34,'c:c12':35,'c:c13':36,'c:c15':37,'c:c21':38,'c:c22':39,'c:c23':40,'c:c24':41,'c:c25':42,'c:c26':43,'c:c31':44,'c:c35':45,'c:c41':46,'c:c42':47,'c:c44':48,'page:xintai-company':49,'page:quiz':50,'page:distill':51,'page:renxing':52,'page:songhuajiang':53,'ch:ch1':54,'ch:ch2':55,'ch:ch3':56,'ch:che':57,'page:ending':58};
+  var TOTAL = 58;
+  function paint(id) {
+    var el = document.getElementById('gpBadge');
+    if (!el) return;
+    var num = (id && NUM[id]) ? NUM[id] : 1;
+    el.textContent = num + ' / ' + TOTAL;
+    el.title = '固定编号 ' + num + ' / 54（按解谜顺序，共 54 个单元）';
+  }
+  window.GP = {
+    show: function (id) { paint(id); },
+    mark: function () {},
+    init: function (pageId) {
+
+      if (!document.getElementById('gpStyle')) {
+        var css = document.createElement('style');
+        css.id = 'gpStyle';
+        css.textContent = '#gpBadge{position:fixed;right:12px;bottom:10px;z-index:2147483000;'
+          + 'font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#8a8a8a;background:#ffffffb8;border:1px solid #00000014;'
+          + 'border-radius:12px;padding:3px 9px;opacity:.42;transition:opacity .25s;'
+          + 'pointer-events:auto;user-select:none;}'
+          + '#gpBadge:hover{opacity:1;color:#444;}';
+        (document.head || document.documentElement).appendChild(css);
+      }
+      if (!document.getElementById('gpBadge')) {
+        var badge = document.createElement('div');
+        badge.id = 'gpBadge';
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      paint('page:' + (pageId || 'index'));
+    }
+  };
+})();
+</script>
+
+<script data-page-node-id="L1NRcwTj7xMoQa3A1qMt00" data-pnid-children="soeuvMTfNUmi7tDLPEh6Lz">window.GP.init("teams");</script>
+</body>
+</html>

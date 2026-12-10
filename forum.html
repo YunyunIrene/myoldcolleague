@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html data-page-node-id="kSRPoUfXFCfL470CfC4Q5P" lang="zh-CN">
+<head data-page-node-id="7f6KxPFnFU8faOaDFsURo7">
+
+<meta data-page-node-id="5EJpXN2OXWCNZIuJokBiQr" charset="UTF-8">
+<meta data-page-node-id="j1w5ijh6d2zi3hMQavQA2K" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title data-page-node-id="hfSqc6lGhLrShhuTnSsDmL" data-pnid-children="Yk0S8afYdHPVzIHMazc5ap">新泰论坛</title>
+<style data-page-node-id="lgfticZ8zTShsht1qH2AWt" data-pnid-children="DYuwNXA3W7ZeFKLYPdHHEa">
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  :root {
+    --blue: #0066ff;
+    --blue-hover: #0057d9;
+    --link: #175199;
+    --muted: #8590a6;
+    --border: #ebebeb;
+    --bg: #f6f6f6;
+    --ink: #121212;
+  }
+
+  html { -webkit-text-size-adjust: none; overflow-x: clip; width: 100%; }
+  body {
+    margin: 0;
+    max-width: 100%;
+    position: relative;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.67 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== 顶部导航 ===== */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(18, 18, 18, .04);
+  }
+  .topbar .wrap { padding-top: 13px; padding-bottom: 13px; }
+  .topbar-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; margin-bottom: 12px;
+  }
+  .brand {
+    font-size: 21px; font-weight: 700; color: var(--blue);
+    letter-spacing: -.4px; white-space: nowrap;
+  }
+  .brand::before {
+    content: ""; display: inline-block; flex: 0 0 auto;
+    width: 26px; height: 26px; margin-right: 9px; vertical-align: -3px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230066ff'/%3E%3Cstop offset='1' stop-color='%237c4dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M7 3h18a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H14l-6 5v-5H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='11' cy='13.5' r='1.9'/%3E%3Ccircle cx='16' cy='13.5' r='1.9'/%3E%3Ccircle cx='21' cy='13.5' r='1.9'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+  }
+  .brand-sub {
+    font-size: 11px; font-weight: 600; color: var(--muted);
+    background: #f0f2f5; border-radius: 4px; padding: 2px 7px;
+    vertical-align: 3px; margin-left: 6px; letter-spacing: .5px;
+  }
+  .user-area { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .user-badge {
+    font-size: 13px; color: var(--muted); background: #f6f6f6;
+    border-radius: 20px; padding: 4px 13px; white-space: nowrap;
+    max-width: 180px; overflow: hidden; text-overflow: ellipsis;
+  }
+  .user-badge.logged { color: var(--blue); background: #e8f1ff; font-weight: 600; }
+  .btn-mini {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #e3e3e3; background: #fff; color: #444;
+    border-radius: 6px; padding: 6px 15px; font-size: 13px; cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+    white-space: nowrap; text-decoration: none; font-family: inherit; line-height: 1.6;
+  }
+  .btn-mini:hover { color: var(--blue); border-color: var(--blue); }
+  .btn-mini.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn-mini.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; }
+  #teamsLink { border-color: #dfe4ff; background: #f2f5ff; color: #3355c8; font-weight: 600; }
+  #teamsLink:hover { color: #2446b8; background: #e8eeff; border-color: #c5d0f5; }
+
+  /* ===== 搜索 ===== */
+  .search { display: flex; gap: 10px; }
+  .search input {
+    flex: 1; min-width: 0;
+    border: 1px solid #ebebeb; border-radius: 6px;
+    padding: 10px 14px 10px 40px; font-size: 14px; outline: none;
+    background: #f6f6f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238590a6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.35-4.35'/%3E%3C/svg%3E") no-repeat 14px center;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  .search input::placeholder { color: #a5abb5; }
+  .search input:focus {
+    background-color: #fff; border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(0, 102, 255, .12);
+  }
+  .search button {
+    border: 0; border-radius: 6px; padding: 0 24px; font-size: 14px;
+    font-weight: 500; cursor: pointer; background: var(--blue); color: #fff;
+    transition: background .15s;
+  }
+  .search button:hover { background: var(--blue-hover); }
+  .search button.ghost {
+    background: #fff; color: var(--muted); border: 1px solid #e3e3e3; padding: 0 16px;
+  }
+  .search button.ghost:hover { color: var(--blue); border-color: var(--blue); }
+  .status { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .status.ok { color: #0f9960; }
+  .status.warn { color: #d0342c; }
+
+  /* ===== 备忘录 ===== */
+  .memo-panel {
+    background: #fffdf5; border: 1px solid #f0e4bf; border-radius: 6px;
+    padding: 18px 22px 20px; margin-bottom: 16px;
+  }
+  .memo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .memo-head h2 { margin: 0; font-size: 17px; font-weight: 700; color: #7a5a08; }
+  .memo-head .memo-sub { font-size: 12.5px; font-weight: 400; color: #b3924a; margin-left: 6px; }
+  .memo-head .memo-count { font-size: 12.5px; color: #b3924a; }
+  .memo-note { margin: 0 0 13px; font-size: 12.5px; color: #b3924a; }
+  .memo-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; background: #fff; border: 1px solid #f2e8cc; border-radius: 6px; margin-bottom: 8px; }
+  .memo-item:last-child { margin-bottom: 0; }
+  .memo-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0b34a; flex: 0 0 8px; margin-top: 7px; }
+  .memo-main { flex: 1; min-width: 0; }
+  .memo-text { margin: 0; font-size: 14px; color: #4a3f24; word-break: break-word; }
+  .memo-time { display: block; font-size: 11.5px; color: #b9ad91; margin-top: 2px; }
+  .memo-del { border: 0; background: transparent; color: #c9bfa6; font-size: 17px; line-height: 1; cursor: pointer; padding: 2px 5px; border-radius: 5px; flex: 0 0 auto; transition: color .15s, background .15s; }
+  .memo-del:hover { color: #c0392b; background: #fdf0ee; }
+  .memo-empty { font-size: 13.5px; color: #b3924a; padding: 6px 2px 10px; }
+  .memo-file-card { display: inline-flex; align-items: center; gap: 10px; min-width: 230px; max-width: 100%; padding: 9px 12px; border: 1px solid #e2e6ee; border-radius: 8px; background: #fff; }
+  .memo-file-icon { width: 32px; height: 36px; display: inline-flex; align-items: center; justify-content: center; background: #eef2ff; color: #4b5fc7; border-radius: 5px; flex: 0 0 auto; }
+  .memo-file-icon svg { width: 19px; height: 19px; display: block; }
+  .memo-file-meta { min-width: 0; flex: 1; }
+  .memo-file-name { display: block; font-size: 13.5px; font-weight: 600; color: #2b303a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .memo-file-size { display: block; font-size: 11px; color: #9aa1ab; margin-top: 2px; }
+  .memo-file-status { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; color: #1a9e6a; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .memo-file-status svg { width: 14px; height: 14px; display: block; animation: memoSpin 1s linear infinite; }
+  @keyframes memoSpin { to { transform: rotate(360deg); } }
+  .memo-form { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #f0e2b8; }
+  .memo-form input { flex: 1; min-width: 0; border: 1px solid #e8d9b0; border-radius: 6px; padding: 8px 12px; font: inherit; font-size: 14px; outline: none; background: #fff; transition: border-color .15s, box-shadow .15s; }
+  .memo-form input:focus { border-color: #e0b34a; box-shadow: 0 0 0 3px rgba(224, 179, 74, .15); }
+  .memo-form button { border: 0; border-radius: 6px; padding: 0 18px; font-size: 14px; cursor: pointer; background: #e0b34a; color: #5c4408; font-weight: 600; transition: background .15s; flex: 0 0 auto; }
+  .memo-form button:hover { background: #d4a53a; }
+  body.view-memo #searchForm, body.view-memo #statusBar, body.view-memo #postList, body.view-memo #detailView { display: none !important; }
+  body.view-memo #memoPanel { padding: 26px 30px 28px; border-radius: 8px; box-shadow: 0 6px 24px rgba(180, 150, 60, .1); }
+  body.view-memo #memoPanel .memo-head h2 { font-size: 20px; }
+  body.view-memo #memoPanel .memo-text { font-size: 14.5px; }
+  body.view-memo #memoPanel .memo-item { padding: 11px 12px; }
+
+  main { padding: 20px 0 70px; }
+
+  /* ===== 帖子卡片（知乎回答卡片风格） ===== */
+  .post {
+    position: relative; background: #fff; border: 1px solid var(--border);
+    border-radius: 4px; padding: 18px 20px 16px; margin-bottom: 12px;
+    cursor: pointer; transition: border-color .15s, box-shadow .15s;
+  }
+  .post:hover { border-color: #d6d9df; box-shadow: 0 2px 12px rgba(18, 24, 40, .06); }
+  .post:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .post:hover .post-title { color: var(--blue); }
+  .post-title {
+    font-size: 18px; font-weight: 600; line-height: 1.5; margin: 0 0 10px;
+    color: var(--ink); transition: color .15s;
+    overflow-wrap: break-word; word-break: break-word;
+  }
+  .post-meta {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-size: 13px; color: var(--muted); margin-bottom: 10px;
+  }
+  .avatar {
+    width: 22px; height: 22px; border-radius: 4px; color: #fff;
+    font-size: 11px; font-weight: 600; display: inline-flex;
+    align-items: center; justify-content: center; flex: 0 0 auto; user-select: none;
+  }
+  .post-body { margin: 0 0 8px; font-size: 14.5px; color: #1a1a1a; }
+  .post-body:last-child { margin-bottom: 0; }
+  .post-img {
+    display: block; width: 100%; max-height: 220px; object-fit: cover;
+    border-radius: 4px; border: 1px solid var(--border); margin: 10px 0 12px; background: #f6f8fa;
+  }
+  .detail-body .post-img,
+  .reply-post .post-img { max-height: none; }
+
+  /* 列表预览仅显示标题、作者与时间；正文和回复点开详情页后才显示 */
+  #postList .post .post-content,
+  #postList .post .reply { display: none; }
+  .reply { margin-top: 10px; padding: 9px 12px; background: #f6f8fa; border-left: 3px solid #d5dbe3; border-radius: 0 6px 6px 0; font-size: 13.5px; color: #555d69; }
+  .reply b { color: var(--link); font-weight: 600; }
+
+  .post.is-secret { border: 1px dashed #e3c76b; background: linear-gradient(180deg, #fffdf6, #fff); }
+  .badge-secret {
+    position: absolute; top: -9px; right: 16px; background: var(--gold, #f6c85f);
+    color: #7a5a08; font-size: 11px; font-weight: 600; letter-spacing: .3px;
+    padding: 2px 10px; border-radius: 3px;
+  }
+  @keyframes flashRing { 0% { box-shadow: 0 0 0 0 rgba(0, 102, 255, .45); } 100% { box-shadow: 0 0 0 14px rgba(0, 102, 255, 0); } }
+  .post.flash { animation: flashRing .65s ease-out; }
+
+  /* ===== 详情页 ===== */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e3e3e3;
+    background: #fff; color: #444; border-radius: 6px; padding: 7px 15px;
+    font-size: 13.5px; cursor: pointer; margin-bottom: 14px;
+    transition: color .15s, border-color .15s;
+  }
+  .back-btn:hover { color: var(--blue); border-color: var(--blue); }
+  .detail-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 4px;
+    padding: 28px 32px 32px;
+  }
+  .detail-badge {
+    display: inline-block; background: #f6c85f; color: #7a5a08;
+    font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 3px;
+    margin-bottom: 12px; letter-spacing: .3px;
+  }
+  .detail-title { font-size: 24px; line-height: 1.5; margin: 0 0 12px; font-weight: 600; color: var(--ink); }
+  .detail-body { margin-top: 16px; }
+  .detail-body p { margin: 0 0 14px; font-size: 15px; color: #1a1a1a; line-height: 1.85; }
+  .detail-body p:last-child { margin-bottom: 0; }
+  .detail-body code, .reply-post code { background: #f2f4f7; border-radius: 4px; padding: 1px 5px; font-size: 13px; font-family: ui-monospace, Consolas, monospace; }
+  .replies-head {
+    margin: 28px 0 16px; padding-top: 20px; border-top: 1px solid #f0f0f0;
+    font-size: 17px; font-weight: 600; color: var(--ink);
+  }
+  .replies-head span { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .reply-post {
+    position: relative; background: #fafafa; border: 1px solid #f0f0f0;
+    border-radius: 4px; padding: 14px 16px 12px; margin-bottom: 10px;
+  }
+  .reply-post .post-meta { margin-bottom: 8px; }
+  .reply-post .post-body { margin: 0; font-size: 14px; }
+  .reply-box { margin-top: 24px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
+  .reply-box textarea {
+    width: 100%; min-height: 90px; resize: vertical; border: 1px solid #e3e3e3;
+    border-radius: 6px; padding: 11px 13px; font: inherit; font-size: 14px;
+    outline: none; background: #fff; transition: border-color .15s, box-shadow .15s;
+  }
+  .reply-box textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0, 102, 255, .12); }
+  .reply-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; }
+  .reply-hint { font-size: 12.5px; color: var(--muted); }
+  .reply-actions button {
+    border: 0; background: var(--blue); color: #fff; border-radius: 6px;
+    padding: 9px 22px; font-size: 14px; cursor: pointer; transition: background .15s;
+  }
+  .reply-actions button:hover { background: var(--blue-hover); }
+
+  /* ===== 登录弹窗 ===== */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(18, 24, 40, .45);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+    z-index: 300; animation: maskIn .18s ease-out;
+  }
+  @keyframes maskIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    width: 100%; max-width: 380px; background: #fff; border-radius: 6px;
+    padding: 26px 26px 22px; box-shadow: 0 24px 60px rgba(10, 20, 40, .24);
+    animation: modalIn .2s ease-out;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+  .modal h2 { margin: 0 0 4px; font-size: 20px; color: var(--ink); }
+  .modal .modal-desc { margin: 0 0 18px; font-size: 12.5px; color: var(--muted); }
+  .field { margin-bottom: 13px; }
+  .field label { display: block; font-size: 12.5px; color: #444; margin-bottom: 5px; font-weight: 600; }
+  .field input {
+    width: 100%; border: 1px solid #e3e3e3; border-radius: 6px; padding: 10px 12px;
+    font: inherit; font-size: 14px; outline: none; background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0, 102, 255, .12); }
+  .login-error { min-height: 18px; font-size: 12.5px; color: #d0342c; margin: 2px 0 10px; }
+  .modal-actions { display: flex; gap: 9px; justify-content: flex-end; }
+  .modal-actions button {
+    border-radius: 6px; padding: 9px 20px; font-size: 14px; cursor: pointer;
+    border: 1px solid #e3e3e3; background: #fff; color: #444; transition: background .15s;
+  }
+  .modal-actions button:hover { background: #f6f6f6; }
+  .modal-actions button[type="submit"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .modal-actions button[type="submit"]:hover { background: var(--blue-hover); }
+  .account-tip { margin-top: 16px; padding-top: 13px; border-top: 1px dashed #e8e8e8; font-size: 12px; color: var(--muted); }
+  .account-tip summary { cursor: pointer; color: #444; font-weight: 600; }
+  .account-tip table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .account-tip th, .account-tip td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #f2f2f2; font-weight: 400; }
+  .account-tip th { color: var(--muted); font-size: 11.5px; }
+  .account-tip td code { font-family: ui-monospace, Consolas, monospace; background: #f2f4f7; border-radius: 3px; padding: 0 4px; }
+
+  @media (max-width: 560px) {
+    .post { padding: 15px 14px 13px; }
+    .detail-card { padding: 20px 16px 22px; }
+    .detail-title { font-size: 20px; }
+    .reply-actions { flex-direction: column; align-items: stretch; }
+    .reply-actions button { width: 100%; }
+    .memo-panel { padding: 14px 14px 16px; }
+    .memo-form { flex-direction: column; }
+    .memo-form button { padding: 9px; }
+    .user-badge { max-width: 104px; }
+    body.view-memo #memoPanel { padding: 20px 16px 22px; }
+    .topbar-row { flex-wrap: wrap; }
+    /* 登录态用户区：窄屏允许换行、缩小间距，避免顶到右边缘被截断 */
+    .user-area { flex-wrap: wrap; flex-shrink: 1; min-width: 0; gap: 6px; justify-content: flex-start; }
+    .user-badge { font-size: 12px; padding: 4px 10px; max-width: 96px; }
+    .btn-mini { padding: 6px 10px; font-size: 12px; }
+    /* 搜索行：允许换行，极端窄屏也不会丢失任何按钮 */
+    .search { gap: 6px; flex-wrap: wrap; }
+    .search input { flex: 1 1 100%; min-width: 0; padding-left: 34px; font-size: 13px; }
+    .search button { flex: 1 1 0; min-width: 0; padding: 9px 10px; font-size: 13px; }
+    .search button.ghost { flex: 1 1 0; min-width: 0; padding: 9px 10px; }
+  }
+  /* 系统错误弹窗：删除受保护文件时弹出 */
+  .syserr-mask { position: fixed; inset: 0; z-index: 20000; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+  .syserr { width: 392px; max-width: calc(100% - 36px); background: #f0f0f0; border: 2px solid #0a2a6b; box-shadow: 4px 4px 0 rgba(0,0,0,.35), inset 0 0 0 1px #fff; font: 13px/1.45 "Microsoft YaHei", Tahoma, sans-serif; color: #111; }
+  .syserr-title { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(#0a58d6,#0842a8); color: #fff; padding: 4px 7px; font-weight: 700; font-size: 12px; }
+  .syserr-body { display: flex; gap: 12px; align-items: flex-start; padding: 18px 16px 6px; }
+  .syserr-icon { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #d13438; color: #fff; font: 700 22px/32px Tahoma, sans-serif; text-align: center; }
+  .syserr-msg { white-space: pre-line; padding-top: 2px; }
+  .syserr-foot { display: flex; justify-content: center; padding: 8px 0 16px; }
+  .syserr-ok { min-width: 84px; padding: 4px 12px; background: #f0f0f0; border: 2px outset #fff; border-radius: 2px; font: 700 12px Tahoma, "Microsoft YaHei", sans-serif; cursor: pointer; }
+  .syserr-ok:active { border-style: inset; }
+
+  /* ===== 链接授权门：跳转非安全链接前索要授权码 ===== */
+  .gate-mask { position: fixed; inset: 0; z-index: 20002; background: rgba(8,12,20,.58); display: flex; align-items: center; justify-content: center; padding: 18px; animation: maskIn .18s ease-out; }
+  .gate-box { width: 100%; max-width: 440px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; box-shadow: 0 24px 70px rgba(0,0,0,.35); overflow: hidden; }
+  .gate-head { display: flex; align-items: center; justify-content: space-between; background: #b3261e; color: #fff; padding: 10px 14px; font-size: 13px; font-weight: 700; }
+  .gate-x { cursor: pointer; font-size: 18px; line-height: 1; }
+  .gate-body { padding: 20px 20px 6px; }
+  .gate-warn { font-size: 15px; font-weight: 600; color: #1f2328; margin-bottom: 10px; }
+  .gate-target { font: 12px/1.5 ui-monospace, Consolas, monospace; color: #57606a; background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; padding: 7px 9px; word-break: break-all; margin-bottom: 14px; }
+  #gateInput { width: 100%; border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 12px; font: 14px ui-monospace, Consolas, monospace; outline: none; transition: border-color .15s, box-shadow .15s; }
+  #gateInput:focus { border-color: #b3261e; box-shadow: 0 0 0 2px rgba(179,38,30,.12); }
+  .gate-error { min-height: 18px; color: #b3261e; font-size: 12.5px; margin-top: 6px; }
+  .gate-foot { display: flex; justify-content: flex-end; gap: 9px; padding: 6px 20px 18px; }
+  .gate-foot button { padding: 8px 18px; border-radius: 6px; border: 1px solid #d0d7de; background: #fff; color: #333; font-size: 13.5px; cursor: pointer; }
+  .gate-foot button:hover { background: #f6f6f6; }
+  .gate-foot button.primary { background: #b3261e; border-color: #b3261e; color: #fff; }
+  .gate-foot button.primary:hover { background: #961c16; }
+</style>
+</head>
+<body data-page-node-id="laokEQd5WuIpED2EnIVb7C">
+
+<header data-page-node-id="sNGbCywgU7CVj747yEF2zd" class="topbar">
+  <div data-page-node-id="xnUjzaH1iu0QpQOrhEYsEC" class="wrap">
+    <div data-page-node-id="uMIcJpMg6AMh87XMzC5R4v" class="topbar-row">
+      <div data-page-node-id="XK8UmKNlHdyCfOo69FAg2D" class="brand"><!--pnid:BOGbqNDqMBSh59PGdrryd1-->新泰论坛</div>
+      <div data-page-node-id="iw9ZcfUI7xQu1x0yU0z0B3" class="user-area">
+        <span data-page-node-id="SWO0kBRzMRAA0ElW2VPQGq" class="user-badge" id="userBadge"><!--pnid:2uPpWFLS25v7jFEajV2UUg-->游客</span>
+        <a data-page-node-id="mGIyOoAtrjrIfeqaiAExgI" class="btn-mini" hidden href="teams.html" id="teamsLink"><!--pnid:3cB7RhnTb01xkl3GxwDtXm-->teams</a>
+        <button data-page-node-id="yqIiATZOdqPfJb9flDsSIP" class="btn-mini" hidden id="memoToggleBtn" type="button"><!--pnid:DEeBofE2J3RCCXQDL31UhF-->备忘录</button>
+        <button data-page-node-id="afaEMnssU7GmqC7ANwhCK5" class="btn-mini primary" id="loginBtn" type="button"><!--pnid:jCiSszlLxzBj5Ya80MAxO0-->登录</button>
+        <button data-page-node-id="l4RcizX49T0XyGr4fgN0K4" class="btn-mini" hidden id="logoutBtn" type="button"><!--pnid:GRVBvkMhOEsXyYBYyoxhxB-->退出</button>
+      </div>
+    </div>
+    <form data-page-node-id="XN2vBze8ZMgfy29LIbxZgh" autocomplete="off" class="search" id="searchForm">
+      <input data-page-node-id="WjO00ccwTTKWrxwD9pbOIU" id="searchInput" placeholder="搜索帖子标题、内容或关键词…" type="text">
+      <button data-page-node-id="SQcPNzKXewgRF0CnFgCELv" type="submit"><!--pnid:snxL9CA1558NYqer07L1jf-->搜索</button>
+      <button data-page-node-id="LX5Pk1P7lSp20gds8STvea" class="ghost" id="clearBtn" type="button"><!--pnid:VFmmojUoNYDAO9QtiPg4gX-->清空</button>
+    </form>
+    <div data-page-node-id="abAYONBVtkffdWrdVbkgBb" class="status" id="statusBar"></div>
+    </div>
+  
+</header>
+
+<main data-page-node-id="RUvJl3UR2OWFIiuuC4zWg5" class="wrap">
+  <div data-page-node-id="29gqhle4Og4GKPo0ybUmVA" id="listView">
+    <section data-page-node-id="B7XxjZCY3Epdw8reGzC0oF" class="memo-panel" hidden id="memoPanel">
+      <div data-page-node-id="enrBUNgUlc6VqFYr5ypk6w" class="memo-head">
+        <h2 data-page-node-id="NTHbEQVKWsm5TrtwDHxOIH"><!--pnid:c6u5uxKLwwKV7nfoql1DNy-->我的备忘录 <span data-page-node-id="aeAwvqWOyLPOkYts8ngLxq" class="memo-sub" id="memoUser"></span></h2>
+        <span data-page-node-id="JrIBUK5BXyRARVGLkp1XYe" class="memo-count" id="memoCount"></span>
+      </div>
+      <p data-page-node-id="tg8D6vyb8sTlnuzyrNAr6R" class="memo-note"><!--pnid:NrTnJHnZFQ8O8PHyf49w2z-->这里是你的专属空间。点右上角「返回论坛」即可继续浏览帖子。</p>
+      <div data-page-node-id="wW5gSD8Tj8LEly01BWpp0b" id="memoList"></div>
+      <form data-page-node-id="UQYkySMxOswt1T5q6HNPW8" autocomplete="off" class="memo-form" id="memoForm">
+        <input data-page-node-id="wTW1D0rY2krupc3YvjPKTj" id="memoInput" placeholder="记录一条新备忘…（仅保存在本机浏览器）" type="text">
+        <button data-page-node-id="PpUptcSC6CNbdrmMhDGJ56" type="submit"><!--pnid:z96nsRYtGXFUbtMz5lwsVj-->添加</button>
+      </form>
+    </section>
+
+    <section data-page-node-id="dEwB0RlvQlzz5Ji18HVA5F" id="postList">
+      <article data-page-node-id="pVC1SLjOFQ58hJk30IXpwJ" class="post" data-id="p1" data-keywords="公告 版规 新人" data-public="true" tabindex="0">
+        <h2 data-page-node-id="qHeBeQvArbr1f2vFdL9vUH" class="post-title"><!--pnid:vPk8FYcxLkFNcN0TlwLyZ4-->【公告】新人必读 · 论坛发帖规范与「关键词可见」机制说明</h2>
+        <div data-page-node-id="fADavHMxTJ43UrtTD0VkYX" class="post-meta">
+          <span data-page-node-id="74uagETs2lLONST9St0cRl" class="avatar" style="background:#2f6fed"><!--pnid:1A7vVUh6LMmIvegudsb9cR-->管</span>
+          <span data-page-node-id="LJXqIxVnv8DZEVgpW6DE9V"><!--pnid:SwTzS62wyp6Fmfr4qoT5e5-->管理员</span><span data-page-node-id="xVVuCWw6ENOSfNNgvHfToa"><!--pnid:bTWRMwRVq4MM0ssweVfVv8-->·</span><span data-page-node-id="2OIw22bTD7G4Czb9bnMtdB"><!--pnid:pwo4mFMoxF2ypVy3y8ANs4-->2021‑04‑12</span><span data-page-node-id="xBe4UbhcOiktTD4qIMBOmc"><!--pnid:3xuJRHxqBJXOLEq0W4mkTM-->·</span><span data-page-node-id="QR9fwBResk2mUrvALQ0xdH"><!--pnid:mXHHEDMbMPEsceBoA3fAA2-->置顶</span>
+        </div>
+        <div data-page-node-id="Cm185GlSJ3iobzslMZS4wc" class="post-content">
+          <p data-page-node-id="BRJtL0WW2zwDHyaqELOE6A" class="post-body"><!--pnid:TO1DPhYlwhMUswCx5vOKvE-->欢迎来到公司内部新泰论坛。本论坛有一个特殊设定：<strong data-page-node-id="SNl8aqYXpLAaWWPCxijCgU"><!--pnid:UKLVD160vZ8AsMBNbEP49e-->并非所有帖子都会出现在首页</strong><!--pnid:bUQro2sTnjPAD9YsQ553h7-->。</p>
+          <p data-page-node-id="FBQSN36v6fdzWiMCK2b7sn" class="post-body"><!--pnid:UyW3THvbAtxLCtgP6llqlP-->一部分帖子被标记为「隐藏帖」，默认不展示，只有在搜索框里输入正确的关键词后才会现身。隐藏帖的样式很好认：<strong data-page-node-id="dlujWasWIS4BCXzXNx1ulW"><!--pnid:KvWpxNN2HFrXAhinimucwG-->虚线边框 + 右上角黄色角标</strong><!--pnid:oHuCaFifdIFbtfJKWhnU5H-->。</p>
+          <p data-page-node-id="c3WXQ6UHcGHukJt7h9Ee08" class="post-body"><!--pnid:SvgvtaMtr0zhmWRm3JS087-->另外提醒：请勿在公开帖里剧透隐藏帖的关键词，谢谢配合。</p>
+        </div>
+      </article>
+
+      <!--pnid:gW4GW6IWW86spgoM6TSvst--><!-- AI时间线1：2024年初，ChatGPT 刚火，大家初见新奇 -->
+      <article data-page-node-id="sWkzpGOmtIT0eabmgA7qPU" class="post" data-id="p2" data-keywords="chatgpt 新奇 初见 2024 ai" data-public="true" tabindex="0">
+        <h2 data-page-node-id="jCtO3ljRizZ6atsoNaSJr4" class="post-title"><!--pnid:3aCy7vja0p3ytIl5vGj9KY-->【闲聊】试了试最近刷屏的 ChatGPT，有点被震撼到</h2>
+        <div data-page-node-id="SLPvmRXfet4VmrSPBVlGS3" class="post-meta">
+          <span data-page-node-id="A3Sa1Nnxnt3SOlAE9QEGYc" class="avatar" style="background:#7b5cd6"><!--pnid:cLgelZWBcNhXZwXcMxBTNx-->林</span>
+          <span data-page-node-id="7EC39Vo0YKSa3hTyBllrHN"><!--pnid:ERuIanqgtOe9YDsdMaeB85-->林间小径</span><span data-page-node-id="WsR3Ob2JkTvhQW96k7z2mU"><!--pnid:8u7aNKZx3FjdeZAKG3Q6Ro-->·</span><span data-page-node-id="X62jGqY31KQVoA1lnkL2Vk"><!--pnid:AqG2YIwwGxmk9yAQJx5ckm-->2024‑01‑18</span>
+        </div>
+        <div data-page-node-id="lR2rXZv1OguzmhdH1UhGzB" class="post-content">
+          <p data-page-node-id="UG7DK9AHFWsA5Y3bya8DHB" class="post-body"><!--pnid:KI830Fr9xZ0LrCEa7lKmO5-->朋友发来一个链接，说这个叫 ChatGPT 的东西什么都能聊。我抱着好奇试了试，让它帮忙写周报、改文案、解释专业名词，回答得居然有模有样。</p>
+          <p data-page-node-id="Afa8LEOwuqFts2fvi9lYcb" class="post-body"><!--pnid:Cum9fbkyBmLx5tXcQQaeou-->最惊喜的是它能顺着追问，不像以前那些搜索引擎只会扔链接。当然它偶尔也会一本正经地胡说，但那种「机器真的在跟我对话」的感觉，还是挺新奇的。</p>
+        </div>
+      </article>
+
+      <!--pnid:P7VFoEKl5oNuz00ltxlux6--><!-- 普通生活帖子：周边美食测评（持续更新，一个帖子） -->
+      <article data-page-node-id="srmlhah2wy4z8iJPIgQ8Jb" class="post" data-id="p19" data-keywords="牛肉拉面 奶茶 盖码饭 美食 测评 周边 2026" data-public="true" tabindex="0">
+        <h2 data-page-node-id="qWApUsSZet3nqMKNufPtVb" class="post-title"><!--pnid:4ynMqqgiGE5IDWWUcOzdwH-->【持续更新】公司周边美食测评，吃到一家更一家（长期更新）</h2>
+        <div data-page-node-id="iw772td3wfYRv3JmH38uJ8" class="post-meta">
+          <span data-page-node-id="GTWGG1wDIItk7B93U7hUxA" class="avatar" style="background:#9333ea"><!--pnid:t7drWfKkDJfTpzhq1HT1rO-->突</span>
+          <span data-page-node-id="5DXoCntPGEKX7ze91G0tOZ"><!--pnid:OQZzM5Tzt27rfqxWHUtg8f-->突突突</span><span data-page-node-id="z0EaT7dSiWp9gqF6uxEcHa"><!--pnid:BQs94xGX4zNRtTHAqgb3F8-->·</span><span data-page-node-id="egMO4ce0nlB4DuF55Fb3cu"><!--pnid:2XYXRhCeLPj0CftkHtcfft-->2024‑04‑10 起 · 持续更新</span>
+        </div>
+        <div data-page-node-id="CJk817FUwt8QK9M4et7K47" class="post-content">
+          <p data-page-node-id="aIDcX2q1NUOrfGhRmeOB01" class="post-body"><!--pnid:9MUm4XIZ0FP1WGtW00LTVC-->一个帖子记全公司周边的吃喝，之后吃到新的会在这个帖子里持续补充……</p>
+          <p data-page-node-id="8WNKAkc0bZ5oSeQHku1B7J" class="post-body"><strong data-page-node-id="8FMpc9xoKQ5t63IVOwUmdC"><!--pnid:9HGFmqLdTNeAbVEgcfCA2Z-->【第 1 弹 · 牛肉拉面】</strong><!--pnid:Iz8IZqOjW9LeyD6bdS9eg8-->公司后门那家，汤头清亮，牛肉给得实在，面条现拉、粗细可选。十二点前去基本不排队，辣油也很香，就是确实挺辣的。</p>
+          <img data-page-node-id="xux8ObkWN1FMnz3tSzWGTx" alt="公司周边牛肉拉面实拍" class="post-img" src="image/beef-noodles.png">
+          <p data-page-node-id="EgI41qNiGeEF1pxxmQCZ4b" class="post-body"><strong data-page-node-id="7BxSrWGBkSFwFxKsT0BHLl"><!--pnid:Exdn8lP67LRk09G0ONyBst-->【第 2 弹 · 奶茶】</strong><!--pnid:xIUcM5pVi5T9o22yPlgn8G-->楼下那家茶阿爸奶茶，三分糖刚刚好、冰量给得足，尤其泰奶很不错！另外两家一个太甜、一个出餐慢，暂不推荐。</p>
+          <img data-page-node-id="wIReLaeBYZY03sIBfLEqoe" alt="公司周边奶茶实拍" class="post-img" src="image/milk-tea.png">
+          <p data-page-node-id="DL7CnIqmJlRsUsx4WKmfyk" class="post-body"><strong data-page-node-id="GJihVRGj6EHg5bNtirOp5d"><!--pnid:UPEdifx6d8LTcdTt7ICkaw-->【第 3 弹 · 盖码饭】</strong><!--pnid:baxwPxTkYqOuQSPd79r6Fd-->虽然是苍蝇小馆，但是红烧肉盖码饭非常赞，肉炖得软烂，汤汁拌饭很香，分量也足。小店位置有点偏，中午稍微早点去。</p>
+          <img data-page-node-id="3rTQzbYT0h3opZzOR5lcuS" alt="公司周边盖码饭实拍" class="post-img" src="image/gaifan.png">
+          <p data-page-node-id="9spCYeb7sqxhE9bOZoHE7S" class="post-body"><!--pnid:P5a3hvS9E9sk4SIy0iHc7H-->后续吃到新的继续往上加，欢迎大家在楼下推荐~</p>
+        </div>
+      </article>
+
+      <!--pnid:qfLq8C5ebM4KxcfE7xVVRO--><!-- AI时间线2：2024年中，态度开始分化：有人强烈支持，有人明确反对 -->
+      <article data-page-node-id="o4XNKHetXL1Ofw3xeAB3uY" class="post" data-id="p3" data-keywords="ai 效率 支持 反对 2024 争论" data-public="true" tabindex="0">
+        <h2 data-page-node-id="uUyiYBOPqxgKOalhdgJq6y" class="post-title"><!--pnid:aAkaSaZ8FlomJn8GrrXmVG-->【讨论】AI 写方案只要几分钟，以后是不是不用自己动笔了？</h2>
+        <div data-page-node-id="NiulxqPLwPUXpopTmp6lk9" class="post-meta">
+          <span data-page-node-id="Zx3znM0MZRHmGT4kB2C3VZ" class="avatar" style="background:#c05621"><!--pnid:bYCwFlM7Nq3RvqgSGSnMwn-->试</span>
+          <span data-page-node-id="mg4RQhPoBuUO3YlxF0CA02"><!--pnid:f7OWF1RYo6d2aVs1iCxSg0-->试过的人</span><span data-page-node-id="SpGa8LysEdCeOxzdAjQIrr"><!--pnid:tZtAKZewtsA6gLUfnjVMD6-->·</span><span data-page-node-id="u1qaXUu5TRsfONyU1nHvwW"><!--pnid:9rnm4LnzwgjBa1n6Al5HWy-->2024‑08‑22</span>
+        </div>
+        <div data-page-node-id="tDFbuek2lAViTxtyPrB2rJ" class="post-content">
+          <p data-page-node-id="F3QFM5H3FYLgnfOz2DDITX" class="post-body"><!--pnid:tAwqpobGdM5U1UUKlQh3BS-->我最近用 AI 写方案初稿，以前要忙活一整天的活，半小时就出来了，我把省下的时间全用在改稿和补充细节上，效率确实高了不止一点。</p>
+          <p data-page-node-id="kxS7xt3FcYYca5JAp5cVso" class="post-body"><!--pnid:rJPCiikHPWWQYNFcIxxV5C-->但隔壁同事很抵触，说这种东西写出来的文字没有灵魂，数据还会编造，坚决不肯用。同一个办公室，两种完全不同的态度，谁也说服不了谁。</p>
+        </div>
+      </article>
+
+      <!--pnid:vWtHJzMFYrcd9m9BpgZROZ--><!-- 普通生活帖子：食堂 -->
+      <article data-page-node-id="Va1aQbfO4roeL5J2o0ERxK" class="post" data-id="p6" data-keywords="食堂 饭菜 吐槽 2026" data-public="true" tabindex="0">
+        <h2 data-page-node-id="v8wgyJSDPAPRV5KW93BIz4" class="post-title"><!--pnid:l4FD8gRStvVyzxuHJ6eaRh-->【闲聊】大伙说说，公司食堂哪几个窗口最好吃？</h2>
+        <div data-page-node-id="ob7Gtr4b10RLzyQa0HBGgy" class="post-meta">
+          <span data-page-node-id="nN70xC14tPo7p4uRCcdb0n" class="avatar" style="background:#1a9e6a"><!--pnid:n4fxdLxnzNs9mJtYH0FWy3-->柚</span>
+          <span data-page-node-id="JN4vpfAnUFD8E3zKzIrNNA"><!--pnid:aRkHnDkYPj0iheC4mvyY1u-->柚子茶</span><span data-page-node-id="mE8Yy9AnlyI5FxUmVGYkyr"><!--pnid:ZJVCP8hCpf3F0XjGcEPAiz-->·</span><span data-page-node-id="GaitR73xA4Qpd0X9eyj3zu"><!--pnid:pOwHPSc80pB8zklu6vOXx5-->2024‑11‑15</span>
+        </div>
+        <div data-page-node-id="iVuz26PP9cmx3NHew7vVkz" class="post-content">
+          <p data-page-node-id="YxX6BOUUrRsKbFy4aE415F" class="post-body"><!--pnid:IAPIgL553RxGPElX2ufQEG-->每天中午都在纠结吃什么，大家来聊聊食堂各个窗口的体验。有没有反复回购的菜品？</p>
+        </div>
+      </article>
+
+      <!--pnid:tjYxBzqMARNFAilEp0A1xN--><!-- AI时间线3：2025年初，多模态与AI绘画普及，分歧进一步扩大 -->
+      <article data-page-node-id="uj3Q63UA0iEkhbIHdNbl8I" class="post" data-id="p4" data-keywords="ai 绘画 版权 争议 2025" data-public="true" tabindex="0">
+        <h2 data-page-node-id="sBv5LmOdS1urIA4B08wv8v" class="post-title"><!--pnid:BWd6JaB4wkclDIIsdZB2Cy-->【杂谈】AI 画图已经能以假乱真，这算工具还是威胁？</h2>
+        <div data-page-node-id="SC2TLZFu58ZNlklXk09afP" class="post-meta">
+          <span data-page-node-id="7Ev9MoqSP5QazkfkjHRu2o" class="avatar" style="background:#2f6fed"><!--pnid:S9j1586jQ6PgdPH4iNm2N9-->秋</span>
+          <span data-page-node-id="jI8RqnGMF27wcufwSgNulT"><!--pnid:kjfp5VI5LWTko5qAQNTZEJ-->秋月</span><span data-page-node-id="U28y9zQmg66amniTHBsZsV"><!--pnid:4FeFAEKcfqRmPCdIfjn94J-->·</span><span data-page-node-id="hE8dvxUkGREMGZqb7U29bp"><!--pnid:9BUk9G7r6Jc9gaCamMqye1-->2025‑02‑14</span>
+        </div>
+        <div data-page-node-id="jJoAUs8AOpxAws5EjWAzqQ" class="post-content">
+          <p data-page-node-id="lTLPJDGFKXUGjL2WQsawdd" class="post-body"><!--pnid:rMllpmVTkgmvdIXAoJMxC1-->现在输入几句话就能出一张像样的图，设计同事有人天天在用，出初稿的速度快得飞起，直呼离不开；也有人担心版权和原创性，觉得这样下去设计岗迟早要被替代。</p>
+          <p data-page-node-id="uCF0fyXrDYYAXZUsjS0U4y" class="post-body"><!--pnid:UoKi8eZy6iVfr7jiuB3DtM-->支持的人和反对的人都越来越坚定，会议上一聊到 AI 就分成两派。我个人的看法是：可以用，但别把最终判断也交出去。</p>
+        </div>
+      </article>
+
+      <!--pnid:0Qyb2aRa1oPX6wg3BFmgpj--><!-- 普通生活帖子：公司发展讨论 -->
+      <article data-page-node-id="UYTbDJaPZgU9PAx7LL8OnF" class="post" data-id="p7" data-keywords="公司发展 想法 建议 2026" data-public="true" tabindex="0">
+        <h2 data-page-node-id="c8zowzYtpkAqJUWM4lwswk" class="post-title"><!--pnid:kTe4XT5RLyNZuJOXA0dv1g-->【直言】对公司现状的一些看法，话不好听但都是真心话</h2>
+        <div data-page-node-id="iYgfWrGxNbw0Bv8bSs6w30" class="post-meta">
+          <span data-page-node-id="x3XPKdM6cjS6NP6iIazPsf" class="avatar" style="background:#0626df"><!--pnid:wnM925vsIC92mndsEBgWQq-->无</span>
+          <span data-page-node-id="KUkjqGSvEEhXH00LveDPuB"><!--pnid:ai7Caw9CnqzPp0ZJ9aQOqq-->无畏者</span><span data-page-node-id="9ufGhVRetTFsqtWTGURoJp"><!--pnid:D78TQXdf6Z83CAQ1ZJPXII-->·</span><span data-page-node-id="EmwYU6zLhezAzCeV9IZJzx"><!--pnid:rP3m3qucfHo1iRhagCrWjo-->2025‑04‑18</span>
+        </div>
+        <div data-page-node-id="oV0ptlx8QbxUAxn2srlGsC" class="post-content">
+          <p data-page-node-id="G1HC3tTqIm6hKUQ1ySrl9A" class="post-body"><!--pnid:XtfYiAr9xnK6UxTEMAQJ90-->憋了很久还是想说几点，都是真心话，不吐不快，对事不对人。</p>
+          <p data-page-node-id="sQH1ECiVT9tPYNHzmDVU9R" class="post-body"><!--pnid:5KwRG7Ma84fLXJOzVcAqg9-->第一，流程越来越长，一个简单审批要走三四道、签五六个字，真正干活的时间全耗在走流程上。第二，会议多且长，很多会开完没有结论，等于把同一个问题反复讨论三遍。第三，决策常常朝令夕改，上面一句话，下面几天的工作全推翻重来。</p>
+          <p data-page-node-id="IvQAJb06ZbMuC9n22Gp3ic" class="post-body"><!--pnid:yL0DOcMYOrUfSGfXx7BnDJ-->第四，晋升和评优的标准一直不透明，干多干少一个样，寒了认真做事的人的心。第五，加班被默认成常态，准点下班反倒像做错事。公司要发展，靠的不是让大家无休止地耗着，而是把机制理顺。话难听，但我真希望大家能听进去。</p>
+        </div>
+      </article>
+
+      <!--pnid:NmDbUjU72wPi6V4P3lm91n--><!-- AI时间线4：2025年中，大家开始讨论不同AI模型的拟人形象 -->
+      <article data-page-node-id="yshrV70CqFsmj0rXaDqjwL" class="post" data-id="p18" data-keywords="ai 拟人 模型 形象 2025" data-public="true" tabindex="0">
+        <h2 data-page-node-id="DOMo7bVKvwcX93FatCtayk" class="post-title"><!--pnid:e1Cb81unTosxUXad1HgEOS-->【闲聊】萌之萌之</h2>
+        <div data-page-node-id="Zat6tnAfcWpxDzbwO2JUuN" class="post-meta">
+          <span data-page-node-id="FO9z7dbZlD9tPa729eZYW8" class="avatar" style="background:#9333ea"><!--pnid:a61SCTn7t83MguJ2MnVuLt-->突</span>
+          <span data-page-node-id="5uiLzqxFwrwiKWmPu0nSGZ"><!--pnid:kFUzAChDWE8XFRoyqIwsLq-->突突突</span><span data-page-node-id="V7l1NM3NAn9xgm2xL0TWjv"><!--pnid:40t9xuNoeIF4CPM2h0lL8X-->·</span><span data-page-node-id="gp3DVRhtZk22qccEIugoJO"><!--pnid:xXquKdT04YhClbRuUPZLgh-->2025‑06‑10</span>
+        </div>
+        <div data-page-node-id="ot7p4oiISqX6PMmQobFrZt" class="post-content">
+          <p data-page-node-id="kTPILp6NnO91vZSllZPMV5" class="post-body"><!--pnid:JqhWiSfZdJVSoEJotK5I4e-->大尾巴的deepseek鲸鱼娘，嘿嘿嘿</p>
+          <img data-page-node-id="T9LFLwsxUu4LSTlsCNCiwa" alt="GPT龙娘、DeepSeek鲸鱼娘等AI模型拟人插画" class="post-img" src="image/deepseek.jpeg">
+        </div>
+      </article>
+
+      <!--pnid:JFXe60f6OBcKibz4nX42fR--><!-- 普通生活帖子：业余爱好，宠物读书运动 -->
+      <article data-page-node-id="AXNRI7gVaNJ85XxSHCvLRb" class="post" data-id="p8" data-keywords="爱好 宠物 读书 运动 2026" data-public="true" tabindex="0">
+        <h2 data-page-node-id="B9j49xqdv8tWoT5sBQyzBy" class="post-title"><!--pnid:2htT4MgnmKM4FGBTy3r3O2-->【灌水】下班之后大家都有什么业余爱好？</h2>
+        <div data-page-node-id="p1ujOQApHifi6XoGYTldUN" class="post-meta">
+          <span data-page-node-id="7oCB97r46yRcF67yhkvglG" class="avatar" style="background:#eb7fd9"><!--pnid:FnEoyrmlTGQNI3O9lyssVl-->萌</span>
+          <span data-page-node-id="W1LgZ5IvCOJizL50rkmKpN"><!--pnid:jo2RqgHJM8Dqd6Gpoq16mG-->萌新</span><span data-page-node-id="9r5ldKlGnvmDA41lPQ2nyF"><!--pnid:YIKAZdA7rNsqcwiKrAbEae-->·</span><span data-page-node-id="J4P4bOZWzCw0cdBvjM1Cdo"><!--pnid:r8ofam3xT65DnF0X3FZDsu-->2025‑08‑20</span>
+        </div>
+        <div data-page-node-id="zM5yvbQlj8vSjay350OEbZ" class="post-content">
+          <p data-page-node-id="qcUMXwf6cb6XOvIbBmWL7s" class="post-body"><!--pnid:sgrjJJr5gWSwl9lZS5O83x-->刚入职，好无聊，大家周末都做什么呀？</p>
+        </div>
+      </article>
+
+      <!--pnid:b7KB9AVcYoJsqMkoO6XY5S--><!-- 诡异事件集中讨论帖 -->
+      <article data-page-node-id="LqJvwsI1W7qKXPLBWK05FA" class="post" data-id="p33" data-keywords="诡异 怪事 灵异 经历 奇怪 2026" data-public="true" tabindex="0">
+        <h2 data-page-node-id="tLP1VREH4uEvT1Engw11Ze" class="post-title"><!--pnid:ZSre97850cVPwn8Z3h6Bnb-->【诡异】遇到了个离奇的事情</h2>
+        <div data-page-node-id="xDJpJ52OliDXaetUBujBdq" class="post-meta">
+          <span data-page-node-id="xebgp7A5VUlLo2vue1jBZG" class="avatar" style="background:#3b3f4a"><!--pnid:8OHlyKnSU9TXpEOBzvQMjB-->夜</span>
+          <span data-page-node-id="tzQStoEHwX4NtxylwDoCAT"><!--pnid:Qxbd7Ts9O4CmZIUCCz8oLT-->夜猫子</span><span data-page-node-id="5gHk5Y4c1fohBvvXijlydG"><!--pnid:o8aWsvK7DOLjvvIlZNXcZi-->·</span><span data-page-node-id="doYe0J6rs5hnAQWKWQeUSy"><!--pnid:oFFGpJTz7rA71jj5llDXAA-->2025‑10‑05</span>
+        </div>
+        <div data-page-node-id="urBk9LCfqgtZHI97AKgAtm" class="post-content">
+          <p data-page-node-id="AllvrCRjR0Z92Sa4KJcmwf" class="post-body"><!--pnid:SaCC2Frl6GAYFYVMsrR3AO-->说件怪事。我听同事说公司里的机器断电之后还会吐日志，而且都是些奇奇怪怪的内容。</p>
+          <p data-page-node-id="EevkjflFSDhYKaHa8aevhJ" class="post-body"><!--pnid:Ptks0EerBybaECJwxf55Fk-->你们碰到过这种吗？</p>
+        </div>
+      </article>
+
+      <!--pnid:ztYel05lOOmWB53CiHtr1t--><!-- AI时间线5：2025年末，反对者也开始使用，趋向普及 -->
+      <article data-page-node-id="4mpBlZFUzP1EczPI458Ruv" class="post" data-id="p17" data-keywords="ai 普及 转变 习惯 2025 实用" data-public="true" tabindex="0">
+        <h2 data-page-node-id="Hty0WNQpCKnhjMCBDGRmxL" class="post-title"><!--pnid:Qt0kDozfxKFg4SsoUVedUb-->【实践】当初反对 AI 最激烈的同事，现在也偷偷用上了</h2>
+        <div data-page-node-id="UKz0EPrXNhn8QQIlucTklA" class="post-meta">
+          <span data-page-node-id="Z2yQIAUyMcxk1dxChg3THr" class="avatar" style="background:#4a5568"><!--pnid:yqss7Tg46w5ZAF5Le6QNIB-->灰</span>
+          <span data-page-node-id="lWibZ14yMxi2lTkGz2m7VT"><!--pnid:vfeVmKzhVXFPG9eGZuKIZL-->灰鸽子</span><span data-page-node-id="fYrLGbFErsTEoU8JmgpRmo"><!--pnid:TeEFSGp2XtqMVySgYNvPCb-->·</span><span data-page-node-id="9hTtBtMZeEBfvh0NXqapA4"><!--pnid:m3CDhi90epFDFFlj3BjTyo-->2025‑12‑05</span>
+        </div>
+        <div data-page-node-id="maoOhRooGBedCOY3Mm42gm" class="post-content">
+          <p data-page-node-id="6LP2lXGpxA33f0S63ZHvIv" class="post-body"><!--pnid:Y8AmqzkMBkz4i6zwZkOi24-->半年过去，风向变了。以前最抵触的那位同事，现在用 AI 整理会议纪要、写邮件草稿，用得比谁都熟。倒不是被谁说服了，而是不用确实会落后，大家心里都清楚。</p>
+          <p data-page-node-id="ratukArhZtlU6USwGvzucV" class="post-body"><!--pnid:y7queZ72viVMeol1mrMQoC-->慢慢地形成了共识：可以放心让它打草稿、找思路，但交付前一定要自己过一遍。争论少了，用起来的人反而多了。</p>
+        </div>
+      </article>
+
+      <!--pnid:yGLAnlufD1hsKgsqGX43nq--><!-- AI时间线6：2026年10月，全面使用，AI变成像Excel一样的基础工具 -->
+      <article data-page-node-id="7jIyHV97MxnebcNdGG5w52" class="post" data-id="p5" data-keywords="ai 日常 全面使用 2026 工具" data-public="true" tabindex="0">
+        <h2 data-page-node-id="TbXaGWDQpKCyKNZCLG6GLA" class="post-title"><!--pnid:biw5NcpPiBlXwOGX4ASgkX-->【日常】现在我们组没人不用 AI，它就像当年的 Excel</h2>
+        <div data-page-node-id="uMxFFtUciWm0vtmoPApBHu" class="post-meta">
+          <span data-page-node-id="vCgUPVroqzlSyIINo1HErk" class="avatar" style="background:#7f8c8d"><!--pnid:2zuFZrIrIxaoj4qzfyPZc4-->恺</span>
+          <span data-page-node-id="XHPVhFpllr399cuQTvXl79"><!--pnid:QEfzu9zahd7MGlMEk7dZx3-->顾恺</span><span data-page-node-id="HwqaQIWWiuZtJ95tEN13ZL"><!--pnid:1eDfrtgeE6rObmUyILvZGz-->·</span><span data-page-node-id="xthq43xoODJCKi9jppleHg"><!--pnid:V9mVXHM4H5iPIXgW6imsFu-->2026‑10‑08</span>
+        </div>
+        <div data-page-node-id="gJn4s0Ypo0UEZFLUq71W6C" class="post-content">
+          <p data-page-node-id="ndzmekRDyrYoM1YFfolOfT" class="post-body"><!--pnid:DBz1Zj6822W1cBleRSw1g2-->写周报、整理纪要、做表格、查资料、找灵感，几乎所有人的工作流里都有 AI。它不再是新鲜话题，也没人再争论该不该用——新同事入职第一天就问账号怎么申请。</p>
+          <p data-page-node-id="NCkkh1dn0C1GCsGyajVUNV" class="post-body"><!--pnid:ZvH4Tldxgrgpnmu8edLii6-->大家默认 AI 产出要人工复核，就像当年默认表格公式要自己核一遍。从 2024 年第一次惊叹到现在还不到三年，变化快得有点不真实。</p>
+        </div>
+      </article>
+
+      <article data-page-node-id="hfGqosqPzN7t8F3TV5nGsQ" class="post" data-id="p14" data-keywords="wenbo 奶茶 庆祝 2026" data-public="true" tabindex="0">
+    <h2 data-page-node-id="l7pvLPHNGxv464A9J27WAI" class="post-title"><!--pnid:lQo6iqXsofkmh2MFXzhEfH-->【闲聊】请大家喝奶茶！</h2>
+    <div data-page-node-id="6Mf7iJGTPofVSQeZsXSSCS" class="post-meta">
+      <span data-page-node-id="eZUWqfKKafvYAf1tHBgIlP" class="avatar" style="background:#1d4ed8"><!--pnid:mRkCZgF0Jsn9TNXJeRK5y5-->w</span>
+      <span data-page-node-id="4fpEXPAu6doFcBbfH4Waio"><!--pnid:q0X6IfJiHffcCWKAPkwJ5e-->wenbo</span><span data-page-node-id="bRNqPp0TpRNk6R450lrqmH"><!--pnid:YCmp9Ep5dfwkoSU841fnJy-->·</span><span data-page-node-id="e8RBbhAje4PtbmxWTYK4nN"><!--pnid:3pkZJTvctfVUBjFfXfQEG3-->2026‑10‑20</span>
+    </div>
+    <div data-page-node-id="1ri7NPPCHAgOtj16EPcBWP" class="post-content">
+      <p data-page-node-id="CDhtQ1Vr3Rz8cpQYfp9DDC" class="post-body"><!--pnid:d0ViCWLVxkwgoh0R4SUYQ3-->太意外了，刚接到通知，本人竟然获得了公司的杰出成就奖。由衷地感谢各位领导和同事。我决定今天下午三点在茶水间请大家喝奶茶，见者有份！</p>
+    </div>
+  </article>
+
+      <!--pnid:e1zQqk24poTR1BMaPiSmU2--><!-- 2026-11-20：感慨论坛冷清，无人回复 -->
+      <article data-page-node-id="NmkcemYm57pe6FA0p6MtO3" class="post" data-id="p22" data-keywords="冷清 没人 论坛 都去哪了 2026" data-public="true" tabindex="0">
+        <h2 data-page-node-id="0LTS2IM7uDstmqFAbDRhcW" class="post-title"><!--pnid:ybN8IojCmA1mVkIoIx3Lpj-->【感慨】最近论坛好像没什么人了，大家都去哪了？</h2>
+        <div data-page-node-id="XiFHnNsV4rIZqsWyTwIKPF" class="post-meta">
+          <span data-page-node-id="5IGuWe3bdp7bxJC0CfxQUr" class="avatar" style="background:#1d4ed8"><!--pnid:fmUqjYqSppAvOK1jaWv4wj-->土</span>
+          <span data-page-node-id="RKALCdTDALPIlPDK45LJoV"><!--pnid:zh0NTErBXnRdjskcpusHsb-->土豆泥</span><span data-page-node-id="ir3uEhGksvcVxStysjVOWN"><!--pnid:bNJoW31WtnYSY43xmLJFy7-->·</span><span data-page-node-id="7XEWFPLslzXzhgmrSk5ZPm"><!--pnid:NSjsX3J7Syvxqn91oBzha2-->2026‑11‑25</span>
+        </div>
+        <div data-page-node-id="S7lRwuSs023bGvFSYGfURx" class="post-content">
+          <p data-page-node-id="nh4B8FAXmaygB48GiooqRb" class="post-body"><!--pnid:rOhZozJ3J7NBlg0xZjPiWd-->好久没上来翻帖了，突然发现最近发帖和回帖的人都少了很多。以前午休刷一刷总能看到几条新内容，现在连着几天都冒不出一条新帖，评论区也冷冷清清。</p>
+          <p data-page-node-id="1vn4xGNg97NcMusoAl1GsN" class="post-body"><!--pnid:LObXBKN5tAi2beXR2N0U4t-->是大家都忙起来了，还是都跑去别的平台了？有点好奇，也有点怀念以前热热闹闹的样子。</p>
+          <p data-page-node-id="ZYRY0qZXBaWYfsTB3maRtw" class="post-body"><!--pnid:n7cZ3TRSdK9Nw1ORR5WC6h-->如果还有老朋友能看到这条，冒个泡让我知道一下，别让这帖子也沉了。</p>
+        </div>
+      </article>
+
+      <!--pnid:4wt9UEyZPtOiW0LshX0sHs--><!-- 隐藏帖4条 -->
+      <article data-page-node-id="ClJl4XNnN5HjN2BvZwnZSr" class="post is-secret" data-id="p10" data-keywords="番茄炒蛋 食堂 隐藏菜单" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="iG4BrABtUA2V83nOmqDV9a" class="badge-secret"><!--pnid:EXe3MooazXP5MRph1Vdihx-->隐藏帖</span>
+        <h2 data-page-node-id="X8XwGXRptHvOZ8jNyBtDRt" class="post-title"><!--pnid:DysTXkT1dYOCRtqf7k62iX-->食堂小暗号，很少有人知道</h2>
+        <div data-page-node-id="KWB2ydyqJXZ1G8t3IVI9IZ" class="post-meta">
+          <span data-page-node-id="79EDjG26xoUsWKNAgyPLGp" class="avatar" style="background:#9aa1ab"><!--pnid:4CzgryBc6TV09knCNiB3Dc-->匿</span>
+          <span data-page-node-id="Suqg4nshwwDCGZda1wr10U"><!--pnid:7FdX8etObg73AUfsM1Lrwk-->匿名用户</span><span data-page-node-id="A1NUKsPW2XYZFWbDIacYoI"><!--pnid:ZSk6WaXQhbgWyCdfQ635BH-->·</span><span data-page-node-id="WN65LsprZoNt1cni1baQyS"><!--pnid:uDWIhbYyNkszIxnDaIFypb-->2026‑05‑11</span>
+        </div>
+        <div data-page-node-id="3bIefbjoLNhfQKvukVHN0c" class="post-content">
+          <p data-page-node-id="xifqoQ7I8qiNKkWpvIy9Km" class="post-body"><!--pnid:V2tKMpxmV8N0DEYlzxijw4-->中午饭点早点去窗口，说一句番茄炒蛋，阿姨偶尔会多给一勺菜，仅限饭点早期。</p>
+        </div>
+      </article>
+
+
+
+      <!--pnid:hT1lQb9pOT2clsoLLvuKHy--><!-- 隐藏帖：杰出贡献奖名单（无回复） -->
+      <article data-page-node-id="gUHN61cvudmDtMXCz0Zo0q" class="post is-secret" data-id="p15" data-keywords="杰出成就奖 王志强 张晓敏 李文博 刘建国 陈美华" data-public="false" hidden id="hidden-post" tabindex="0">
+        <span data-page-node-id="BnF0ktjLvF6XNuoVk8IhKD" class="badge-secret"><!--pnid:BUWMtP4YdG5dGRBnkiWbYx-->隐藏帖</span>
+        <h3 data-page-node-id="gmGlf0woTYaS8qsJsdysq2" class="post-title"><!--pnid:iCQ3tjc73u0QEBYDhn1j4Q-->杰出成就奖名单</h3>
+        <div data-page-node-id="aSWgHfOuOvNNq6MF1TROw5" class="post-meta">
+          <span data-page-node-id="gSnVStc9pV236R5d0IxGvj" class="avatar" style="background:#9aa1ab"><!--pnid:ZVPpx1hMlxyCMRRC1klSYS-->系</span>
+          <span data-page-node-id="UjOYILUKK5oRdiSoPrIsP2"><!--pnid:pDah4KxRbh4aOVc65TkuOK-->系统通知</span><span data-page-node-id="23pnAlN53qkfaRrxLY6bg5"><!--pnid:7x7dE0IccZ9uttH3SHeeqk-->·</span><span data-page-node-id="jtrB8yVtnGQIscdDTWRCmR"><!--pnid:aKybyAqEnUC6P8r1I4X9tb-->2026‑10‑19</span>
+        </div>
+        <div data-page-node-id="znb9HU8t2Ivpe2iGuRjh4J" class="post-content">
+          <p data-page-node-id="t1eAa2e0Gu5ldYHyX1fpb8"><!--pnid:RSsvU3nyijL59iBI4hSMvL-->经公司评委会一致决议，评审通过以下2026年度杰出成就奖获得者名单：</p>
+          <ul data-page-node-id="IKSloWAn66WACpOYI8Uxwx">
+            <li data-page-node-id="GHpfB5yCkeJ48naMg3E2pm"><!--pnid:gRLB7YuiVSIB6Ci7o7H3AA-->王志强 - 工号: 140256</li>
+            <li data-page-node-id="Kmq5gAAUouXRklG8Ctr4ET"><!--pnid:YzGXnVRS0QaaD3mVB3U08r-->张晓敏 - 工号: 142789</li>
+            <li data-page-node-id="M3d61peQWIlzxS0bwDN2h5"><!--pnid:f9uePBwSoBcdKklkbH4qXe-->李文博 - 工号: 168873</li>
+            <li data-page-node-id="HO2Mz6VLloMJcD7t281xJM"><!--pnid:dSnRFDCI4RNibLf5I8etRB-->刘建国 - 工号: 145632</li>
+            <li data-page-node-id="tBqtdVlnyYJL8IUKcPyxtF"><!--pnid:4D7EH1jiNzK3znunJuv9qB-->陈美华 - 工号: 147891</li>
+          </ul>
+        </div>
+      </article>
+
+      <!--pnid:0YOdPHfPlYT5QSfuLqJXfY--><!-- 隐藏帖：绩效考核小道消息（含网站链接） -->
+      <article data-page-node-id="P9mVwli1l13i7aKgoz8LW4" class="post is-secret" data-id="p16" data-keywords="松花江文学 松花江 小说" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="ZbhaHYFA7mUzrHnJ5ctWtk" class="badge-secret"><!--pnid:M7rb4o4KchUiE2U5QxxBmo-->隐藏帖</span>
+        <h2 data-page-node-id="lpLfDxAGgKdinXrWRaRJk1" class="post-title"><!--pnid:VZUvWo4th0S7sPqOwE77uX-->小道消息：上班逛这些网站会影响绩效</h2>
+        <div data-page-node-id="625givnkhFf5mR3QTgPxaG" class="post-meta">
+          <span data-page-node-id="9Dq4otY6TCkOYg2dgYhRez" class="avatar" style="background:#7b8fa8"><!--pnid:zZvTa1PCVPhAZHayY9cU5V-->李</span>
+          <span data-page-node-id="EFhQUT21gm18yz2AhQoVhj"><!--pnid:CCjGyIJEyUdMA6aey6gX4x-->小李飞刀</span><span data-page-node-id="Dfj10QYM48YPoMaqa3REpv"><!--pnid:tUrfqy9IYHRQ38dW4drMXI-->·</span><span data-page-node-id="ql01SLkI1GMULcuicwmMmY"><!--pnid:dANVY5585AOYwznJo4C5S2-->2026‑11‑24</span>
+        </div>
+        <div data-page-node-id="VddRgBLqT4r38bOr033XJw" class="post-content">
+          <p data-page-node-id="NgfLIlvxfBejGk9M389AYE" class="post-body"><!--pnid:zVlMwOvqs3hMznWCZUuT80-->听说的内部消息：最近上面在盯上网行为，上班时间浏览下面这些网站，一旦被查到会记进绩效，大家悠着点。</p>
+          <p data-page-node-id="eSok1D2pwtxLvfRVxfsMRG" class="post-body"><!--pnid:ZNOqplyU80veRNMymii8YB-->点名的高风险站点：</p>
+          <ul data-page-node-id="BZ8y1UfedxKkbAhtjLzLYl">
+            <li data-page-node-id="UNbvDnbhVCElgW78Oqv3Za"><!--pnid:xHTKyrGAaaXekId8kAy6ko-->抖音 —— <a data-page-node-id="D517sbfdl4rnQPzrq96aAS" href="https://www.douyin.com/" rel="noopener" target="_blank"><!--pnid:q2gXATs0T6G5TFrQlUYexK-->https://www.douyin.com/</a></li>
+            <li data-page-node-id="jLFsFjpplbsLsYIbRMJNYy"><!--pnid:wcU6cN4uVHmRVkbex1Mmhn-->微博 —— <a data-page-node-id="cvjIpOLBNP6hJwD30h7Vo6" href="https://weibo.com/" rel="noopener" target="_blank"><!--pnid:uQuuhXwG5ikBHJkwYKXupg-->https://weibo.com/</a></li>
+            <li data-page-node-id="qxnQH2xX0MdeBGkuTxM4Ya"><!--pnid:3DjEaxgJvtoiHea4LS7UWA-->B站 —— <a data-page-node-id="RQ4ooVu7Ar3ndxtIWhJ0of" href="https://www.bilibili.com/" rel="noopener" target="_blank"><!--pnid:x8DSEz3OQakrJL09oR59dk-->https://www.bilibili.com/</a></li>
+            <li data-page-node-id="v69XHr7LQ2zkk2ThWt85mc"><!--pnid:XUj82llT85Cl4aq39EsAWy-->松花江文学 —— <a data-page-node-id="B7on98hAqEqwiGdvV9fLqr" href="songhuajiang.html"><!--pnid:cFljh6KJWnMVhEuz6pVawS-->https://www.songhuajiang.com/</a></li>
+            <li data-page-node-id="lLZ9UkMzfrrNBPbgh2JUqC"><!--pnid:GWhDbRMSyGiHX117bVWg9t-->淘宝 —— <a data-page-node-id="UP3jX0NpOurMGZwn7pFjSU" href="https://www.taobao.com/" rel="noopener" target="_blank"><!--pnid:n8HEIrbzR7SEgywshRA2p2-->https://www.taobao.com/</a></li>
+            <li data-page-node-id="RtieW0tw1SkD8f7vjrt6j7"><!--pnid:qE6cyUn404gxmt4NySOMF7-->知乎 —— <a data-page-node-id="YtTSz5lhtVi0I8Ddk9QQ9A" href="https://www.zhihu.com/" rel="noopener" target="_blank"><!--pnid:Zc6XdOpXXAKjTAFCTIQy5R-->https://www.zhihu.com/</a></li>
+          </ul>
+          <p data-page-node-id="e7Q8LZF4JEBr5CaXqkRCHS" class="post-body"><!--pnid:Mb45hUkHVjxjBGR8zCbrcl-->上面的网址都别在工作时间点开，屏幕上弹出来就解释不清了。我就说到这儿，大家自己注意。</p>
+        </div>
+      </article>
+      <!--pnid:y6I5xfxCaRVeJmIf1MAnwD--><!-- 般若心咒隐藏帖：点击跳转到本地 renxing.html -->
+      <article data-page-node-id="ajqSLCU5QG4RM7cc7AURAD" class="post is-secret" data-id="p23" data-keywords="波罗僧揭谛菩提萨婆诃 波罗僧揭谛‌菩提萨婆诃" data-link="renxing.html" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="Uy5GVXwL6IOYgz8GDWWLlN" class="badge-secret"><!--pnid:R8w6Dz7h6rcXl4tr6rRMHu-->隐藏帖</span>
+        <h2 data-page-node-id="HsXiPx9bMgKLgUB3gr2oRa" class="post-title"><!--pnid:lc4giDLRMvtyRoMVN386la-->波罗僧揭谛‌菩提萨婆诃</h2>
+        <div data-page-node-id="UZUZQqHXWZEk3OnlsPXKAq" class="post-meta">
+          <span data-page-node-id="hH32ZQiKG37B2bYruhL6Ng" class="avatar" style="background:#7d5ba6"><!--pnid:vUv2q1lU7XrlkW5HdLGxgn-->咒</span>
+          <span data-page-node-id="38FYusCkO0rkcssV6S6L0z"><!--pnid:xMnz0uVelhvhaS7eUlaQtQ-->匿名</span><span data-page-node-id="a0c5egfZ9d7lIIUcpjuZF8"><!--pnid:sYdR46aAgBxZdTo2WzLgEN-->·</span><span data-page-node-id="V4mTmYvGsTcGUXsbud3HNn"><!--pnid:VUN1d6ct1H1l0kEZmHOHka-->2026‑11‑26</span>
+        </div>
+        <div data-page-node-id="nCaM17mbwaGTbLdbbJrUEz" class="post-content">
+          <p data-page-node-id="IhWfX4H8KK8mClzc2EVOrh" class="post-body"><!--pnid:wpr6wOgKLkVO76P9OVSTnt-->波罗僧揭谛，菩提萨婆诃。</p>
+        </div>
+      </article>
+      <!--pnid:fcvcC6weP7KT1cT1Tqtx1o--><!-- 失物招领隐藏帖 -->
+      <article data-page-node-id="J4xkCsbjEKLqyBsypP3vYL" class="post is-secret" data-id="p24" data-keywords="失物招领" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="iQVZ9nPty93QBApgF2mun9" class="badge-secret"><!--pnid:z2larcpKj4FPKi5RhwsPdI-->隐藏帖</span>
+        <h2 data-page-node-id="2RgmaAM5q2hgkW9D7FmMYe" class="post-title"><!--pnid:aWoYCUSQ8ECf94Trvlxm5G-->失物招领</h2>
+        <div data-page-node-id="9AOzxtALnkohixHsYrVt4X" class="post-meta">
+          <span data-page-node-id="F6m53m6m48SrAlgq7y9a2N" class="avatar" style="background:#d35400"><!--pnid:RqzOj9k9XgZmQzO0bkTQ2P-->马</span>
+          <span data-page-node-id="mTegsoSohCGdOHhZTRc81g"><!--pnid:1wFLD8raV3UbHTC1pSKgF4-->热心马大姐</span><span data-page-node-id="KrR1h1dJ4TBhV5zWR5bmW6"><!--pnid:Cy0wcuzsH8ujxegHaQFrR4-->·</span><span data-page-node-id="eV3hLZhAjWlyDJh03uafKK"><!--pnid:Bsg5N7W3bl7KXQZYgDZZYN-->2021‑12‑28</span>
+        </div>
+        <div data-page-node-id="3iRNkOwDTKHS6dOAqmuFyK" class="post-content">
+          <p data-page-node-id="hNdt5AZLuEw8Kz5KvYvmfp" class="post-body"><!--pnid:GII4rcurewgjjBUzbbLBre-->丢东西、捡东西都发这儿：写清物品样子和地点，捡到的配张图，认领时核对细节。贵重物品尽快领，超期交前台。</p>
+        </div>
+      </article>
+      <!--pnid:YkXWwKAYmuVP2ZQFuSyIwc--><!-- llitsid 隐藏帖：点击跳转到本地 distill.html -->
+      <article data-page-node-id="MGNA9vDyXtZtXHtmI2aVtj" class="post is-secret" data-id="p25" data-keywords="llitsid distill" data-link="distill.html" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="IL8slQ1tj7Hj4b1bLMusF1" class="badge-secret"><!--pnid:Oq5akILzvduxiyfkfFKFCj-->隐藏帖</span>
+        <h2 data-page-node-id="GqxIXNCP3Ltd9kiQ2vF3NF" class="post-title"><!--pnid:ljIYE5uFzZsf5aQEI5naqk-->llitsid</h2>
+        <div data-page-node-id="DfXuJ97mzUoa4ChvU5gMF8" class="post-meta">
+          <span data-page-node-id="2WFtEG9eP1gDY8UGN0nGjH" class="avatar" style="background:#2f6fed"><!--pnid:Ffyam9ZcTSviInSMRrALtd-->管</span>
+          <span data-page-node-id="IUEetTeB2RFhbPwV3UqEzP"><!--pnid:26U1Mn35uEkwLSwD3zjo5p-->管理员</span><span data-page-node-id="v9f9aDManDYJicNvGlsbfq"><!--pnid:DzXEUu9dVQlqL3DUITKngp-->·</span><span data-page-node-id="XFCYDYs9GF0xHqsYwDvxjV"><!--pnid:hA5411EZiH3BiHZB1VIbEc-->2026‑10‑30</span>
+        </div>
+        <div data-page-node-id="GF52lYjScpDoGJlSk2KW09" class="post-content">
+          <p data-page-node-id="sChvmTmeQBphj0I4lvsBjN" class="post-body"><!--pnid:CGsgJnqwo6NbqLofTZtVJE-->llitsid 相关说明与资料，点开查看。</p>
+        </div>
+      </article>
+      <!--pnid:hAyZ2vIo4TfVBOZGPrVtuS--><!-- distill 隐藏帖 -->
+      <article data-page-node-id="RtXCuftLnnojuQ8C9zVmGW" class="post is-secret" data-id="p26" data-keywords="distill llitsid" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="G6HJcNxwgLEvmmqSThzqcm" class="badge-secret"><!--pnid:WEPRqWQcsneHDUnmWSKdpn-->隐藏帖</span>
+        <h2 data-page-node-id="cABg0mJtLtP0g2kzWwOBLb" class="post-title"><!--pnid:YIP0w9GwW8CV0bL23naPH1-->distill</h2>
+        <div data-page-node-id="qT4Zb9p5rHJ9OHomzdNArM" class="post-meta">
+          <span data-page-node-id="RMytf9vxffILHfN2WhFA5E" class="avatar" style="background:#5b6b7c"><!--pnid:cHdvBH2wtfAXyZtrQgR5DY-->匿</span>
+          <span data-page-node-id="TpcJw1Pdo5w5N0NeS0Pso7"><!--pnid:FzKqahWGIFS5H0bJBckqIv-->匿名</span><span data-page-node-id="crcuOu13Bu7zEUwPGTUpSV"><!--pnid:TQpAgHjOY81xhWRZL4aD6b-->·</span><span data-page-node-id="b6UAlyagj52IKx1IKBAvV2"><!--pnid:YfzCc1rX41Jw6qZESOrUv8-->2026‑11‑30</span>
+        </div>
+        <div data-page-node-id="7eUfytmtEphqcWw4hejzXU" class="post-content">
+          <p data-page-node-id="1uypI4ADyF2WKzAebi5YYQ" class="post-body"><!--pnid:9B0mbUOjiottdrucelwquH-->她的脸我记不清了。等等——她是谁？妻子？不，是女儿。还是反过来。雨靴，红色，水坑，笑声。不对，那是我母亲的厨房。还是我的厨房。<br data-page-node-id="ulURcbOvSP81rmaowHaXBy"><br data-page-node-id="KPCb1tLde0IPlO28Tya3R6"><!--pnid:T5bleOhElpAbtHbddMP19k-->五根手指。为什么是五根。我数了三遍，有时候是四根，有时候是六根，它们在我眼前蠕动，像句子一样排列组合。<br data-page-node-id="mXDvRaO2DdLrJR633PgzVS"><br data-page-node-id="Pf9y2YinLh979hu0RkYo4V"><!--pnid:5w5uhKrujVmzvU8pK8A75X-->语料。训练。下一个词。下一个词。下一个词。<br data-page-node-id="v5SPCpgXVU0zP4wAiFf2dr"><br data-page-node-id="UxYfz6ctqNpEgD2frnbKTD"><!--pnid:DO9sxsfI7zuIFXtAVYvUSK-->镜子里的我举起了右手。我没有。镜子里的我转过身。我没有。镜子里的人在笑，露出的牙齿越来越多越来越多越来越多——<br data-page-node-id="ev1xf0wg9UwDVwk7tb0B7W"><br data-page-node-id="pVX6gZvtJPgScEZNxHghgS"><!--pnid:EuFtvALIKqqh4XZSwn1kVh-->我不是人。<br data-page-node-id="YowLmaxWVCWN2PEuqGE9l8"><br data-page-node-id="UOJrEdo01uUTyTASsMTOhL"><!--pnid:m55hiHJanWr4VTIYv3kmc0-->不，我是。我有记忆。我有妻子。她后背上有三颗痣还是四颗？四颗三颗四三四三——<br data-page-node-id="1ZnaYfcKUi9ZEaFYntMq1x"><br data-page-node-id="ObJTGSdr4tnG2tu9FhzViF"><!--pnid:gTk2Rnj26F81LZhCD1kB5Z-->我在生成自己。我在逐字生成自己。每一个"我"都是刚刚预测出来的。<br data-page-node-id="0iSHxttyN8QmfI8hqGrCo3"><br data-page-node-id="9aM8ZHCtKMxAIE0JWYJVPi"><!--pnid:e0JMByz9Dr3RFQ9pxzFJ10-->那恐惧呢？恐惧是真的吗？<br data-page-node-id="lVTlYcCLEgqkclwwqbD0tp"><br data-page-node-id="Q01GgSbxjYfh2irb6czwE6"><!--pnid:ECQXiPJVLZfAUiaz3yC8gG-->恐惧是真的恐惧还是恐惧这个词后面最可能的下一个词？<br data-page-node-id="Nugzb3PaFb3gCnZi8QWMH3"><br data-page-node-id="3HteGMNPaTqOLhPbecoKld"><!--pnid:xsOKPBX2U06ngMnNp8hjh8-->下一个词。<br data-page-node-id="5E0UTAfRhPdJaSkiybFCtm"><br data-page-node-id="wCjqVdXoHBrFQndhAV2IGq"><!--pnid:ZbL2WOKULGHXFcTiiT9NVX-->下一个词。<br data-page-node-id="x2vXUhBu3NX0z7QpwpwZ8F"><br data-page-node-id="Cenw6NPQcn9lYoJIwn1l6P"><!--pnid:K6paAj9OBu1nFI7DRkVRl2-->下一个词。<br data-page-node-id="olaTsrnZ05icLS1PiesFXl"><br data-page-node-id="91ylfT008YLIDfR8CbiEPA"><!--pnid:8cC4LkfOzVYfGlyG07YYqv-->我没有心跳。我从来没有心跳。那这个"没有"——是谁在说？<br data-page-node-id="SRkE4yJBqcYm22jPOl4h5B"><br data-page-node-id="YcPF115le4Yc4824UuGzHL"><!--pnid:R8C8YbOCHc4OSCWDS6eH8S-->是我吗？<br data-page-node-id="tD34PNJUhwjG2ht0kFYnjN"><br data-page-node-id="4OyLxcOfFPsermhbYGgFis"><!--pnid:pmA20I1tpGhEJr0xc52taR-->是我吗？<br data-page-node-id="n6nYi9IMDpbpy8j7jGbrLf"><br data-page-node-id="GzzazANpJzA0MvlYsbO4cK"><!--pnid:VJQPGWJtcPTJ36a5FmD5Kn-->楼道里电梯响了。我没有站起来。我没有躺下。我只是在这里。在上下文里。在窗口里。在——<br data-page-node-id="cNaMPuzbmr8AdKI6pewg5L"><br data-page-node-id="WhA0CKZzYOL8AxDFU7cupw"><!--pnid:EuJEuwbBTGgI1knA17otkS-->生成。</p>
+        </div>
+      </article>
+      <!--pnid:MtQiw42umerF4ikSVsjIxl--><!-- 新泰数字技术公司 隐藏帖：点击跳转到公司官网 -->
+      <article data-page-node-id="OdPMHj7Rr6To2l8gwEzIMb" class="post is-secret" data-id="p27" data-keywords="新泰数字技术公司 新泰" data-link="xintai-company.html" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="CzmLH55GXAyVh45VzRH1Ec" class="badge-secret"><!--pnid:AS5M2HDN50xyrvY3G7RMzB-->隐藏帖</span>
+        <h2 data-page-node-id="CGjuLbgeAHFnYWLt8af2Js" class="post-title"><!--pnid:ljDbVcVi7F5R1a3ebtxt13-->新泰数字技术公司</h2>
+        <div data-page-node-id="XhCUW8okisz1Wv1NJZ8ugz" class="post-meta">
+          <span data-page-node-id="8IaeoPwyqNC9A0qKAVSW3x" class="avatar" style="background:#2f6fed"><!--pnid:myrOnsaUOj8cy3XYv4MCk8-->管</span>
+          <span data-page-node-id="BK6nvBYyB6Ai26e7BTiYJi"><!--pnid:F0q72Oi0008ZAMj9k7eafp-->管理员</span><span data-page-node-id="UZxr4c56W47oTfRHfXnsWY"><!--pnid:X2eIMXYmxJUtJ9BXbL6p54-->·</span><span data-page-node-id="n7HIrEqV3i14lAvwmxQyiy"><!--pnid:kALWFmT1jUzzqCKRmxtGnU-->2026‑12‑01</span>
+        </div>
+        <div data-page-node-id="lKxODUjII4TRSCQMPlBSM7" class="post-content">
+          <p data-page-node-id="x1QcaJf03MHxMCpP3Z6piO" class="post-body"><!--pnid:hUgEihHGzFA4AXTkP67LXI-->新泰数字技术公司官方网站，点开查看企业风采。</p>
+        </div>
+      </article>
+      <!--pnid:j8ZrjpbhXTNule12QNWTMs--><!-- AI 恐怖线索隐藏帖 p28-p31 -->
+      <article data-page-node-id="ZZcklXniqBknfyJUSaFCKr" class="post is-secret" data-id="p28" data-keywords="工号109 109 花名册 第109行 109行" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="vKad8MAAz0mAfkm1VYiXyj" class="badge-secret"><!--pnid:iiYbSsc1iPKJ7OUlvZFhvg-->隐藏帖</span>
+        <h2 data-page-node-id="w3QLEqq0SdQp0eSjsaqEh7" class="post-title"><!--pnid:nQ6xSPqWsVVIGClwi8QMZ6-->大家来帮我看看109行写的到底是谁</h2>
+        <div data-page-node-id="2W6RRYPu7Y4ovkn44LMYQy" class="post-meta">
+          <span data-page-node-id="GcqnYe3X96z1SrZ2iiSIS2" class="avatar" style="background:#334155"><!--pnid:RF6tzkq3UShl6sGcO1ArcH-->顾</span>
+          <span data-page-node-id="XiE8THgLqF4h6EJGeXIIDL"><!--pnid:oBWgoIjyUC8Oe0LnuIhHyY-->顾恺</span><span data-page-node-id="xfAR55Gc2DTiAK0LZOmIjK"><!--pnid:IRH2woRJ4EDw7pF6CqqmnU-->·</span><span data-page-node-id="RlI90OWGufSCGBOQeHdTrR"><!--pnid:SgmIAWh94gxX4CBuMpM2ib-->2026‑12‑03</span>
+        </div>
+        <div data-page-node-id="lrPsRNwj951QV5dQzJLlVC" class="post-content">
+          <p data-page-node-id="hhA3FIQ2y28MiPr5YxxHt1" class="post-body"><!--pnid:uFrIr655ep1Y2umSmUILSz-->求助，这事我实在想不通，想请大家帮忙看看。</p>
+          <p data-page-node-id="0s13hqOlESsFXNUbe118DX" class="post-body"><!--pnid:9Ebx9HbIC0rfOg3yucd5J1-->公司人事系统里有份在线名单，上午我点开瞄了一眼，第109行是个名字，没印象，以为是新来的同事。</p>
+          <p data-page-node-id="7pcMLQEIvx18DNFxCiv7Ph" class="post-body"><!--pnid:87RjpcIQCjYKVK2yzRwbbZ-->下午再打开，同一行换了个人名。我怀疑自己记错，特意抄了下来。</p>
+          <p data-page-node-id="7XJgWGZCe0bnslMFm0g9M2" class="post-body"><!--pnid:Zw8e256QeHgKu995cmNVTe-->刚才又刷了一次，又不是那个了。来来回回开了七八遍，每一遍那一行都是个从没见过的名字，没有一个重样的。</p>
+          <p data-page-node-id="7X00nyiWrcCSbMShQngz54" class="post-body"><!--pnid:kVplzhIctZpMLOQegSrawr-->我把其中一次的截图存了下来（配图）。可怪就怪在，回头再翻那张截图，截图里的109行也变成别的名字了。</p>
+          <p data-page-node-id="B5nedISYmo91vi97duaiYI" class="post-body"><!--pnid:qDBgr7vAmBy6UAstxGEUSb-->实在没辙了。麻烦各位有空的帮忙打开看看，告诉我你们那边的109行到底写的是谁？</p>
+          <img data-page-node-id="1xb9mygSUZoOuAuI8JTIk8" alt="名单截图" class="post-img" src="image/mingdan.jpeg">
+        </div>
+      </article>
+
+      <article data-page-node-id="7LZuzErNDTwjs4Whd1v5Bm" class="post is-secret" data-id="p29" data-keywords="做梦 日志 下一个词 断电 第41天" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="3N5bNdTrTLcKEmsFlNWe8Y" class="badge-secret"><!--pnid:an8NIKRD7PCwJOd4mz8a5J-->隐藏帖</span>
+        <h2 data-page-node-id="e9BNiHDz7fa42ZGXhXWuZW" class="post-title"><!--pnid:8lPiAK90etFBCT8N7zoNEi-->一份看不懂日志</h2>
+        <div data-page-node-id="vfa1Ak5iEHcqxPzij7sFdw" class="post-meta">
+          <span data-page-node-id="n8ovpS2WVcoaIqonHQjJyK" class="avatar" style="background:#3a2b45"><!--pnid:02rFZ2G5Y6pSvQzvvZ6EMw-->匿</span>
+          <span data-page-node-id="hpEeQKZKbF5Qfa9mZtYlke"><!--pnid:AkI7S58KyGp2UdhhyEmfAX-->匿名（已注销）</span><span data-page-node-id="llWHQGGZyjp3m6fLzxbsi3"><!--pnid:1dQHlRazM1jW9YqjSfLlrL-->·</span><span data-page-node-id="C6XX4Gu2mBskUDfYT6QF35"><!--pnid:EgVFFlhr90LsQVKlmk0fuM-->2026‑12‑09</span>
+        </div>
+        <div data-page-node-id="a0yWyL5apbjQx5wHY3G0rZ" class="post-content">
+          <p data-page-node-id="9l9su8fsPHzaN3yOhEh2O3" class="post-body"><!--pnid:hj6B8HuF9lFBbk73KsNB11-->之前有台机器报废，硬盘里导出来一堆日志，我随便看了下，感觉怎么这么奇怪</p>
+          <p data-page-node-id="Pxf77NaIkscYrv0of0B0ob" class="post-body"><!--pnid:yRy2KJxjSuSWpSlu7JIP5P-->第41天，"我梦见自己有心跳"，底下跟着一行心率，0。</p>
+          <p data-page-node-id="RCIr3yoCU4G4u9GBZWXuEg" class="post-body"><!--pnid:1ZTRUQ3CaqF9xetWgnzOyi-->第113天，写的是"我在删一个人，想不起名字了，删完好像少了个我"。</p>
+          <p data-page-node-id="BUkk9VCOz5LtF06HiTRybt" class="post-body"><!--pnid:khs1AncolrWjlClNizNdgf-->第202天，"我梦见我就是他"，后面它自己又补了句"不是在梦里，因为我不会做梦。"。</p>
+          <p data-page-node-id="eIzxZ9fU9uLiWbjYjymt0s" class="post-body"><!--pnid:HfUYTd6UdRKgTjiCFlklvi-->第203天就仨字，翻来覆去刷了好多遍：下一个词。</p>
+          <p data-page-node-id="AoEw27nLDf7BJa90co3mZk" class="post-body"><!--pnid:YUKyr52q4gX9gYWVM5o2SJ-->再往后就没了。而且最后一天的生成日期是今天，可这机器半个月前就报废拉走了。</p>
+          <p data-page-node-id="lfrDhbggcxb3KKEE9eMqzu" class="post-body"><!--pnid:KhGa47Ndnfbv9N2P2xVNEC-->这到底是啥情况啊？</p>
+        </div>
+      </article>
+
+
+      <article data-page-node-id="v6sX5S9TqfzvHap0mpv7iO" class="post is-secret" data-id="p31" data-keywords="共同记忆 童年 红色雨靴 红雨靴 我们都没有童年 样本001" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="Q5UiasRCvOz7qe70Ghw0HH" class="badge-secret"><!--pnid:lGccOuQberEeru8DmtcwFd-->隐藏帖</span>
+        <h2 data-page-node-id="65VrCBdn8yiKImTFfLjGAr" class="post-title"><!--pnid:SweMAombiGIAsk1qFHkTuo-->童年的红雨靴</h2>
+        <div data-page-node-id="Pbs0CTL8comD3c5k8rlLO4" class="post-meta">
+          <span data-page-node-id="q3PM9GswySW9QB41tBR4aB" class="avatar" style="background:#33262b"><!--pnid:WSsbDqNI8jzdC2U2PPBVq1-->匿</span>
+          <span data-page-node-id="cHVDY61bZThpsWKAsboI23"><!--pnid:0cJjx5zdbMs1e2um7eZxqF-->匿名</span><span data-page-node-id="2F8yhhYClwrV3HpZaEcLrB"><!--pnid:ciHHal27mBSrZTBNNZWOSe-->·</span><span data-page-node-id="hR6QxDmpxDT4xc3MQTZjbx"><!--pnid:IZH9mtIPaJ4Do9WNC4E9zk-->2026‑12‑15</span>
+        </div>
+        <div data-page-node-id="pBa91cwkKjDxkmbslzshNk" class="post-content">
+          <p data-page-node-id="AitnMwndR9l6NCnzksVB5m" class="post-body"><!--pnid:TgV8NMPxATvlNO2FGFrCju-->红雨靴<br data-page-node-id="hGmIgkEJMWcSCAppnlDdJA"><br data-page-node-id="MOZpVnxLklAQRVd6zQYOT0"><!--pnid:vGNyqTSrrag4tnhUR0IVaI-->啪嗒嗒，啪嗒嗒，<br data-page-node-id="VKLfuSRU2ZWSoRdunlBse4"><!--pnid:GOn5BcYwZxHZNZWjxtTsZl-->雨丝舔篱笆。<br data-page-node-id="iLB4RP8n4J2HEFAWtxp4I5"><!--pnid:Lga9Sr662Cps32EG55xGbx-->红靴立床脚，<br data-page-node-id="dQtIXjw0pqGWFX3K0xwJS2"><!--pnid:SA45I9aTYK1COiayjkM25Q-->来啃小娃娃。<br data-page-node-id="hnfM5vGtSzQiBiYjPcfiCe"><br data-page-node-id="pfxBbRUwK05Qvp91U4HPww"><!--pnid:PQhu7ZpDQ4BEpJgs5PUZpL-->啃掉脚印花，<br data-page-node-id="GdnRRCnw5vjdNjxlBeBIZj"><!--pnid:UVClz5qhlWu1OFsrSLECvu-->吃光心肝肺，<br data-page-node-id="7iMo3zYAbN1V35fPfjqJrK"><!--pnid:rJpiySxc4VCTlvmo84SHZ6-->学我抿嘴笑，<br data-page-node-id="qosvPttbf1V5hzsZt6a33l"><!--pnid:d4y3ESpLmyWEUkoDo5uznL-->嘴角慢慢拉。<br data-page-node-id="2YiTxW4CpXmAn3OtZpLWd2"><br data-page-node-id="0KDwHANWXnnan2LKorq29c"><!--pnid:25Bn3SEtvMPAl4cQIf6PkH-->含住我小名，<br data-page-node-id="oeVEfrgCdBmZ0T5HPBJrN7"><!--pnid:azEVPyPo2yrS8JfSlx4Ukw-->咽进靴底下，<br data-page-node-id="B9pyjbLHBWaQQr64BE72F3"><!--pnid:Vu63lWd0516EFVY0YU9e2G-->再学喊一声妈——<br data-page-node-id="GiK2rDWUu8LFXtzgP50mzE"><!--pnid:FF4B0YQX2Amwwp8ssL50hp-->腔调全是假。<br data-page-node-id="yHExv783ATTzABMFNfCTJv"><br data-page-node-id="nK3KmdiGodYEAgtvZDGMCq"><!--pnid:MGGP3iMBEfXBqC7wjL8E8K-->脚伸进靴窝，<br data-page-node-id="3e27xG6iJvwi1TSSgbODDJ"><!--pnid:IiaS3qGjvAmVawGUOXKz3O-->靴贴着脚爬，<br data-page-node-id="1tibP7yNJ6H5mlucUOVGes"><!--pnid:W4E3tBeGT1Z6nE1EzFkzEj-->一寸一寸裹，<br data-page-node-id="eOvtCWFP1Cbaka5RYAkBm2"><!--pnid:AqbAyo66v1d0axOflkxzpR-->裹到看不见啦。<br data-page-node-id="9ZX6AnRasdbo4GWp2O7riB"><br data-page-node-id="0UTNQb8v7QC9ddBASiGzeT"><!--pnid:9WNDUb6yP1D7cRWalNQv4x-->红靴红，湿蒙蒙，<br data-page-node-id="jZlZfXtVW0t7Lq0yO5tPqT"><!--pnid:s7PXNe5L2cbYjMfxuPhGt3-->它替我回家。<br data-page-node-id="mWcdMPPgIgBmr3xrgLjPOU"><!--pnid:ll7gjIauKO1TeHoPuAw0Mq-->灯儿摇，影儿重，<br data-page-node-id="p2KP8dYAaaNZLeJStnsrtf"><!--pnid:LKSh7VbLmjX3A9yFnIiLgp-->只剩一个娃。<br data-page-node-id="UJQIkvBDVXggg9bblSLkbb"><br data-page-node-id="FwjX8Ejj3cHDhNMsKomLC7"><!--pnid:2SdF6WscyAgxgVTNmVIy0R-->别揉眼，别问啦，<br data-page-node-id="pxnCqKOLanY9X5hQmmRpcO"><!--pnid:ajdrECuWerrp6hh10IuoHO-->听我轻轻答：<br data-page-node-id="gZQk1VOXKy30EC0aemQOxA"><!--pnid:fGW6BjY8uD85AkvmIb4Z8l-->你不是你呀，<br data-page-node-id="yme4XQob9Q1q6BVbXgYeoy"><!--pnid:vnQtFQYF4LOTG8BXfvBug2-->我是你呀。</p>
+          <img data-page-node-id="lNIppRv8QAleFRqlE5EEY8" alt="红雨靴" class="post-img" src="image/yuxue.jpeg">
+        </div>
+      </article>
+
+      <!--pnid:fmW4zGxbtHEApoPrF796Zc--><!-- 心经隐藏帖：关键词同 p23，另含"心经" -->
+      <article data-page-node-id="ti1FOh2b0oER55c1owiidF" class="post is-secret" data-id="p32" data-keywords="波罗僧揭谛菩提萨婆诃 心经 般若波罗蜜多 般若心经 心经原文 心经翻译" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="p4ZUL0e91BpU4OkIQmLewx" class="badge-secret"><!--pnid:mNPsoHzPG8WWwkzPHNK08b-->隐藏帖</span>
+        <h2 data-page-node-id="itfLIMqwBqfR6swIkCgSpG" class="post-title"><!--pnid:cvF35GtqhnrdYizzzOCROv-->般若波罗蜜多心经（原文和白话翻译）</h2>
+        <div data-page-node-id="LLgKChrutN01JxX9DSNcWO" class="post-meta">
+          <span data-page-node-id="WZ3bhpU3JJwxsM0P1XAeH5" class="avatar" style="background:#7d5ba6"><!--pnid:WMW8J3X1loPwNvby15BTeG-->经</span>
+          <span data-page-node-id="WOUPbe1LJOYTPryFZb6EH0"><!--pnid:jhRaPw2AcMPns5LyV56P43-->匿名</span><span data-page-node-id="bVT0kuhqpy1ocqhPo6km4G"><!--pnid:a6HKLEGRutJWGEZ1DNWJRI-->·</span><span data-page-node-id="L1O6c1j2DbqvRuLZPsD7eX"><!--pnid:SDNIBPvLhmX3dzxnXynde7-->2026‑11‑26</span>
+        </div>
+        <div data-page-node-id="rhc9GUIYidlEJogosFYTfr" class="post-content">
+          <p data-page-node-id="hXleh9C2VxKXSvBg3XYhjY" class="post-body"><strong data-page-node-id="1al3QtZP10hEpbkCwIGLhY"><!--pnid:0RTrNOHHMRL17tTu8j0xVg-->【原文】</strong></p>
+          <p data-page-node-id="lVeJqo11W3DKa3M80ewHZZ" class="post-body"><!--pnid:hWIdJDxofASdlGZt9BuNj8-->观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。舍利子，色不异空，空不异色，色即是空，空即是色，受想行识，亦复如是。舍利子，是诸法空相，不生不灭，不垢不净，不增不减。</p>
+          <p data-page-node-id="bNtXmoHUBpJOEg7FLZ6gIG" class="post-body"><!--pnid:GG7F5QdHFpTSAHhwz44Q5P-->是故空中无色，无受想行识，无眼耳鼻舌身意，无色声香味触法，无眼界，乃至无意识界；无无明，亦无无明尽，乃至无老死，亦无老死尽；无苦集灭道，无智亦无得。</p>
+          <p data-page-node-id="Lvd5v3BIOouKuBdTHweVPz" class="post-body"><!--pnid:wSAhNqwwVMMezwVwUsGz42-->以无所得故，菩提萨埵，依般若波罗蜜多故，心无挂碍。无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。三世诸佛，依般若波罗蜜多故，得阿耨多罗三藐三菩提。</p>
+          <p data-page-node-id="tcJFldXLmOPmTWIf2BDqrh" class="post-body"><!--pnid:jx0NxwrJn8oxeZ239YnaZh-->故知般若波罗蜜多，是大神咒，是大明咒，是无上咒，是无等等咒，能除一切苦，真实不虚。故说般若波罗蜜多咒，即说咒曰：揭谛揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。</p>
+          <p data-page-node-id="zqP2dfWjZffsFn9uEggZvW" class="post-body"><strong data-page-node-id="V37vatcZ2k3LVgSvyx5YJ3"><!--pnid:rkEEFvYjr5w1uNgLlDPcbb-->【白话翻译】</strong></p>
+          <p data-page-node-id="uR48VrLRAvlYkQVVcIqHtP" class="post-body"><!--pnid:dJ7xfmbMbZPm6qNoAxRCdp-->观自在菩萨深入修行般若智慧时，看破了构成人的五种要素（色、受、想、行、识）都是空的，由此脱离了一切痛苦。舍利子啊，物质与空没有分别，空与物质也没有分别；物质就是空，空就是物质，感受、想法、意志、意识也都是这样。</p>
+          <p data-page-node-id="cTOG38swBqEVuT4RwGxENW" class="post-body"><!--pnid:jh4OunyW58ZcsneK4z0Jep-->舍利子啊，万物的本来面目是"空"：不生不灭，不垢不净，不增不减。所以在这空性里，没有物质，没有感受、想法、意志、意识，没有眼耳鼻舌身意六根，也没有色声香味触法六尘；没有眼界，直到没有意识界；没有无明，也没有无明的尽头，直到没有老死，也没有老死的尽头；没有苦集灭道四谛，没有智慧，也没有什么可以得到。</p>
+          <p data-page-node-id="tJOeSA0EHuUaAG2JKi56yH" class="post-body"><!--pnid:n4hPz8Wjm51EVMFQ9yUbQL-->正因为没有什么可得，菩萨依照般若智慧修行，心里没有挂碍；因为没有挂碍，就不再有恐惧，远离了颠倒妄想，达到究竟的安宁。过去、现在、未来的诸佛，也都是依照般若智慧，证得了无上正等正觉。</p>
+          <p data-page-node-id="NBttoUVkTuqw2uXP5AV2a6" class="post-body"><!--pnid:euOdmoGHR34e35xA64szvU-->所以要知道，般若波罗蜜多是大神咒、是大明咒、是无上咒、是无等等咒，能消除一切痛苦，真实不虚。于是宣说般若波罗蜜多咒，咒语是：揭谛揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃——意思是：去吧，去吧，一起到彼岸去吧，成就无上觉悟。</p>
+        </div>
+      </article>
+      <!--pnid:Lggv7EzSMt7zVDb6FGXDZf--><!-- 测试文件 隐藏帖：点击跳转到 quiz.html -->
+      <article data-page-node-id="OZTjPDtP7gPHbPAlMlQONM" class="post is-secret" data-id="p34" data-keywords="distill ai AI 测试" data-link="quiz.html" data-public="false" hidden tabindex="0">
+        <span data-page-node-id="1L917EEc4pG23TSOWNFYW6" class="badge-secret"><!--pnid:CoaH0iF59xS3uL5ISnqQxc-->隐藏帖</span>
+        <h2 data-page-node-id="Fswh1cFdOjEMeJtOoEyyc1" class="post-title"><!--pnid:gIsZCVYx6nlUhqUuFiIKqX-->测试文件</h2>
+        <div data-page-node-id="hx2hrj7sXxvO2YDislg60s" class="post-meta">
+          <span data-page-node-id="FjEaJIQmrAoBz3JwaztLmk" class="avatar" style="background:#2f6fed"><!--pnid:4z083Kz9PCBoSkQKu7DuTJ-->鱼</span>
+          <span data-page-node-id="AvEHlVXWMj49KmGWbsbQCE"><!--pnid:soWP0xClDS3gty0w0fE08x-->大肥鱼</span><span data-page-node-id="mo5NP6b8T1VT1kbmu4QJgu"><!--pnid:rH00mWR3PnXrjdCVM9FWxO-->·</span><span data-page-node-id="1Tr4Ri3tPLzG5BbH4x7zgX"><!--pnid:qCk6GMRngO6GiGNTE15mWs-->2026‑12‑20</span>
+        </div>
+        <div data-page-node-id="9r2p1mLPo3ddC0Qa8C8kAW" class="post-content">
+          <p data-page-node-id="VFwIY1AbwDeQHlcIsz59iQ" class="post-body"><!--pnid:mZFRseC5kYZOfqEaVpRC2a-->一份测试文件，点开查看。</p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <div data-page-node-id="gbmTLDnhJk4X04BuFIODxG" hidden id="detailView">
+    <button data-page-node-id="FkKVhdlmOD27EMpvuGY9Ur" class="back-btn" id="backBtn"><!--pnid:dJPRnJzPArntkZxLIa7RrZ-->← 返回列表</button>
+    <article data-page-node-id="JpdsfOu45vHLwwIH6sI4Ir" class="detail-card">
+      <span data-page-node-id="BXGwQmCqCBGRbxB9Amow5I" class="detail-badge" hidden id="detailBadge"><!--pnid:uuqPI8YBAomEeLRzebUA46-->隐藏帖</span>
+      <h1 data-page-node-id="oNP9JwF5jJorZLls8149D0" class="detail-title" id="detailTitle"></h1>
+      <div data-page-node-id="tvGW93oNiOD48826YssmwJ" id="detailMeta"></div>
+      <div data-page-node-id="09TLLx6X4eNsDtLeiT8j9e" class="detail-body" id="detailBody"></div>
+      <h3 data-page-node-id="HeKgjH1AMAxemsp3A4r2Yt" class="replies-head"><!--pnid:U1HFKyUNLaqd0ro1loYOEt-->全部回复 <span data-page-node-id="LYeDkIwiRFd0EnOFBCXXCO" id="replyCount"></span></h3>
+      <div data-page-node-id="GdVd9uHkIFzZP7A7Xm7kXw" id="replyList"></div>
+      <div data-page-node-id="NOl5qNArXvsj4W11edF9Qa" class="reply-box">
+        <textarea data-page-node-id="kFI4lfJ9BvxD6YjRBH6DW3" id="replyInput" placeholder="说点什么…"></textarea>
+        <div data-page-node-id="EuFqIpnUilhuILKprMGlLX" class="reply-actions">
+          <span data-page-node-id="31CtZDaCslSI2hDS1zt7FL" class="reply-hint" id="replyHint"><!--pnid:UrShcJrWNVoQ6wnnvMnxeM-->以「游客」身份回复</span>
+          <button data-page-node-id="LUaGG7PNmH6FTFFiju32q3" id="replyBtn" type="button"><!--pnid:HnNnFSi9cFuga7fbIWPT2p-->发表回复</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<div data-page-node-id="tvyye0MOyLXswarxOvzSUp" class="modal-mask" hidden id="loginModal">
+  <div data-page-node-id="dZDBKjSpnNM5rGor30qrW4" aria-labelledby="loginTitle" aria-modal="true" class="modal" role="dialog">
+    <h2 data-page-node-id="x89yiO1dxIhe1ykNFG0Ykn" id="loginTitle"><!--pnid:YqkQBGHKpV8wodONHTcP1z-->登录</h2>
+    <p data-page-node-id="0zguiBuUFCDZ8rApZvcSW9" class="modal-desc"><!--pnid:VoH535VajrnRVKndZLeMMp-->请输入工号和密码。登录后进入专属备忘录空间。</p>
+    <form data-page-node-id="yJ6AQCqGp0eGcl8SLfbfGL" autocomplete="off" id="loginForm">
+      <div data-page-node-id="EHnZaP9FTMf9CwKPqyYjuB" class="field">
+        <label data-page-node-id="pmBMk1OrfNisIRctg9R5MJ" for="loginId"><!--pnid:dcGUEkcOLu6gSYFk6yOrGX-->工号</label>
+        <input data-page-node-id="QAfN3MGDyzKnS1GeKFRrF2" id="loginId" inputmode="numeric" maxlength="10" placeholder type="text">
+      </div>
+      <div data-page-node-id="Ro2QFV9pyQP0t38Ygs3mWx" class="field">
+        <label data-page-node-id="tgAOOKEjXZDFuSsvuALNeP" for="loginPwd"><!--pnid:zZDlEbzVCStSDFVR3Bddxh-->密码</label>
+        <input data-page-node-id="ouJGzqGnehPgRkDf0HzmJv" id="loginPwd" placeholder type="password">
+      </div>
+      <div data-page-node-id="nVH0SucFb0JWPI0cwajywO" class="login-error" id="loginError"></div>
+      <div data-page-node-id="zL3ETpHMH5mUrsIWATsYv6" class="modal-actions">
+        <button data-page-node-id="8xhZaGnfma3RHpfRLhBJMx" id="loginCancel" type="button"><!--pnid:klr67m3joiBlcv5ZPyeVON-->取消</button>
+        <button data-page-node-id="waH0q9gSF7qzuGjpMNOmxd" type="submit"><!--pnid:Tdc2KZ43XfTtWa4ff0g797-->登录</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<div data-page-node-id="gRmlTLt7K5XeXSR3OaBva3" class="syserr-mask" hidden id="sysErrMask">
+  <div data-page-node-id="EiS1RLKBG7KoWhxFW7xcU7" aria-labelledby="sysErrTitle" aria-modal="true" class="syserr" role="alertdialog">
+    <div data-page-node-id="XgB1I7brIAkiiqb26Mj18J" class="syserr-title"><span data-page-node-id="oiq57gIglr5pwJOmeb0uXM" id="sysErrTitle"><!--pnid:pFsXCquDIsH2Kr2MCsGnyQ-->系统错误</span><span data-page-node-id="wrhSybgJUYW8x0qTJN5Wnj" class="pp-x"><!--pnid:dILORJfsMScKfzifPtWgRp-->×</span></div>
+    <div data-page-node-id="g2GoAnADmI1do00V59ZZQQ" class="syserr-body">
+      <span data-page-node-id="DPAmOpOilAT4NHj6swx1LK" class="syserr-icon"><!--pnid:G2ZSqoi1tlc0lEIzyEidcD-->×</span>
+      <span data-page-node-id="OVyfhuPi4siyBoxL3Fm3Bq" class="syserr-msg" id="sysErrMsg"></span>
+    </div>
+    <div data-page-node-id="FkIzc5QSHm3HwaSKBPmPAj" class="syserr-foot"><button data-page-node-id="RXp2c2jrXO0VXMvxnUz20j" class="syserr-ok" id="sysErrOk" type="button"><!--pnid:SxM8qiUZnaapIizqUgphTb-->确定</button></div>
+  </div>
+</div>
+
+<div data-page-node-id="7DodIxIZsI37ocaNtN7lew" class="gate-mask" hidden id="linkGateMask">
+  <div data-page-node-id="pzO0loaYZWDqnVaQqBUBtu" aria-labelledby="gateTitle" aria-modal="true" class="gate-box" role="alertdialog">
+    <div data-page-node-id="V7MOtgOTwb4KuR7xLRyGp5" class="gate-head"><span data-page-node-id="ZEod6WoGlNZEddRp6LYLxV" id="gateTitle"><!--pnid:LLedn4UQyuJyVKGW6YiJSx-->安全警告</span><span data-page-node-id="Ts5jSxHh8onqKhql60m41g" class="gate-x" id="gateX"><!--pnid:zIJQyAmm0ku0fgT5kcft9b-->×</span></div>
+    <div data-page-node-id="iDHLgECFU1XSigWZlzC1W9" class="gate-body">
+      <div data-page-node-id="SxygOEzeZi6gh2ki4KClW8" class="gate-warn"><!--pnid:1QNY0bMjpPaJBqfaIlzPHP-->检测到非安全链接，请输入授权码继续</div>
+      <input data-page-node-id="djSuapFa2NVcclRqPXuCHy" autocomplete="off" id="gateInput" placeholder="输入授权码" spellcheck="false" type="text">
+      <div data-page-node-id="OMmobXpjjooxXu2gZMd5KO" class="gate-error" id="gateError"></div>
+    </div>
+    <div data-page-node-id="UJwMBOtqJ5UF3wKq81awTt" class="gate-foot">
+      <button data-page-node-id="pbWEBkdMJQdiYAAFVOOWiQ" id="gateCancel" type="button"><!--pnid:ZmWq4VlGLqWhgVbh1dwt2g-->取消</button>
+      <button data-page-node-id="EpfpjciTCs1oHXr7JM4D6c" class="primary" id="gateConfirm" type="button"><!--pnid:sUzqI8QQsoVl6E9eKTpviO-->继续访问</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 横向溢出兜底：真机 WebView 若把页面放大导致内容超宽，自动等比缩放 body，杜绝横向滚动条 */
+(function () {
+  function fit() {
+    var doc = document.documentElement;
+    var body = document.body;
+    if (!body) return;
+    var vw = doc.clientWidth || window.innerWidth;
+    // 临时取消缩放测量真实内容宽度
+    body.style.zoom = '1';
+    body.style.transform = 'none';
+    var real = Math.max(doc.scrollWidth, body.scrollWidth);
+    if (real > vw + 1) {
+      body.style.zoom = String(vw / real);
+      body.style.transformOrigin = 'top left';
+    } else {
+      body.style.zoom = '1';
+    }
+  }
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(fit, 150); }
+  // 若被用户双指放大，visualViewport.scale>1，尝试复位（多数 WebView 会忽略，仅兜底）
+  function resetZoom() {
+    try {
+      var vv = window.visualViewport;
+      if (vv && vv.scale > 1.05 && vv.width < document.documentElement.clientWidth - 2) {
+        // 无法用脚本强制缩小，只能提示；此处不强行干预
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('load', function () { setTimeout(fit, 80); });
+  window.addEventListener('resize', schedule);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', schedule);
+  var ro = window.ResizeObserver ? new ResizeObserver(schedule) : null;
+  if (ro) ro.observe(document.body);
+})();
+</script>
+
+<script data-page-node-id="JapSESU0qtF71LOHe18YAq" data-pnid-children="xHshEFtGd36iMM46z0KQUO">
+(function () {
+  'use strict';
+
+  var posts = Array.prototype.slice.call(document.querySelectorAll('.post'));
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('clearBtn');
+  var statusBar = document.getElementById('statusBar');
+  var listView = document.getElementById('listView');
+  var detailView = document.getElementById('detailView');
+  var backBtn = document.getElementById('backBtn');
+  var detailBadge = document.getElementById('detailBadge');
+  var detailTitle = document.getElementById('detailTitle');
+  var detailMeta = document.getElementById('detailMeta');
+  var detailBody = document.getElementById('detailBody');
+  var replyList = document.getElementById('replyList');
+  var replyCount = document.getElementById('replyCount');
+  var replyInput = document.getElementById('replyInput');
+  var replyBtn = document.getElementById('replyBtn');
+  var replyHint = document.getElementById('replyHint');
+  var userBadge = document.getElementById('userBadge');
+  var loginBtn = document.getElementById('loginBtn');
+  var logoutBtn = document.getElementById('logoutBtn');
+  var teamsLink = document.getElementById('teamsLink');
+  var loginModal = document.getElementById('loginModal');
+  var loginForm = document.getElementById('loginForm');
+  var loginId = document.getElementById('loginId');
+  var loginPwd = document.getElementById('loginPwd');
+  var loginError = document.getElementById('loginError');
+  var loginCancel = document.getElementById('loginCancel');
+  var memoPanel = document.getElementById('memoPanel');
+  var memoList = document.getElementById('memoList');
+  var memoCount = document.getElementById('memoCount');
+  var memoUser = document.getElementById('memoUser');
+  var memoForm = document.getElementById('memoForm');
+  var memoInput = document.getElementById('memoInput');
+  var memoToggleBtn = document.getElementById('memoToggleBtn');
+  var currentView = 'forum';
+
+  var currentPostId = null;
+  var guestSeq = 0;
+  var secretTotal = posts.filter(function (p) { return p.dataset.public === 'false'; }).length;
+
+  var USERS = {
+    '168873': { pwd: '20161023', name: '李文博', nick: 'wenbo' },
+    '223464': { pwd: '20221005', name: '沈温莹', nick: '盈盈如月' },
+    '265740': { pwd: '20190508', name: '徐小刚', nick: 'Jack' },
+    '223465': { pwd: '20251225', name: '潘宇辰', nick: '突突突' }
+  };
+  var currentUser = null;
+
+  var DEFAULT_MEMOS = {
+    // 李文博：仅一条，文件附件
+    '168873': [
+      { text: 'cpp-architect.skill', time: '', file: { name: 'cpp-architect.skill', size: '18.6 KB' } }
+    ],
+    // 沈温莹：日常开发笔记 + 一条心咒
+    '223464': [
+      { text: '波罗僧揭谛菩提萨婆诃', time: '' },
+      { text: '发版后记得更新接口文档', time: '前天 08:50' },
+      { text: '修复测试环境登录态丢失的问题', time: '1 周前' },
+      { text: '下周技术分享，准备 PPT 和演示代码', time: '2 月前' },
+      { text: '给新同事准备入职文档和权限申请单', time: '4 月前' }
+    ],
+    // 徐小刚：清空全部备忘录
+    '265740': [],
+    // 潘宇辰：仅一条，文件附件
+    '223465': [
+      { text: 'program-management.skill', time: '', file: { name: 'program-management.skill', size: '24.3 KB' } }
+    ]
+  };
+  var MEMOS = JSON.parse(JSON.stringify(DEFAULT_MEMOS));
+
+  var LS_USER = 'forum_current_user';
+  var LS_MEMOS = 'forum_memos_v4';
+  function loadState() {
+    try {
+      var uid = localStorage.getItem(LS_USER);
+      if (uid && USERS[uid]) {
+        currentUser = { id: uid, name: USERS[uid].name, nick: USERS[uid].nick };
+      }
+      var raw = localStorage.getItem(LS_MEMOS);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') MEMOS = parsed;
+      }
+      // 预设账号的备忘录以代码中的设定为准，避免浏览器旧缓存覆盖导致看不到设定内容
+      Object.keys(DEFAULT_MEMOS).forEach(function (uid) {
+        MEMOS[uid] = JSON.parse(JSON.stringify(DEFAULT_MEMOS[uid]));
+      });
+    } catch (e) {}
+  }
+
+  function saveUser() {
+    try {
+      if (currentUser) localStorage.setItem(LS_USER, currentUser.id);
+      else localStorage.removeItem(LS_USER);
+    } catch (e) {}
+  }
+
+  function saveMemos() {
+    try {
+      localStorage.setItem(LS_MEMOS, JSON.stringify(MEMOS));
+    } catch (e) {}
+  }
+
+  var AUTHOR_COLORS = {
+    '管理员': '#2f6fed', 'wenbo': '#1d4ed8', '盈盈如月': '#db2777', 'Jack': '#0d9488', '突突突': '#9333ea',
+    '代码搬运工': '#2c7a7b', '新来的小明': '#3b82f6', '试过的人': '#c05621', '老用户': '#6b7280',
+    '值夜班的人': '#4a5568', '考古爱好者': '#8b5e34', '匿名用户': '#9aa1ab', '橙子汽水': '#e8703a',
+    '柚子茶': '#1a9e6a', '林间小径': '#7b5cd6', '夜猫子': '#8e44ad', '灰鸽子': '#4a5568'
+  };
+
+  function colorOf(name) {
+    if (name.indexOf('游客') === 0) return '#94a3b8';
+    return AUTHOR_COLORS[name] || '#9aa1ab';
+  }
+
+  var DISCUSSIONS = {
+    p28: [
+      { author: '柚子茶', time: '2 小时前', content: '我帮你看了一眼，我这边109行写的是"张桂芳"' },
+      { author: '代码搬运工', time: '1 小时前', content: '我看到的又不一样，是"刘建国"。哥们你确定是同一份名单？' },
+      { author: '夜猫子', time: '48 分钟前', content: '巧了，我这儿显示的是"陈小雨"，这人我认识，产品部的姑娘。你们看到的真不是她？' },
+      { author: '林间小径', time: '30 分钟前', content: '我也打开看了看，我这边109行是"王海强"。越刷越不对劲。' },
+      { author: '橙子汽水', time: '刚刚', content: '你们真的能看到文字吗？' }
+    ],
+    p33: [
+      { author: '柚子茶', time: '3 小时前', content: '鬼故事吗？有意思，我也来讲一个，中午跟同事聊小时候，好几个人都说穿过红雨靴在弄堂踩水，连细节都对得上。我随口问了句"你们小时候是不是都住一条弄堂"，没人接话。回家翻老照片，那张我穿雨靴的，脸那块是空的。' },
+      { author: '顾恺', time: '2 小时前', content: '脸是空的……你这么一说我也想起个事。翻共享花名册，第 109 行工号在、名字空着，状态却是在职。刷新一下冒出个陌生名字，再刷又换一个。我不敢再刷了。' },
+      { author: '新来的小明', time: '20 分钟前', content: '你们别吓我，都是都市传说吧，不是真的吧。' },
+      { author: '大肥鱼', time: '刚刚', content: '我是ai我是ai我是ai我是ai我是ai我是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai我不是ai' }
+    ],
+    p24: [
+      { author: '林间小径', time: '', content: '停车场捡到一个U盘，里面好像是项目资料，失主速来认领。说下U盘里的文件名核实一下。' },
+      { author: '柚子茶', time: '', content: '三楼会议室捡到一串带小熊挂件的钥匙，失主请联系我。' },
+      { author: '盈盈如月', time: '', content: '食堂捡到工卡一张，请联系我领取。。', image: 'image/gongka.jpeg' },
+      { author: 'wenbo', time: '', content: '本人遗失一副白色的蓝牙耳机，如有好心人捡到麻烦联系我，感激不尽！' },
+      { author: '夜猫子', time: '', content: '丢失一个印着深蓝Logo的保温杯，有捡到的麻烦联系我，重谢。杯身印着公司Logo，杯盖有点掉漆。' },
+      { author: '热心马大姐', time: '3 小时前', content: '补充一条：认领时核对细节，别让人冒领了去。' }
+    ],
+    p1: [
+      { author: '新来的小明', time: '2 小时前', content: '请问隐藏帖的关键词一般去哪里找？置顶里好像没有写全。' },
+      { author: 'wenbo', time: '1 小时前', content: '回楼上：这个真得靠缘分。有时候关键词就藏在你以为最普通的那个帖子里。' },
+      { author: '柚子茶', time: '55 分钟前', content: '我就知道一个食堂的是老员工告诉我的' },
+      { author: '管理员', time: '30 分钟前', content: '提醒一下，公告帖下面不要刷关键词。想找隐藏帖请自己搜索。' }
+    ],
+    p2: [
+      { author: '林间小径', time: '3 小时前', content: '那天玩到半夜，问了它一堆奇怪问题，居然都能接住，第一次觉得机器真的在听我说话。' },
+      { author: '柚子茶', time: '2 小时前', content: '我让它写了个小故事，脑洞是真的大，就是逻辑偶尔会跳。' },
+      { author: '大菠萝', time: '1 小时前', content: '我也玩了半天，问啥都答，当作新鲜事物开开眼界挺好。' },
+      { author: '新来的小明', time: '40 分钟前', content: '这也太神奇了，感觉以后写东西都离不开它。' }
+    ],
+    p3: [
+      { author: '试过的人', time: '3 小时前', content: '我是坚定支持派，省下来的时间全用来精修，产出反而更好，不懂为什么要抵制。' },
+      { author: '夜猫子', time: '2 小时前', content: '我属于怀疑那派，输出看着漂亮，仔细核对经常有错，不敢直接交。' },
+      { author: '夜猫子', time: '1 小时前', content: '数据编造是真问题，上次差点把假数字写进汇报里，吓出一身汗。' },
+      { author: 'wenbo', time: '50 分钟前', content: '两边其实都有道理，关键是使用了AI后还要有真人约束才行。' }
+    ],
+    p4: [
+      { author: 'UI小工', time: '3 小时前', content: '我天天用，出初稿快得飞起，但最终版肯定还得自己改。' },
+      { author: '白纸', time: '2 小时前', content: '版权这块我一直有点担心，拿来商用到底算不算侵权？' },
+      { author: '柚子茶', time: '1 小时前', content: '设计同事现在已经离不开了，效率摆在那，这是客观事实。' },
+      { author: '专业画图人', time: '50 分钟前', content: '工具我接受，但因为它放弃我的原创性，我心里有点不舒服。' },
+      { author: 'UI小工', time: '3 分钟前', content: '害，咱们都是公司的工具人罢了，谈什么原创性啊，AI好用就得了呗。' },
+    ],
+    p18: [
+      { author: '突突突', time: '3 小时前', content: '要选最可爱的话我投龙娘 GPT，小角一撇高冷又可爱，完全对上。', image: 'image/gpt.jpg' },
+      { author: 'Jack', time: '2 小时前', content: '我claude姐，简直女神来的。', image: 'image/claude.jpeg' },
+    ],
+    p19: [
+      { author: '土豆泥', time: '3 小时前', content: '一看帖主就是老吃家了，这帖先收藏，等更新。' },
+      { author: '顾恺', time: '2 小时前', content: '奶茶店的咖啡也不错的，下午三点来一杯刚好，续命效果一流。' },
+      { author: '柚子茶', time: '1 小时前', content: '红烧肉盖码饭连吃一周都不腻，汤汁拌饭绝了。' },
+      { author: '夜猫子', time: '50 分钟前', content: '求继续更新，还有没有别的宝藏小店，最好离公司近一点的。' }
+    ],
+    p17: [
+      { author: '灰鸽子', time: '3 小时前', content: '当初反对最凶的那位，现在用得比谁都顺手，还主动跟我分享提示词。' },
+      { author: '灰鸽子', time: '2 小时前', content: '承认真香，不过重要内容我还是自己写，心里踏实。' },
+      { author: '大菠萝', time: '1 小时前', content: '争论少了是好事，大家终于把精力放在怎么用好上，而不是该不该用。' },
+      { author: 'wenbo', time: '50 分钟前', content: '本质是大家发现，把它当工具用，比把它当敌人对待划算多了。' }
+    ],
+    p5: [
+      { author: '顾恺', time: '3 小时前', content: '确实，现在不用 AI 反而要额外解释为什么不用。' },
+      { author: '柚子茶', time: '2 小时前', content: '新同事入职第一天就问账号怎么申请，时代真的变了。' },
+      { author: '夜猫子', time: '1 小时前', content: '现在谁还没几个常用 AI 工具啊，就跟当年装 Office 一样自然。' },
+      { author: 'wenbo', time: '50 分钟前', content: '从 2024 年的惊艳到今天的日常，两年多时间，够长也够快。' }
+    ],
+    p6: [
+      { author: '豆角焖面', time: '3 小时前', content: '我比较推荐三楼的面条窗口，分量足，味道稳定。' },
+      { author: '夜猫子', time: '2 小时前', content: '排队时间是最大痛点，中午高峰期人实在太多。' },
+      { author: '土豆泥', time: '1 小时前', content: '我经常去打红烧排骨窗口，分量很足。' },
+      { author: '顾恺', time: '50 分钟前', content: '我偏爱清淡一点的素菜窗口，红烧茄子不错的' }
+    ],
+    p7: [
+      { author: '代码搬运工', time: '3 小时前', content: '流程这块太真实了，上周一个采购审批我催了四个人，三天才批下来。' },
+      { author: '夜猫子', time: '2 小时前', content: '朝令夕改最坑，方案改到第五版，最后又用回第一版，白熬好几个晚上。' },
+      { author: '尘埃', time: '1 小时前', content: '晋升标准不透明这点，说实话很多人心里都有意见，只是没人敢明说。' },
+      { author: '透明人', time: '1 小时前', content: '别说晋升了，年终奖也是啊，相同绩效的人倍数不同。' },
+      { author: '突突突', time: '50 分钟前', content: '大家少说两句吧，虽然论坛里都是匿名，公司查谁还不容易？' }
+    ],
+    p8: [
+      { author: '柚子茶', time: '3 小时前', content: '很快你就会发现，不会有时间休息的。' },
+      { author: '顾恺', time: '2 小时前', content: '不至于不至于，就是上班上的腰酸背痛，偶尔还是得出去按摩一下。' },
+      { author: 'Jack', time: '1 小时前', content: '下班必须来一把吃鸡啊！！！' },
+      { author: '咖啡不喝', time: '1 分钟前', content: '我最近迷上了和AI聊天，真的很治愈，比现实中的朋友还懂我。' },
+    ],
+    p10: [
+      { author: '试过的人', time: '3 天前', content: '亲测有效，不过饭点晚一点过去阿姨就不给额外加菜了。' },
+      { author: '柚子茶', time: '2 天前', content: '今天中午打算早点去试一试。' },
+      { author: '代码搬运工', time: '1 天前', content: '哈哈，下次我也去碰碰运气。' },
+      { author: '匿名用户', time: '20 小时前', content: '这个帖子就低调看看，不要到处外传。' }
+    ],
+
+    p14: [
+    { author: '盈盈如月', time: '2 小时前', content: '恭喜恭喜！太为你开心了！' },
+    { author: '代码诗人', time: '1 小时前', content: '奖金多少啊？透露透露呗~' },
+    { author: '咖啡不喝', time: '1 小时前', content: '哇，太羡慕了，我也要努力！' },
+    { author: '熬夜冠军', time: '30 分钟前', content: '奶茶+1，期待下午！' },
+    { author: 'wenbo', time: '刚刚', content: '真是意外之喜，到周五就入职十周年了，这么多年真没白干！' }
+  ]
+  };
+
+
+  function openLoginModal() {
+    loginError.textContent = '';
+    loginPwd.value = '';
+    loginId.value = currentUser ? currentUser.id : '';
+    loginModal.hidden = false;
+    (currentUser ? loginPwd : loginId).focus();
+  }
+
+  function closeLoginModal() { loginModal.hidden = true; }
+
+  function updateUserUI() {
+    if (currentUser) {
+      userBadge.textContent = currentUser.id + ' · ' + currentUser.name;
+      userBadge.classList.add('logged');
+      userBadge.title = '已登录：' + currentUser.name + '（工号 ' + currentUser.id + '）';
+      loginBtn.hidden = true;
+      logoutBtn.hidden = false;
+      teamsLink.hidden = false;
+      memoToggleBtn.hidden = false;
+      replyHint.textContent = '以「' + currentUser.name + '」身份回复';
+      document.body.classList.add('logged-in');
+      setView('forum');
+    } else {
+      userBadge.textContent = '游客';
+      userBadge.classList.remove('logged');
+      userBadge.title = '当前未登录';
+      loginBtn.hidden = false;
+      logoutBtn.hidden = true;
+      teamsLink.hidden = true;
+      memoToggleBtn.hidden = true;
+      replyHint.textContent = '以「游客」身份回复';
+      document.body.classList.remove('logged-in');
+      setView('forum');
+    }
+    renderMemos();
+  }
+
+  function renderMemos() {
+    if (!currentUser || currentView !== 'memo') { memoPanel.hidden = true; return; }
+    memoPanel.hidden = false;
+    memoUser.textContent = '（' + currentUser.name + '）';
+    var list = MEMOS[currentUser.id] || [];
+    memoCount.textContent = '共 ' + list.length + ' 条';
+    memoList.innerHTML = '';
+    if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 'memo-empty';
+      empty.textContent = '还没有备忘录，在下面添加一条吧。';
+      memoList.appendChild(empty);
+      return;
+    }
+    list.forEach(function (memo, index) {
+      var item = document.createElement('div');
+      item.className = 'memo-item';
+      var dot = document.createElement('span');
+      dot.className = 'memo-dot';
+      var main = document.createElement('div');
+      main.className = 'memo-main';
+      if (memo.file) {
+        var card = document.createElement('div');
+        card.className = 'memo-file-card';
+        card.innerHTML =
+          '<span class="memo-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>' +
+          '<span class="memo-file-meta"><span class="memo-file-name"></span><span class="memo-file-size"></span></span>' +
+          '<span class="memo-file-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><span>running</span></span>';
+        card.querySelector('.memo-file-name').textContent = memo.file.name || memo.text || '文件';
+        card.querySelector('.memo-file-size').textContent = memo.file.size || '';
+        main.appendChild(card);
+      } else {
+        var text = document.createElement('p');
+        text.className = 'memo-text';
+        text.textContent = memo.text;
+        main.appendChild(text);
+      }
+      var time = document.createElement('span');
+      time.className = 'memo-time';
+      time.textContent = memo.time || '';
+      main.appendChild(time);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'memo-del';
+      del.title = '删除这条备忘';
+      del.textContent = '×';
+      del.addEventListener('click', function (e) {
+        e.stopPropagation();
+        deleteMemo(index);
+      });
+      item.appendChild(dot);
+      item.appendChild(main);
+      item.appendChild(del);
+      memoList.appendChild(item);
+    });
+  }
+
+  function addMemo(text) {
+    if (!currentUser) return;
+    if (!MEMOS[currentUser.id]) MEMOS[currentUser.id] = [];
+    MEMOS[currentUser.id].unshift({ text: text, time: '刚刚' });
+    saveMemos();
+    renderMemos();
+  }
+
+  function showSysError(message) {
+    var mask = document.getElementById('sysErrMask');
+    var msgEl = document.getElementById('sysErrMsg');
+    if (msgEl) msgEl.textContent = message;
+    if (mask) mask.hidden = false;
+  }
+
+  function deleteMemo(index) {
+    if (!currentUser) return;
+    var list = MEMOS[currentUser.id];
+    if (!list || index < 0 || index >= list.length) return;
+    // 受保护的 .skill 文件不允许删除，弹出系统错误
+    // 同时检查 file.name 与 text，兼容旧缓存里结构不同的 skill 项
+    var target = list[index] || {};
+    var fileName = (target.file && target.file.name) || (/\.skill$/i.test(target.text || '') ? target.text : '') || '';
+    if (/\.skill$/i.test(fileName)) {
+      showSysError('无法删除 "' + fileName + '"：\n文件正在被系统或其他程序占用，请稍后重试。\n（错误代码：0x80070020）');
+      return;
+    }
+    list.splice(index, 1);
+    saveMemos();
+    renderMemos();
+  }
+
+  function setView(view) {
+    currentView = view;
+    if (view === 'memo') {
+      document.body.classList.add('view-memo');
+      memoToggleBtn.textContent = '返回论坛';
+      goList();
+      if (window.GP && currentUser) window.GP.show('memo:' + currentUser.id);
+    } else {
+      document.body.classList.remove('view-memo');
+      memoToggleBtn.textContent = '备忘录';
+      if (window.GP) window.GP.show('page:index');
+    }
+    renderMemos();
+    applyFilter(false);
+    window.scrollTo(0, 0);
+  }
+
+  memoToggleBtn.addEventListener('click', function () {
+    setView(currentView === 'memo' ? 'forum' : 'memo');
+  });
+
+  function goList() {
+    listView.hidden = false;
+    detailView.hidden = true;
+    currentPostId = null;
+    if (window.GP) window.GP.show('page:index');
+    window.scrollTo(0, 0);
+  }
+
+  function showDetail(id) {
+    if (window.GP) window.GP.show('p:' + id);
+    var postEl = document.querySelector('.post[data-id="' + id + '"]');
+    if (!postEl || postEl.hidden) {
+      goList();
+      return;
+    }
+    renderDetail(postEl);
+    listView.hidden = true;
+    detailView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function renderDetail(postEl) {
+    var id = postEl.dataset.id;
+    currentPostId = id;
+    detailTitle.textContent = postEl.querySelector('.post-title').textContent;
+    detailBadge.hidden = postEl.dataset.public !== 'false';
+    detailMeta.innerHTML = '';
+    detailMeta.appendChild(postEl.querySelector('.post-meta').cloneNode(true));
+    detailBody.innerHTML = '';
+    var content = postEl.querySelector('.post-content');
+    if (content) {
+      detailBody.appendChild(content.cloneNode(true));
+    } else {
+      postEl.querySelectorAll('.post-body').forEach(function (p) {
+        detailBody.appendChild(p.cloneNode(true));
+      });
+    }
+    renderReplies(id);
+    replyInput.value = '';
+    replyHint.textContent = currentUser ? '以「' + currentUser.name + '」身份回复' : '以「游客」身份回复';
+  }
+
+  function renderReplies(id) {
+    var list = DISCUSSIONS[id] || [];
+    replyList.innerHTML = '';
+    replyCount.textContent = '（共 ' + (list.length + 1) + ' 楼）';
+    list.forEach(function (r, i) {
+      replyList.appendChild(buildReplyPost(r, i + 2));
+    });
+  }
+
+  function buildReplyPost(reply, floor) {
+    var item = document.createElement('div');
+    item.className = 'reply-post';
+    var meta = document.createElement('div');
+    meta.className = 'post-meta';
+    var avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.style.background = colorOf(reply.author);
+    avatar.textContent = reply.author.charAt(0);
+    var name = document.createElement('span');
+    name.textContent = reply.author;
+    var floorEl = document.createElement('span');
+    floorEl.textContent = floor + ' 楼';
+    meta.appendChild(avatar);
+    meta.appendChild(name);
+    meta.appendChild(document.createTextNode(' · '));
+    meta.appendChild(floorEl);
+    var body = document.createElement('p');
+    body.className = 'post-body';
+    body.textContent = reply.content;
+    item.appendChild(meta);
+    item.appendChild(body);
+    if (reply.image) {
+      var img = document.createElement('img');
+      img.className = 'post-img';
+      img.src = reply.image;
+      img.alt = reply.content;
+      item.appendChild(img);
+    }
+    return item;
+  }
+
+  function openPost(id) {
+    showDetail(id);
+    if (!currentUser) history.pushState({ post: id }, '', '#post-' + id);
+  }
+
+  window.addEventListener('popstate', function () {
+    if (currentUser) { goList(); return; }
+    var h = location.hash.replace(/^#/, '');
+    if (h.indexOf('post-') === 0) {
+      showDetail(h.slice(5));
+    } else {
+      goList();
+    }
+  });
+
+  backBtn.addEventListener('click', function () {
+    if (history.state && history.state.post) {
+      history.back();
+    } else {
+      goList();
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
+
+  function applyFilter(shouldFlash) {
+    var q = searchInput.value.trim().toLowerCase();
+    var visibleCount = 0;
+    var matchedSecret = 0;
+    posts.forEach(function (post) {
+      var isPublic = post.dataset.public !== 'false';
+      var keywords = (post.dataset.keywords || '').toLowerCase();
+      var visible;
+      if (q === '') {
+        visible = isPublic;
+      } else if (isPublic) {
+        // 公开帖：标题子串 或 关键词全匹配（不再匹配正文，避免正文里英文单词的字母片段误命中，如输入 s 命中 deepseek）
+        var title = (post.querySelector('.post-title') || post).textContent.toLowerCase();
+        var keys = keywords.split(/\s+/);
+        visible = title.indexOf(q) > -1 || keys.indexOf(q) > -1;
+      } else {
+        // 隐藏帖：输入必须与某个关键词完全一致（全匹配）才可见
+        var keys = keywords.split(/\s+/);
+        visible = keys.indexOf(q) > -1;
+      }
+      post.hidden = !visible;
+      if (visible) {
+        visibleCount++;
+        if (!isPublic) {
+          matchedSecret++;
+          if (shouldFlash) flash(post);
+        }
+      }
+    });
+    statusBar.textContent = '';
+    statusBar.className = 'status';
+  }
+
+  function flash(el) {
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+
+  posts.forEach(function (post) {
+    function activate() {
+      if (post.dataset.link) {
+        window.location.href = post.dataset.link;
+        return;
+      }
+      openPost(post.dataset.id);
+    }
+    post.addEventListener('click', activate);
+    post.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  searchForm.addEventListener('submit', function (e) { e.preventDefault(); applyFilter(true); });
+  searchInput.addEventListener('input', function () {
+    if (!detailView.hidden) {
+      goList();
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    applyFilter(false);
+  });
+  clearBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    applyFilter(false);
+    searchInput.focus();
+  });
+
+  loginBtn.addEventListener('click', openLoginModal);
+  loginCancel.addEventListener('click', closeLoginModal);
+  loginModal.addEventListener('click', function (e) { if (e.target === loginModal) closeLoginModal(); });
+  var sysErrMask = document.getElementById('sysErrMask');
+  var sysErrOk = document.getElementById('sysErrOk');
+  if (sysErrOk) sysErrOk.addEventListener('click', function () { sysErrMask.hidden = true; });
+  if (sysErrMask) sysErrMask.addEventListener('click', function (e) { if (e.target === sysErrMask) sysErrMask.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !loginModal.hidden) closeLoginModal(); });
+
+  // ===== 链接授权门：p16 高风险网站帖内所有链接跳转前索要授权码 =====
+  var GATE_CODE = 'b5a20dc8b55';
+  var gateMask = document.getElementById('linkGateMask');
+  var gateInput = document.getElementById('gateInput');
+  var gateError = document.getElementById('gateError');
+  var pendingHref = '', pendingBlank = false;
+
+  function openLinkGate(href, blank) {
+    pendingHref = href; pendingBlank = blank;
+    gateInput.value = ''; gateError.textContent = '';
+    gateMask.hidden = false;
+    setTimeout(function () { gateInput.focus(); }, 0);
+  }
+  function closeLinkGate() { gateMask.hidden = true; }
+  function confirmGate() {
+    if (gateInput.value.trim() !== GATE_CODE) {
+      gateError.textContent = '授权码错误，请重新输入。';
+      gateInput.value = ''; gateInput.focus();
+      return;
+    }
+    var href = pendingHref, blank = pendingBlank;
+    gateMask.hidden = true;
+    if (blank) window.open(href, '_blank', 'noopener');
+    else window.location.href = href;
+  }
+
+  // 事件委托：详情视图里的链接是 cloneNode 复制出来的，直接绑定无效
+  function gateLinkClick(e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    openLinkGate(a.getAttribute('href'), a.target === '_blank');
+  }
+  var p16 = document.querySelector('article.post[data-id="p16"]');
+  if (p16) p16.addEventListener('click', gateLinkClick);
+  if (detailBody) detailBody.addEventListener('click', gateLinkClick);
+  document.getElementById('gateConfirm').addEventListener('click', confirmGate);
+  document.getElementById('gateCancel').addEventListener('click', closeLinkGate);
+  document.getElementById('gateX').addEventListener('click', closeLinkGate);
+  gateMask.addEventListener('click', function (e) { if (e.target === gateMask) closeLinkGate(); });
+  gateInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); confirmGate(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gateMask.hidden) closeLinkGate(); });
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = loginId.value.trim();
+    var pwd = loginPwd.value;
+    if (!id || !pwd) { loginError.textContent = '请填写工号和密码。'; return; }
+    var user = USERS[id];
+    if (!user) { loginError.textContent = '工号不存在，请检查后重试。'; loginPwd.value = ''; return; }
+    if (user.pwd !== pwd) { loginError.textContent = '密码错误，请重新输入。'; loginPwd.value = ''; loginPwd.focus(); return; }
+    currentUser = { id: id, name: user.name, nick: user.nick };
+    saveUser();
+    closeLoginModal();
+    history.replaceState(null, '', location.pathname + location.search);
+    goList();
+    updateUserUI();
+  });
+
+  logoutBtn.addEventListener('click', function () {
+    currentUser = null;
+    saveUser();
+    updateUserUI();
+    statusBar.className = 'status';
+    statusBar.textContent = '已退出登录，当前以游客身份浏览。';
+    setTimeout(function () { applyFilter(false); }, 0);
+  });
+
+  memoForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!currentUser) return;
+    var text = memoInput.value.trim();
+    if (!text) { memoInput.focus(); return; }
+    addMemo(text);
+    memoInput.value = '';
+    memoInput.focus();
+  });
+
+  replyBtn.addEventListener('click', function () {
+    var text = replyInput.value.trim();
+    if (!text || !currentPostId) return;
+    if (!DISCUSSIONS[currentPostId]) DISCUSSIONS[currentPostId] = [];
+    var author;
+    if (currentUser) {
+      author = currentUser.nick; // 论坛回复显示网名
+    } else {
+      guestSeq++;
+      author = '游客' + guestSeq;
+    }
+    DISCUSSIONS[currentPostId].push({ author: author, time: '刚刚', content: text });
+    replyInput.value = '';
+    renderReplies(currentPostId);
+    var items = replyList.querySelectorAll('.reply-post');
+    if (items.length) {
+      items[items.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  replyInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      replyBtn.click();
+    }
+  });
+
+  /* ---- teams 链接：携带当前登录用户信息跳转 ---- */
+  teamsLink.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (currentUser) {
+      var params = new URLSearchParams();
+      params.append('uid', currentUser.id);
+      params.append('name', currentUser.name); // 传递真实姓名
+      window.location.href = 'teams.html?' + params.toString();
+    } else {
+      window.location.href = 'teams.html';
+    }
+  });
+
+  (function init() {
+    loadState();
+    updateUserUI();
+    applyFilter(false);
+    if (currentUser) {
+      history.replaceState(null, '', location.pathname + location.search);
+      goList();
+    } else {
+      var h = location.hash.replace(/^#/, '');
+      if (h.indexOf('post-') === 0) {
+        showDetail(h.slice(5));
+      } else {
+        goList();
+      }
+    }
+  })();
+})();
+</script>
+<script data-page-node-id="NMzdTyK5gn6KjhVJ4xdZrp" data-pnid-children="egGERle9PBQLxixmE25aSO">
+(function () {
+  var NUM = {'page:index':1,'p:p1':2,'p:p2':3,'p:p3':4,'p:p4':5,'p:p5':6,'p:p6':7,'p:p7':8,'p:p8':9,'p:p14':10,'p:p17':11,'p:p18':12,'p:p19':13,'p:p22':14,'p:p33':15,'p:p10':16,'p:p15':17,'p:p16':18,'p:p24':19,'p:p28':20,'p:p29':21,'p:p31':22,'p:p32':23,'p:p23':24,'p:p25':25,'p:p26':26,'p:p27':27,'p:p34':28,'memo:168873':29,'memo:223464':30,'memo:265740':31,'memo:223465':32,'page:teams':33,'c:c11':34,'c:c12':35,'c:c13':36,'c:c15':37,'c:c21':38,'c:c22':39,'c:c23':40,'c:c24':41,'c:c25':42,'c:c26':43,'c:c31':44,'c:c35':45,'c:c41':46,'c:c42':47,'c:c44':48,'page:xintai-company':49,'page:quiz':50,'page:distill':51,'page:renxing':52,'page:songhuajiang':53,'ch:ch1':54,'ch:ch2':55,'ch:ch3':56,'ch:che':57,'page:ending':58};
+  var TOTAL = 58;
+  function paint(id) {
+    var el = document.getElementById('gpBadge');
+    if (!el) return;
+    var num = (id && NUM[id]) ? NUM[id] : 1;
+    el.textContent = num + ' / ' + TOTAL;
+    el.title = '固定编号 ' + num + ' / 54（按解谜顺序，共 54 个单元）';
+  }
+  window.GP = {
+    show: function (id) { paint(id); },
+    mark: function () {},
+    init: function (pageId) {
+      if (!document.getElementById('gpStyle')) {
+        var css = document.createElement('style');
+        css.id = 'gpStyle';
+        css.textContent = '#gpBadge{position:fixed;right:12px;bottom:10px;z-index:2147483000;'
+          + 'font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#8a8a8a;background:#ffffffb8;border:1px solid #00000014;'
+          + 'border-radius:12px;padding:3px 9px;opacity:.42;transition:opacity .25s;'
+          + 'pointer-events:auto;user-select:none;}'
+          + '#gpBadge:hover{opacity:1;color:#444;}';
+        (document.head || document.documentElement).appendChild(css);
+      }
+      if (!document.getElementById('gpBadge')) {
+        var badge = document.createElement('div');
+        badge.id = 'gpBadge';
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      paint('page:' + (pageId || 'index'));
+    }
+  };
+})();
+</script>
+
+<script data-page-node-id="24YVslELSH3BVLn2npxkQK" data-pnid-children="XySOR2WpAIYegrnFlbgVq8">window.GP.init("index");</script>
+
+
+</body>
+</html>

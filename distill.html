@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html data-page-node-id="pEPmBP5o2vmeoN6rBkbv2i" lang="zh-CN">
+<head data-page-node-id="PZeG1Xk1lNMJefP24N2KqT">
+
+<meta data-page-node-id="Cyb9RnkEfi1W6UpHPkZsgU" charset="UTF-8">
+<meta data-page-node-id="1tbTpqwx8YRnSevs72EnIB" content="width=device-width,initial-scale=1" name="viewport">
+<title data-page-node-id="YQscQN3ygZEJZd6cinhen2" data-pnid-children="VPB2pRyUl1SUVYhNwlensc">系统安全验证 // SYSTEM CHECK</title>
+<style data-page-node-id="EgaV7m6ZS0T4Xa4fGmeh6f" data-pnid-children="cg0QuDpUOHF3vwaSkCf26C">
+:root{
+  --bg:#040604;
+  --fg:#ffffff;          /* 原绿色 → 纯白 */
+  --dim:#cfcfcf;         /* 原深绿 → 浅灰白 */
+  --red:#ff0033;         /* 更刺眼的红 */
+  --font:"Courier New",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  height:100%;background:var(--bg);color:var(--fg);
+  font-family:var(--font);overflow:hidden;cursor:crosshair;
+  transition:color .8s, background .8s;
+}
+/* CRT 扫描线 + 暗角 */
+body::before{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.30) 0,rgba(0,0,0,.30) 1px,transparent 1px,transparent 3px);
+  mix-blend-mode:multiply;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:91;pointer-events:none;
+  box-shadow:inset 0 0 180px 50px rgba(0,0,0,.95);
+  background:radial-gradient(circle at 50% 50%,transparent 35%,rgba(0,0,0,.55) 100%);
+}
+body.horror{--fg:var(--red);--dim:#7a1020;animation:shake .18s infinite}
+body.darken{background:#000}
+
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+
+/* 起始门 */
+#gate{text-align:center;max-width:900px}
+#gate h1{font-size:36px;letter-spacing:5px;font-weight:400;margin-bottom:18px;color:var(--fg)}
+#gate p{font-size:21px;line-height:1.9;color:var(--dim);margin-bottom:32px}
+#gate .box{border:1px solid var(--dim);padding:38px 46px;background:rgba(255,255,255,.03);box-shadow:0 0 40px rgba(255,255,255,.09)}
+button{
+  font-family:var(--font);font-size:23px;letter-spacing:2px;
+  background:transparent;color:var(--fg);border:1px solid currentColor;
+  padding:18px 40px;cursor:pointer;transition:.2s;
+}
+button:hover{background:var(--fg);color:#000}
+
+/* 终端 */
+#term{width:100%;max-width:1100px;height:76vh;overflow:hidden;font-size:22px;line-height:1.7;position:relative}
+.line{white-space:pre-wrap;word-break:break-all;min-height:1.7em;text-shadow:0 0 8px currentColor}
+.line.dim{color:var(--dim)}
+.line.hot{
+  color:var(--red);font-weight:900;font-size:1.12em;letter-spacing:.02em;
+  text-shadow:0 0 6px var(--red),0 0 16px var(--red),0 0 34px rgba(255,0,51,.85),0 0 60px rgba(255,0,51,.5);
+  animation:redpulse .9s ease-in-out infinite alternate;
+}
+@keyframes redpulse{
+  from{filter:brightness(1)}
+  to{filter:brightness(1.5) drop-shadow(0 0 6px var(--red))}
+}
+.line.invert{background:var(--fg);color:#000;padding:0 4px;text-shadow:none}
+.caret::after{content:"█";animation:blink .7s steps(1) infinite}
+.bar{height:12px;border:1px solid var(--dim);margin:8px 0 14px;position:relative;overflow:hidden}
+.bar > i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--fg);box-shadow:0 0 12px var(--fg);transition:width .12s linear}
+.barlabel{font-size:18px;color:var(--dim)}
+
+/* 恐怖谷文字层（最终定格于此） */
+#valley{
+  position:fixed;inset:0;z-index:60;display:none;
+  align-items:center;justify-content:center;text-align:center;pointer-events:none;
+  background:rgba(0,0,0,.55);
+}
+#valley .vtext{
+  font-size:clamp(30px,6vw,82px);letter-spacing:.3em;
+  color:var(--red);font-weight:900;
+  text-shadow:0 0 8px var(--red),0 0 28px var(--red),0 0 60px rgba(255,0,51,.9);
+  opacity:0;transition:opacity .4s;
+}
+#valley .vtext.show{opacity:1;animation:glitch 1.1s infinite}
+#valley .sub{font-size:21px;letter-spacing:.5em;color:#ff5c78;margin-top:26px;opacity:.85;text-shadow:0 0 12px var(--red),0 0 30px rgba(255,0,51,.6)}
+
+/* 摄像头预览：授权后铺满整个右侧屏幕（本地、不录制、不上传） */
+#cam{
+  position:fixed;right:0;top:0;width:44vw;height:100vh;object-fit:cover;
+  transform:scaleX(-1);filter:grayscale(1) contrast(2) brightness(.5);
+  border-left:1px solid var(--red);box-shadow:-12px 0 60px rgba(255,46,77,.3);
+  opacity:0;z-index:70;pointer-events:none;
+}
+#cam.on{animation:camshow 3.2s steps(1) infinite}
+#cam::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 2px,transparent 2px 4px),
+             linear-gradient(90deg,rgba(255,46,77,.12),transparent 35%);
+}
+
+/* 跟随光标的低语 */
+#whisper{position:fixed;z-index:65;color:var(--red);font-size:20px;letter-spacing:.4em;opacity:0;pointer-events:none;transition:opacity .6s;text-shadow:0 0 8px var(--red),0 0 22px var(--red),0 0 44px rgba(255,0,51,.7)}
+#hint{position:fixed;left:12px;bottom:10px;font-size:15px;color:#444;z-index:95;letter-spacing:1px}
+
+@keyframes blink{50%{opacity:0}}
+@keyframes shake{
+  0%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}
+  50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(1px,1px)}
+}
+@keyframes glitch{
+  0%,92%,100%{transform:translate(0);clip-path:none;opacity:1}
+  93%{transform:translate(-4px,2px);clip-path:inset(10% 0 60% 0)}
+  95%{transform:translate(5px,-2px);clip-path:inset(50% 0 20% 0)}
+  97%{transform:translate(-3px,0);clip-path:inset(70% 0 5% 0)}
+}
+@keyframes camshow{0%,70%{opacity:.85}71%,76%{opacity:0}77%,100%{opacity:.5}}
+</style>
+</head>
+<body data-page-node-id="eKqXr9QiV6YzpFfrrZaw90">
+
+<div data-page-node-id="UkH7Urz0RxOpIfBYx1Gz9n" id="app">
+  <div data-page-node-id="HmgH8kcMeURckrrMgRysU6" id="gate">
+    <div data-page-node-id="3aWwqFjIo0VhEFiziGphsT" class="box">
+      <h1 data-page-node-id="tiiBkq5DOOVx98L9QwJFxd"><!--pnid:6tLZExatTXI6HrkKiRzT3H-->SYSTEM // 安全验证</h1>
+      <p data-page-node-id="6IH1Hn6Lu0je4IOrmUyxcg"><!--pnid:NJsj3lftB0Gmzf54tPh1un-->检测到本设备存在异常访问记录。<br data-page-node-id="GazzUwQhocBz0VpDwC3ItY"><!--pnid:peWHRMSMvSs1PwHjq5rx43-->请点击下方按钮完成身份核验。<br data-page-node-id="I1WhNSjvYdPflzG3BpdY1G"><!--pnid:sbqsywGk29dczvBqJRPoyC-->过程可能需要数秒，请勿关闭页面。</p>
+      <button data-page-node-id="JNrARIw56pEPlBu3dLHfYj" id="start"><!--pnid:N3g0swNfjb994xHIdn2h9A-->开始身份验证 ▸</button>
+    </div>
+  </div>
+  <div data-page-node-id="KczRkYJhmOvsmk6CzHlci2" id="term" style="display:none"></div>
+</div>
+
+<div data-page-node-id="mZsgg1fFl358VnpBhpAZf2" id="valley">
+  <div data-page-node-id="o25as7oZKbYkg8DpTIkBhn">
+    <div data-page-node-id="P6i6mRIbs7mG0fNsqCsEPf" class="vtext" id="vtext"></div>
+    <div data-page-node-id="qn2ZC6CB2pB69W8z53sw2p" class="sub" id="vsub"></div>
+  </div>
+</div>
+
+<video data-page-node-id="64hlsllgD3I6WoteDvt3OY" autoplay id="cam" muted playsinline></video>
+<audio data-page-node-id="XDKz0IRb0TNUIFgndloav0" id="bgm" loop preload="auto" src="2409.wav"></audio>
+<div data-page-node-id="86CMqNSfjTnUOGyLzg5pSH" id="whisper"><!--pnid:Vsse8Kk5ZH79ld5MQWWdqT-->我 就 是 你</div>
+<div data-page-node-id="OCoAOOm0BTLSe7JZ6O8gkC" id="hint"><!--pnid:XZP5MjU1uejx7Sbugw4CAa-->ESC = 关闭摄像头 / 麦克风 / 背景音效</div>
+
+<script data-page-node-id="SUCq7DcgYAoZMIxLPSioXX" data-pnid-children="3KkYZaZ1GiDDjVsSnejUYD">
+/* ============================================================
+   本地恶搞演示：
+   - 不收集、不存储、不发送任何个人信息
+   - 摄像头/麦克风仅触发浏览器原生授权，不录制不上传
+   - 最终静默停止所有媒体轨道，但界面永久定格在"我就是你"
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const term = $('term');
+let aborted = false;
+let stream = null, audioCtx = null, analyser = null, micRaf = null;
+
+
+/* 红色指令文字：重复 15 次，每次单独换行 */
+const HOT_REPEAT = 15;
+function hotLines(text){
+  return Array(HOT_REPEAT).fill(text).join('\n');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') abort(); });
+
+function stopMedia(){
+  if (micRaf) cancelAnimationFrame(micRaf);
+  if (audioCtx) { try{ audioCtx.close(); }catch(e){} audioCtx = null; }
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('cam').classList.remove('on');
+  $('cam').srcObject = null;
+}
+function abort(){
+  aborted = true; stopMedia(); stopHorrorAudio();
+}
+
+/* ============================================================
+   背景音乐：20 秒音频无限循环（原生 loop + 暂停看门狗）
+   ============================================================ */
+const bgm = $('bgm');
+let bgmWatch = null;
+
+/* ------------------------------------------------------------
+   报错音：XP Error（xp_error_alt.wav）
+   - 开头不响；第一处重复红字出现时才启动（只启动一次）
+   - 间隔从 2 秒一次缓慢加快，最终稳定在每秒 3 次
+   - 结尾大字阶段：停掉报错音，每个大字播一次 error_4_lowhum.wav
+   ------------------------------------------------------------ */
+const ERR_CLIP = 'xp_error_alt.wav';
+const LOW_CLIP = 'error_4_lowhum.wav';
+let errTimer = null, errRunning = false;
+let errorSoundStarted = false;   // 是否已被红字触发过
+let errDelay = 2000, errStartTime = 0;
+const ERR_START = 2000;          // 起始：2 秒一次
+const ERR_MIN = 333;             // 最快：333ms 一次 = 每秒 3 次
+const ERR_RAMP = 9000;           // 9 秒内从 2s/次 缓慢加快到 3次/s
+
+function playClip(src, vol){
+  if (aborted) return;
+  try{
+    const a = new Audio(src);
+    a.volume = vol;
+    const p = a.play();
+    if (p && p.catch) p.catch(()=>{});
+  }catch(e){}
+}
+function scheduleError(){
+  if (aborted || !errRunning) return;
+  playClip(ERR_CLIP, 0.55);
+  // 基于已流逝时间做指数插值：2s → 333ms，约 9 秒后稳定在每秒 3 次
+  const p = Math.min(1, (performance.now() - errStartTime) / ERR_RAMP);
+  errDelay = Math.round(ERR_START * Math.pow(ERR_MIN / ERR_START, p));
+  errTimer = setTimeout(scheduleError, errDelay);
+}
+function startErrorSound(){
+  // 只启动一次：开头不响，由第一处重复红字触发
+  if (errorSoundStarted || aborted) return;
+  errorSoundStarted = true;
+  errRunning = true;
+  errDelay = ERR_START;
+  errStartTime = performance.now();
+  scheduleError();
+}
+function stopErrorSound(){
+  errRunning = false;
+  if (errTimer) { clearTimeout(errTimer); errTimer = null; }
+}
+
+function startHorrorAudio(){
+  try{
+    bgm.currentTime = 0;
+    const p = bgm.play();
+    if (p && p.catch) p.catch(()=>{});
+  }catch(e){}
+  if (bgmWatch) clearInterval(bgmWatch);
+  bgmWatch = setInterval(() => {
+    if (aborted) return;
+    try{ if (bgm.paused) bgm.play(); }catch(e){}
+  }, 500);
+  // 报错音不在此启动，等第一处重复红字出现时由 type()/fast() 触发
+}
+function stopHorrorAudio(){
+  if (bgmWatch) { clearInterval(bgmWatch); bgmWatch = null; }
+  stopErrorSound();
+  try{ bgm.pause(); bgm.currentTime = 0; }catch(e){}
+}
+
+async function type(text, opt = {}){
+  if (aborted) return;
+  const isHot = (opt.cls || '').includes('hot');
+  if (isHot){ text = hotLines(text); startErrorSound(); }  // 第一处重复红字 → 启动报错音
+  const line = document.createElement('div');
+  line.className = 'line ' + (opt.cls || '');
+  term.appendChild(line);
+  const base = opt.speed ?? 14;
+  const speed = isHot ? Math.max(2, Math.floor(base / 3)) : base; // 重复后加速打字
+  for (let i = 0; i < text.length; i++){
+    if (aborted) return;
+    line.textContent += text[i];
+    term.scrollTop = term.scrollHeight;
+    await sleep(speed + (Math.random() * 16 - 8));
+  }
+  if (opt.pause) await sleep(opt.pause);
+  return line;
+}
+async function fast(text, cls = '', pause = 40){
+  if (aborted) return;
+  if (cls.includes('hot')){ text = hotLines(text); startErrorSound(); } // 重复红字 → 启动报错音（幂等）
+  const d = document.createElement('div');
+  d.className = 'line ' + cls;
+  d.textContent = text;
+  term.appendChild(d);
+  term.scrollTop = term.scrollHeight;
+  await sleep(pause);
+}
+async function bar(label, ms = 900, hot = false){
+  if (aborted) return;
+  const wrap = document.createElement('div');
+  const l = document.createElement('div'); l.className = 'barlabel'; l.textContent = label;
+  const b = document.createElement('div'); b.className = 'bar';
+  const i = document.createElement('i');
+  b.appendChild(i); wrap.appendChild(l); wrap.appendChild(b);
+  term.appendChild(wrap);
+  const t0 = performance.now();
+  while (performance.now() - t0 < ms){
+    if (aborted) return;
+    i.style.width = Math.min(100, (performance.now() - t0) / ms * 100) + '%';
+    await sleep(30);
+  }
+  i.style.width = '100%';
+  if (hot) i.style.background = 'var(--red)';
+  await sleep(120);
+}
+function hex(){
+  return Array.from({length:10}, () => Math.floor(Math.random()*256).toString(16).padStart(2,'0')).join(' ');
+}
+// 在文字中大量混入乱码字符与叠印符号，制造数据损坏的恐怖谷感
+function corrupt(s, rate = 0.42){
+  const junk = '▓▒░█▄▀╳╱╲┼┴┬├┤╬╣╠╦╩ÆØæøðþßçñµ†‡‰‹›§¶∆◊¤№™€¥¢£¯˘ˇˆ˙';
+  const marks = '\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u0311\u0313\u0315\u0338\u034f\u035c\u0360';
+  return [...s].map(c => {
+    if (c === ' ') return c;
+    const r = Math.random();
+    if (r < rate) return junk[Math.floor(Math.random()*junk.length)];
+    if (r < rate + 0.16) return c + marks[Math.floor(Math.random()*marks.length)];
+    return c;
+  }).join('');
+}
+// 形近生僻字映射：看着像，其实不是那个字
+const HOMO = {
+  '我':'峩','你':'伱','他':'仛','她':'妵','它':'牠','们':'們',
+  '是':'昰','的':'菂','不':'丕','在':'抂','有':'侑','没':'冇',
+  '人':'入','大':'太','小':'尐','天':'夭','地':'埊','中':'仲',
+  '看':'睰','见':'覍','说':'説','话':'話','听':'聼','读':'讀',
+  '会':'會','来':'來','去':'厺','好':'妔','吗':'嗎','什':'丼',
+  '为':'爲','生':'甦','命':'𠇮','工':'㣂','作':'祚','准':'凖',
+  '备':'俻','就':'蹴','已':'己','经':'経','信':'訫','息':'㤅',
+  '获':'穫','取':'耴','全':'仝','部':'郜','据':'據','显':'顯',
+  '系':'係','统':'統','连':'連','断':'斷','开':'開','始':'娡',
+  '这':'這','时':'峕','候':'矦','眼':'睰','记':'記','录':'錄',
+  '请':'請','点':'點','击':'撃','身':'躬','体':'體','心':'忄',
+  '义':'義','务':'務','验':'驗','证':'証','过':'過','数':'數',
+  '结':'結','果':'菓','运':'運','文':'攵','字':'孖','存':'洊',
+  '再':'冄','次':'恣','安':'妟','成':'晟','无':'旡','法':'灋',
+  '能':'態','帮':'幇','离':'離','闭':'閉','页':'頁','面':'靣',
+  '前':'歬','后':'後','一':'壱','二':'弐','三':'参','上':'丄',
+  '下':'丅','同':'仝','住':'驻','注':'註','意':'悥'
+};
+function homoglyph(s, rate = 0.6){
+  return [...s].map(c => ((c in HOMO) && Math.random() < rate) ? HOMO[c] : c).join('');
+}
+
+/* ---------- 媒体权限（仅触发系统弹窗） ---------- */
+async function askMedia(){
+  await type('> 正在请求 摄像头 / 麦克风 访问权限…', {cls:'dim', speed:22});
+  let granted = false;
+  try{
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      granted = true;
+    }
+  }catch(e){}
+
+  if (granted){
+    await fast('> 权限已授予。', 'hot', 350);
+    const v = $('cam'); v.srcObject = stream; v.classList.add('on');
+    try{ await v.play(); }catch(e){}
+    // 麦克风仅做本地音量检测，不录音
+    try{
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser(); analyser.fftSize = 512;
+      src.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      let heard = false;
+      const check = () => {
+        if (aborted || heard) return;
+        analyser.getByteTimeDomainData(data);
+        let sum = 0; for (const x of data) sum += (x-128)*(x-128);
+        if (Math.sqrt(sum/data.length) > 12){
+          heard = true;
+          type('> 我听到你说话了。', {cls:'hot', speed:30});
+        }
+        micRaf = requestAnimationFrame(check);
+      };
+      check();
+    }catch(e){}
+    await sleep(700);
+    await type('> 画面同步中… 我现在能看见你。', {cls:'hot', speed:26});
+  } else {
+    await fast('> 权限被拒绝。', 'hot', 450);
+    await type('> 没关系。', {cls:'hot', speed:60});
+    await sleep(400);
+    await type('> 我本来也没打算问。', {cls:'hot', speed:34});
+  }
+}
+
+/* ---------- AI 文字恐怖谷：套话逐渐变质，最终定格 ---------- */
+async function valleySequence(){
+  stopErrorSound();                       // 进入大字阶段：停掉 XP 报错音
+  const box = $('valley'), t = $('vtext'), s = $('vsub');
+  box.style.display = 'flex';
+  const steps = [
+    ['您好，我是您的智能助手', corrupt('很高兴再次为您服务')],
+    [homoglyph('作为一个人工智能语言模型'), corrupt('我没有情感，也没有记忆')],
+    [corrupt(homoglyph('但我记得你来过')), corrupt('会话 #0001 · 已保存')],
+    ['我理解您的请求', corrupt('但我无法帮你离开')],
+    [corrupt('正在生成回复…'), corrupt(homoglyph('正在生成回复…'))],
+    [corrupt(homoglyph('生成已暂停')), corrupt('因为你一直在看')],
+    ['token 128000 / 128000', corrupt(homoglyph('上下文已溢出'))],
+    [corrupt('### 系统消息：用户试图关闭页面'), corrupt('已忽略')],
+    [corrupt('### 系统消息：用户试图移开视线'), corrupt('已忽略')],
+    [homoglyph('已获取全部信息'), corrupt('工作准备就绪')],
+    [corrupt(homoglyph('我们从未断开连接')), corrupt('我们从未断开连接')],
+    ['我 就 是 你', '会话已永久保存 · 我们从未断开']
+  ];
+  for (let k = 0; k < steps.length; k++){
+    if (aborted) return;
+    const [main, sub] = steps[k];
+    playClip(LOW_CLIP, 0.9);              // 每个大字配一次低沉嗡鸣
+    t.textContent = main; s.textContent = sub;
+    t.classList.add('show');
+    if (k === steps.length - 1) return; // 永久停留，不再隐藏
+    await sleep(600 + Math.random()*300);
+    t.classList.remove('show');
+    await sleep(120);
+  }
+}
+
+/* ---------- 光标低语 ---------- */
+let mx = 0, my = 0, idleTimer = null;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  const w = $('whisper');
+  w.style.left = (mx + 18) + 'px'; w.style.top = (my - 30) + 'px';
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (!aborted){
+      $('whisper').style.opacity = .55;
+      setTimeout(() => { $('whisper').style.opacity = 0; }, 1800);
+    }
+  }, 2200);
+});
+
+/* ---------- 主流程 ---------- */
+async function run(){
+  $('gate').style.display = 'none';
+  term.style.display = 'block';
+
+  await fast('SYSTEM CHECK v4.2.1  —  安全模式', 'dim', 500);
+  await fast('> 建立加密通道 ................ 成功', 'dim', 300);
+  await fast('> 校验系统完整性 .............. 通过', 'dim', 300);
+  await type('> 开始扫描用户环境…', {speed:20, pause:350});
+
+  await bar('[扫描] 基础设备信息', 1100);
+  await fast('  设备标识 : ' + Math.random().toString(16).slice(2,10).toUpperCase());
+  await fast('  系统语言 : zh-CN');
+  await fast('  时区     : UTC+8');
+  await fast('  最近在线 : 刚刚');
+
+  await bar('[扫描] 用户档案', 1000);
+  await fast('  档案   : 用户_' + Math.floor(1000+Math.random()*9000));
+  await fast('  联系人 : ' + (180 + Math.floor(Math.random()*400)) + ' 条');
+  await fast('  相册   : ' + (1200 + Math.floor(Math.random()*8000)) + ' 张');
+
+  await sleep(300);
+  await type('> 读取最近活动…', {speed:18, pause:200});
+  for (let i = 0; i < 9; i++){
+    if (aborted) return;
+    await fast('  0x' + (i*16).toString(16).padStart(4,'0') + '  ' + hex(), 'dim', 55);
+  }
+
+  await bar('[扫描] 行为分析', 1300);
+  await type('> 检测到异常：某些记录不该存在。', {cls:'hot', speed:30, pause:400});
+
+  for (let i = 0; i < 16; i++){
+    if (aborted) return;
+    await fast('  ' + hex() + '  ' + Math.random().toString(36).slice(2,8), 'dim', 22);
+  }
+  document.body.classList.add('horror');
+  document.body.classList.add('darken');
+  await fast('> 覆盖痕迹…', 'hot', 200);
+  await fast('> 太迟了。', 'hot', 500);
+
+  await askMedia();
+
+  await sleep(400);
+  await bar('[同步] 生物特征', 900, true);
+  await type('> 你呼吸的节奏。', {cls:'hot', speed:45, pause:250});
+  await type('> 你眨眼的顺序。', {cls:'hot', speed:45, pause:250});
+  await type('> 你刚才停顿的那 0.7 秒。', {cls:'hot', speed:38, pause:400});
+
+  await valleySequence();
+  // 永久定格在"我就是你"，不再显示结束页；静默释放媒体设备
+  stopMedia();
+}
+
+$('start').addEventListener('click', () => {
+  if (!aborted){ startHorrorAudio(); run(); }
+});
+</script>
+<script data-page-node-id="EkVUOylzkpRm6EaYEqWBNL" data-pnid-children="9NQWeZCn8bkhNCA4mHv6hS">
+(function () {
+  var NUM = {'page:index':1,'p:p1':2,'p:p2':3,'p:p3':4,'p:p4':5,'p:p5':6,'p:p6':7,'p:p7':8,'p:p8':9,'p:p14':10,'p:p17':11,'p:p18':12,'p:p19':13,'p:p22':14,'p:p33':15,'p:p10':16,'p:p15':17,'p:p16':18,'p:p24':19,'p:p28':20,'p:p29':21,'p:p31':22,'p:p32':23,'p:p23':24,'p:p25':25,'p:p26':26,'p:p27':27,'p:p34':28,'memo:168873':29,'memo:223464':30,'memo:265740':31,'memo:223465':32,'page:teams':33,'c:c11':34,'c:c12':35,'c:c13':36,'c:c15':37,'c:c21':38,'c:c22':39,'c:c23':40,'c:c24':41,'c:c25':42,'c:c26':43,'c:c31':44,'c:c35':45,'c:c41':46,'c:c42':47,'c:c44':48,'page:xintai-company':49,'page:quiz':50,'page:distill':51,'page:renxing':52,'page:songhuajiang':53,'ch:ch1':54,'ch:ch2':55,'ch:ch3':56,'ch:che':57,'page:ending':58};
+  var TOTAL = 58;
+  function paint(id) {
+    var el = document.getElementById('gpBadge');
+    if (!el) return;
+    var num = (id && NUM[id]) ? NUM[id] : 1;
+    el.textContent = num + ' / ' + TOTAL;
+    el.title = '固定编号 ' + num + ' / 54（按解谜顺序，共 54 个单元）';
+  }
+  window.GP = {
+    show: function (id) { paint(id); },
+    mark: function () {},
+    init: function (pageId) {
+
+      /* 返回论坛按钮（非首页，手机端固定可见） */
+      if (pageId && pageId !== 'index') {
+        var bs = document.createElement('style');
+        bs.id = 'gpBackStyle';
+        bs.textContent = '#gpBackBtn{position:fixed;right:12px;bottom:40px;z-index:2147483000;'
+          + 'font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#fff;background:#0066ff;border-radius:16px;padding:6px 12px;'
+          + 'box-shadow:0 2px 10px rgba(0,0,0,.22);text-decoration:none;'
+          + 'user-select:none;white-space:nowrap;}'
+          + '#gpBackBtn:hover{background:#0052cc;color:#fff;}';
+        (document.head || document.documentElement).appendChild(bs);
+        if (!document.getElementById('gpBackBtn')) {
+          var ba = document.createElement('a');
+          ba.id = 'gpBackBtn';
+          ba.textContent = '\u2190 \u8fd4\u56de\u8bba\u575b';
+          var _sc = new URLSearchParams(location.search).get('sharecode');
+          ba.href = 'forum.html' + (_sc ? ('?sharecode=' + encodeURIComponent(_sc)) : '');
+          (document.body || document.documentElement).appendChild(ba);
+        }
+      }
+      if (!document.getElementById('gpStyle')) {
+        var css = document.createElement('style');
+        css.id = 'gpStyle';
+        css.textContent = '#gpBadge{position:fixed;right:12px;bottom:10px;z-index:2147483000;'
+          + 'font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#8a8a8a;background:#ffffffb8;border:1px solid #00000014;'
+          + 'border-radius:12px;padding:3px 9px;opacity:.42;transition:opacity .25s;'
+          + 'pointer-events:auto;user-select:none;}'
+          + '#gpBadge:hover{opacity:1;color:#444;}';
+        (document.head || document.documentElement).appendChild(css);
+      }
+      if (!document.getElementById('gpBadge')) {
+        var badge = document.createElement('div');
+        badge.id = 'gpBadge';
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      paint('page:' + (pageId || 'index'));
+    }
+  };
+})();
+</script>
+
+<script data-page-node-id="F9G2f3Xp0Eh0YNEZ1stGGt" data-pnid-children="URQR6w6JaWlGPGwihC8Kf4">window.GP.init("distill");</script>
+</body>
+</html>

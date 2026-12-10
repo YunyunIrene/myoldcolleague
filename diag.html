@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>手机显示诊断</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: #f5f6f8; color: #222; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .tip { background: #fff8e1; border: 1px solid #f0d98a; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+  .card { background: #fff; border: 1px solid #e3e6ea; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #eee; }
+  .row:last-child { border-bottom: 0; }
+  .k { color: #666; }
+  .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ok { color: #0a9d5a; }
+  .bad { color: #d0342c; }
+  a { display: inline-block; margin-top: 8px; color: #065fd4; }
+  .big { font-size: 22px; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>手机显示诊断</h1>
+<div class="tip">把这个页面截图发给我，我就能知道你的手机浏览器到底把网页放大了多少、哪里溢出。</div>
+<div class="card" id="out">正在读取…</div>
+<div class="card">
+  <div class="row"><span class="k">缩放比例 scale</span><span class="v" id="scale">-</span></div>
+  <div class="row"><span class="k">可视宽度 visualViewport.width</span><span class="v" id="vvw">-</span></div>
+  <div class="row"><span class="k">布局宽度 clientWidth</span><span class="v" id="cw">-</span></div>
+  <div class="row"><span class="k">内容总宽 scrollWidth</span><span class="v" id="sw">-</span></div>
+  <div class="row"><span class="k">屏幕宽 screen.width</span><span class="v" id="scr">-</span></div>
+  <div class="row"><span class="k">设备像素比 dpr</span><span class="v" id="dpr">-</span></div>
+  <div class="row"><span class="k">是否横向溢出</span><span class="v" id="ovf">-</span></div>
+</div>
+<div class="card">
+  <div class="big" id="verdict">分析中…</div>
+  <a href="forum.html?sharecode=LSGFRXDNR3">← 返回论坛</a>
+</div>
+<script>
+function n(x){ return Math.round(x*10)/10; }
+function upd(){
+  var vv = window.visualViewport || {};
+  var scale = vv.scale || 1;
+  var vvw = vv.width || window.innerWidth;
+  var cw = document.documentElement.clientWidth;
+  var sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+  document.getElementById('scale').textContent = n(scale) + (Math.abs(scale-1)>0.05 ? (scale>1?'  （被放大了！）':'  （被缩小）') : '  （正常）');
+  document.getElementById('scale').className = 'v ' + (Math.abs(scale-1)>0.05 ? 'bad' : 'ok');
+  document.getElementById('vvw').textContent = n(vvw) + ' px';
+  document.getElementById('cw').textContent = cw + ' px';
+  document.getElementById('sw').textContent = sw + ' px';
+  document.getElementById('scr').textContent = screen.width + ' px';
+  document.getElementById('dpr').textContent = window.devicePixelRatio || 1;
+  var overflow = sw > cw + 2;
+  document.getElementById('ovf').textContent = overflow ? '是（' + (sw-cw) + 'px）' : '否';
+  document.getElementById('ovf').className = 'v ' + (overflow?'bad':'ok');
+  var v = document.getElementById('verdict');
+  if (Math.abs(scale-1)>0.05) {
+    v.textContent = '结论：页面被放大了 ' + n(scale) + ' 倍。请用双指捏合缩小，或清除本网站数据后重新打开。';
+    v.className = 'big bad';
+  } else if (overflow) {
+    v.textContent = '结论：内容比屏幕宽 ' + (sw-cw) + 'px，是布局溢出，不是缩放。请把上面数字发我。';
+    v.className = 'big bad';
+  } else {
+    v.textContent = '结论：缩放和宽度都正常。如果把此页截图发我仍显示异常，说明问题在别处。';
+    v.className = 'big ok';
+  }
+  document.getElementById('out').innerHTML = '<div class="row"><span class="k">浏览器 UA</span></div><div style="font-size:12px;color:#555;word-break:break-all">' + navigator.userAgent + '</div>';
+}
+upd();
+window.addEventListener('resize', upd);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', upd);
+setTimeout(upd, 500);
+</script>
+</body>
+</html>

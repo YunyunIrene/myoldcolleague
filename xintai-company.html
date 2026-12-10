@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html data-page-node-id="Q5fL8SbcaVvFBeme17IPju" lang="zh-CN">
+<head data-page-node-id="3BS18LJ9I2Mlq2Ha4YL5lK">
+
+<meta data-page-node-id="f3oq87C37cmycGQe47Hx1p" charset="UTF-8">
+<meta data-page-node-id="OHIw19kZ919MkSTrahgsy2" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="IgbM0R5YOEhjfBiytshbWF" data-pnid-children="ulmyRsTj1zGXhcOvNUyWJK">新泰数字技术公司 — 让奋斗成为信仰</title>
+<style data-page-node-id="89jYY0MkG2uO72sz5a4VKB" data-pnid-children="MFb91BTRmVirvq2LuxJl2d">
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #1a2233; background: #fff; line-height: 1.7; }
+  a { text-decoration: none; color: inherit; }
+
+  /* 顶部导航 */
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 48px;
+    background: rgba(255,255,255,.96); border-bottom: 1px solid #eef1f6; box-shadow: 0 2px 12px rgba(20,40,90,.05); }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: #0b3d91; }
+  .logo .mark { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg,#0b3d91,#1e6fe0);
+    color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+  .nav { display: flex; gap: 34px; font-size: 14px; color: #33415c; }
+  .nav a:hover { color: #1e6fe0; }
+  .nav .join { background: #0b3d91; color: #fff; padding: 8px 20px; border-radius: 6px; }
+  .nav .join:hover { background: #1e6fe0; color: #fff; }
+
+  /* 英雄区 */
+  .hero { margin-top: 64px; min-height: 560px; padding: 96px 48px 80px; text-align: center; color: #fff;
+    background: linear-gradient(135deg, #06193f 0%, #0b3d91 55%, #1e6fe0 100%);
+    position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; opacity: .12;
+    background-image: linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size: 44px 44px; }
+  .hero .tag { display: inline-block; padding: 5px 16px; border: 1px solid rgba(255,255,255,.5);
+    border-radius: 20px; font-size: 13px; letter-spacing: 2px; margin-bottom: 26px; }
+  .hero h1 { font-size: 52px; font-weight: 900; letter-spacing: 2px; position: relative; }
+  .hero h1 em { font-style: normal; color: #ffd35c; }
+  .hero .sub { font-size: 20px; margin-top: 20px; opacity: .95; position: relative; }
+  .hero .slogan { margin-top: 40px; display: inline-flex; gap: 0; flex-wrap: wrap; justify-content: center;
+    border: 1px solid rgba(255,255,255,.25); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.15); }
+  .hero .slogan span { padding: 14px 26px; font-size: 15px; font-weight: 700; border-right: 1px solid rgba(255,255,255,.2); }
+  .hero .slogan span:last-child { border-right: none; }
+  .hero .hero-note { margin-top: 26px; font-size: 12px; opacity: .55; letter-spacing: 1px; }
+
+  /* 滚动鸡血横幅 */
+  .marquee { background: #ffd35c; color: #5a3c00; font-weight: 800; font-size: 15px; letter-spacing: 1px;
+    overflow: hidden; white-space: nowrap; padding: 9px 0;  overflow: hidden;}
+  .marquee div { display: inline-block; animation: scroll 22s linear infinite; }
+  .marquee b { margin: 0 44px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* 数据条 */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); max-width: 1100px; margin: 0 auto; padding: 56px 24px; gap: 20px; text-align: center; }
+  .stat .num { font-size: 40px; font-weight: 900; color: #0b3d91; }
+  .stat .num small { font-size: 18px; }
+  .stat .label { color: #5a6780; font-size: 14px; margin-top: 6px; }
+  .stat .foot { font-size: 11px; color: #9aa4b5; margin-top: 4px; }
+
+  /* 通用区块 */
+  section { max-width: 1100px; margin: 0 auto; padding: 40px 24px 64px; }
+  .sec-head { text-align: center; margin-bottom: 40px; }
+  .sec-head .kicker { color: #1e6fe0; font-size: 13px; font-weight: 800; letter-spacing: 3px; }
+  .sec-head h2 { font-size: 32px; margin-top: 8px; color: #0b1c3a; }
+  .sec-head p { color: #6b7690; margin-top: 10px; font-size: 15px; }
+
+  /* 价值观卡片 */
+  .values { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .card { border: 1px solid #e6ebf4; border-radius: 12px; padding: 30px 26px; background: #fff;
+    box-shadow: 0 6px 22px rgba(20,40,90,.05); transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(20,40,90,.12); }
+  .card .icon { width: 46px; height: 46px; border-radius: 12px; background: #eaf2ff; color: #0b3d91;
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; margin-bottom: 16px; }
+  .card h3 { font-size: 19px; color: #0b1c3a; margin-bottom: 10px; }
+  .card p { color: #5a6780; font-size: 14px; }
+  .card .hidden-line { display: block; margin-top: 12px; font-size: 12px; color: #b9c0cc; }
+
+  /* 文化长文 */
+  .culture { background: #f5f8ff; border-radius: 14px; padding: 40px 44px; }
+  .culture h3 { color: #0b3d91; font-size: 22px; margin-bottom: 18px; }
+  .culture p { color: #3a465e; margin-bottom: 14px; font-size: 15px; }
+  .culture .quote { border-left: 4px solid #ffd35c; padding: 10px 18px; margin: 20px 0; font-size: 18px;
+    font-weight: 700; color: #0b1c3a; background: #fff; }
+
+  /* 招聘 */
+  .jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .job { border: 1px solid #e6ebf4; border-radius: 10px; padding: 24px; }
+  .job h4 { font-size: 18px; color: #0b1c3a; }
+  .job .meta { color: #1e6fe0; font-size: 13px; margin: 6px 0 12px; }
+  .job ul { list-style: none; color: #5a6780; font-size: 14px; }
+  .job li { padding: 4px 0 4px 18px; position: relative; }
+  .job li::before { content: '▸'; position: absolute; left: 0; color: #1e6fe0; }
+  .job .fine { font-size: 11px; color: #b0b8c6; margin-top: 12px; font-style: italic; }
+
+  /* 员工心声 */
+  .voices { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .voice { background: #0b1c3a; color: #fff; border-radius: 12px; padding: 26px; }
+  .voice .txt { font-size: 15px; line-height: 1.9; }
+  .voice .who { margin-top: 16px; font-size: 12px; color: #8fa7d4; }
+  .voice .stars { color: #ffd35c; letter-spacing: 2px; }
+
+  /* 页脚 */
+  footer { background: #06132c; color: #9fb0d0; padding: 46px 48px 30px; font-size: 13px; }
+  .foot-top { max-width: 1100px; margin: 0 auto 26px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .foot-top .brand { font-size: 18px; font-weight: 800; color: #fff; }
+  .foot-bottom { max-width: 1100px; margin: 0 auto; border-top: 1px solid #1b2b4d; padding-top: 18px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+  .foot-bottom .whisper { color: #4a5d80; font-style: italic; }
+
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .hero h1 { font-size: 34px; }
+    .stats, .values, .voices, .jobs { grid-template-columns: 1fr; }
+    .topbar { padding: 0 20px; }
+    .hero { padding: 70px 20px 60px; }
+  }
+</style>
+</head>
+<body data-page-node-id="ix24zGQbF5JhBVJP8s3IQK">
+
+<div data-page-node-id="Ri7c2QO0SABjzsD8Cddjum" class="topbar">
+  <div data-page-node-id="OyQ0RcHJgWR1e3AdyhpL4F" class="logo"><span data-page-node-id="7q4iFecDQLVooBIu8FrUyp" class="mark"><!--pnid:O88J9eJ7bXas5wgOml3ovf-->新</span><!--pnid:tXyokTAqpjDPKITt9CBYWg--> 新泰数字技术公司</div>
+  <nav data-page-node-id="vrtDMzY0Weuny2xudmt9yW" class="nav">
+    <a data-page-node-id="rGhjOZAVclne7Nt6kURKOR" href="#home"><!--pnid:JfZ4WWkyQepBjTUPt68zfz-->首页</a>
+    <a data-page-node-id="V47zXsR2Ziy48dhwV3Ljgr" href="#culture"><!--pnid:nOVchDnbP3Ldm551F5xzRo-->企业文化</a>
+    <a data-page-node-id="dg73Rt99mquatozgi65pyh" href="#values"><!--pnid:qO3GPm7E2Mc1wk1SAixL9t-->奋斗价值观</a>
+    <a data-page-node-id="MGMdBNrCwrDebQ3UUu3Tae" href="#voices"><!--pnid:nDT4T68E9mYBwEiwgkZfnu-->员工心声</a>
+    <a data-page-node-id="x18A5h3czLfBKOtfmEHBtG" class="join" href="#jobs"><!--pnid:RE7l3ufFER29Ibend8weBN-->加入我们</a>
+  </nav>
+</div>
+
+<div data-page-node-id="x5I4yRtx1W1LIDldVvOlur" class="hero" id="home">
+  <span data-page-node-id="GrvHdre2Vr4zkShXGy7Smn" class="tag"><!--pnid:cSiLWHmIsF7sbAHEq5q43E-->XINTAI DIGITAL TECHNOLOGY · 成立于 2016</span>
+  <h1 data-page-node-id="VTBUyleuCwOa18TVcVQJFU"><!--pnid:BRjNU2gwuTChrEU2tMM1rP-->让奋斗成为<em data-page-node-id="t1c6LAndG6yEEyDVEn8qz8"><!--pnid:Oyk0nGZC7X60eWBo7H4XCA-->信仰</em><!--pnid:jWQTTEoQnwMNNXmvovQ43M-->，<br data-page-node-id="V9pwuif95VBpLl5ZOoJn5n"><!--pnid:WwGeiAPRDL0L7oHJsBtuaJ-->让青春在代码中<em data-page-node-id="MjDWQlDZCjzo7o1ovM9Qbi"><!--pnid:rW2RagABxoeywhCz8sd0KC-->燃烧</em><!--pnid:FqSm6PJxgmV2EfaXpIxmVT-->。</h1>
+  <div data-page-node-id="U1DHsWUS3sUxHdPZ7Wj0li" class="sub"><!--pnid:DMKlPN2wbqQUgs0nyS5zPu-->新泰数字技术 —— 一家用使命驱动的互联网公司</div>
+  <div data-page-node-id="YZrJTdPqSmUpTt7qWzgNK4" class="slogan">
+    <span data-page-node-id="nfvLsTWwBIsuQqZ8Ts5F4w"><!--pnid:2Y1DGlk0hbV3UsdcYcbrAy-->拥抱变化</span><span data-page-node-id="MSLX8h3guIMXnORZ3orLyQ"><!--pnid:8lE63HL7ciKZLDDKkmAeyb-->结果导向</span><span data-page-node-id="dFrBRlRsB9pRydjDwMm5YL"><!--pnid:ZIsFZj2o7hcF3bPcsnt3Rr-->简单直接</span><span data-page-node-id="RJ0NNxnREg3YBpdmIaZzqK"><!--pnid:aKolPRIYUoo9dAuqQITbTi-->极致交付</span><span data-page-node-id="Uc0EKSD4FfYRhZ4Aee30YQ"><!--pnid:y0fVIFfDMQLtXSV7bt6E05-->长期奋斗</span>
+  </div>
+  <div data-page-node-id="9N6kGB9lS0Tnomy0iFrAgv" class="hero-note"><!--pnid:6pxn0Cl748gzu8sln6eT2Q-->在这里，没有"下班"，只有"今日交付"。 Our people never clock out, they clock in.</div>
+</div>
+
+<div data-page-node-id="y8CgEeNVQSCBZA1H2oqdl8" class="marquee"><div data-page-node-id="puYvCavwHd7B54ExY9cdId">
+  <b data-page-node-id="u9fjPsdOXF2OBP99EcjBn5"><!--pnid:immaiKRABUNsKx4nh4eZla-->奋斗者，最美丽！</b><b data-page-node-id="6gAPZ5qLpdSMWXwvmdEmhY"><!--pnid:CHbYyBJxb4BstgGfzZUzAI-->今天的加班，是明天的福报！</b><b data-page-node-id="UGTcCIl58R18jNykgBnWXT"><!--pnid:56QAoK5WSWuL0UNEeaEMHy-->年轻时不拼命，什么时候拼？</b>
+  <b data-page-node-id="RSdmdPyyd37YnZ7URs7HSv"><!--pnid:90tZnVicQpPRVir3dhFOoc-->公司就是你家，家里的活怎么能叫加班？</b><b data-page-node-id="JH85IZA8cJzKrNwt0sYTrK"><!--pnid:raszjuwEEPoplPE0GEyaoK-->能者多劳，劳者多能！</b><b data-page-node-id="bUvs2A10ekkrztsK067ccm"><!--pnid:h7eBFYM3YyQXKQcsBBYByL--> chose to struggle, chose to win！</b>
+  <b data-page-node-id="ZAIb4OV4JMoOQnH2mcp06o"><!--pnid:16422K8uzbtzeKdGNbBUED-->奋斗者，最美丽！</b><b data-page-node-id="YuSz2qYVqi2LBCm5eAKs8L"><!--pnid:rwOCxW0qCTRWM7naXhY1Hp-->今天的加班，是明天的福报！</b><b data-page-node-id="mjV8bsefkzNJuEX0rTLsZm"><!--pnid:X0RlYzGcDEEyrWbYHZQMJr-->年轻时不拼命，什么时候拼？</b>
+  <b data-page-node-id="GB7ZNjRKwPJUqdiOSCAYRf"><!--pnid:6mDz7b2PGnV6ZLpYsdUYCo-->公司就是你家，家里的活怎么能叫加班？</b><b data-page-node-id="aDwGfkOOWaNJ1iNYALnprk"><!--pnid:5UOW4YgkGjmCVcmETm6EAi-->能者多劳，劳者多能！</b><b data-page-node-id="a81xJSjOM6V9EqZypmHpI5"><!--pnid:ioYAN4jkPutzYdXcfBD3QS--> chose to struggle, chose to win！</b>
+</div></div>
+
+<div data-page-node-id="VlwHmQK9tEYxcWEl7jt9bk" class="stats">
+  <div data-page-node-id="5MoC7czB4H6w2Dxq3EQVkM" class="stat"><div data-page-node-id="lrKsxAcTpT1roCqbJqP4fJ" class="num"><!--pnid:8x6jD3d5Nvig4MUKOPtKcG-->7×24<small data-page-node-id="m2ByhsaPp5f9dQXjtPieYN"><!--pnid:1Hytg7eQubbKIpSuXZ3zsD-->h</small></div><div data-page-node-id="GHqZsy90xKnVdw5fgTuL7v" class="label"><!--pnid:SvpnFoIh3qvKolPgj8aXFY-->全年无休的服务精神</div><div data-page-node-id="xiGPylAZXSZfC6SAQAYaVL" class="foot"><!--pnid:uaEnFft90V5Ek2Pf8T35oD-->客户在线，我们就在</div></div>
+  <div data-page-node-id="qa0woEhfADETHM63sV5Vdg" class="stat"><div data-page-node-id="bX8NTRTfyucqQ9kAFTC9ZR" class="num"><!--pnid:6bD9FQyNgu9I44RW6xirdC-->12.6<small data-page-node-id="Z1CoDCDLLRIqpjZVsRYKoB"><!--pnid:ri7RKH5MvulEqSl6NT7faM-->h</small></div><div data-page-node-id="QTRdpkElCcfeFFrr0sp1rD" class="label"><!--pnid:dGW8h9BwODPRHRpOfUYimy-->人均日均在岗时长</div><div data-page-node-id="th7uwtMUVM8WCwZFDMKXpE" class="foot"><!--pnid:J6fEaZaZDRICoLKf2I47OG-->行业领先 · 同比 ↑18%</div></div>
+  <div data-page-node-id="lnO921T4ulmCMoaIrdonWI" class="stat"><div data-page-node-id="ROPGBtA9FNGQypt0hUGbIo" class="num"><!--pnid:9ODxO6XLxhGDyr4BI4LZ3E-->0<small data-page-node-id="OUXwiSWAmzP2NaNhmZh1fk"><!--pnid:7zLUWsWKayCTFt29UgRcaF-->次</small></div><div data-page-node-id="jo3JttS7ccWyCAH3Y4joYS" class="label"><!--pnid:1OcsbzEMJ4hgLRqJYaXatT-->强制下班记录</div><div data-page-node-id="lfG0VjTLcfDZk372vX37Fv" class="foot"><!--pnid:9MMy6vMhC91QlizZ7oqlaH-->我们从不打断奋斗</div></div>
+  <div data-page-node-id="X1jH1jZAapVbqdwe2YBq7G" class="stat"><div data-page-node-id="10QJdjlK4mpLl51S4ZWIp3" class="num"><!--pnid:EBsKuXlNuBWz1bqDO2lHQb-->100<small data-page-node-id="A0pmnwh6IQrjHBDsakbu5Y"><!--pnid:5z8i1WgnA5Mfgf6jHU6lad-->%</small></div><div data-page-node-id="cngW2u5cwFsfsMQXgp5C4z" class="label"><!--pnid:JNb2e4mMSd17pCBHiq5Khx-->自愿奋斗签署率</div><div data-page-node-id="KRJHhR400wYOClmdCaZpCS" class="foot"><!--pnid:p8bhy1mJtnQ5zYosl26t5X-->不签？那不符合我们的文化</div></div>
+</div>
+
+<section data-page-node-id="wpWtDjVK6deVBZtJtvzE8N" id="culture">
+  <div data-page-node-id="8iLAuDmacNuagy58NkKJJN" class="sec-head">
+    <div data-page-node-id="J7iUmHNcml41CALdWP9LvO" class="kicker"><!--pnid:X1iazBE0X0F2EsbNFkROOa-->OUR CULTURE</div>
+    <h2 data-page-node-id="j8Tt9PWkbod909IjMzftpy"><!--pnid:3aKGdA8XJN1JyEtkH0Y1d3-->我们的文化</h2>
+    <p data-page-node-id="EqzkDv5JHIbWRs3HoBzhNE"><!--pnid:MhWCWAqjcDckTYQvA4Sgt1-->文化不是贴在墙上的标语，而是融进每一次呼吸里的自觉。</p>
+  </div>
+  <div data-page-node-id="P5ODEiwuaTDPtiRgl9xu0C" class="culture">
+    <h3 data-page-node-id="HAAmomhJ3YRqIS1Uy0wgGT"><!--pnid:pjFQ6RhZp7VkF9CI0Rladl-->关于"奋斗者精神"</h3>
+    <p data-page-node-id="pMJurgLisE7wPBw3iLNsGQ"><!--pnid:bb6NPxMwTIpsnc3SGOZej9-->在新泰，"奋斗"不是口号，是一种生活方式。我们相信，真正优秀的人不需要被要求加班——因为他们根本不想离开工位。夜晚的办公楼灯火通明，那是我们最骄傲的风景。</p>
+    <p data-page-node-id="1zbzZ59MQQMsn7OA6E9a6L"><!--pnid:ozBZHMht0XNvGlkUqE36FP-->我们为每一位同学提供成长的舞台：这里没有"做完"，只有"做到更好"；没有"下班时间"，只有"交付节点"。当你在凌晨三点提交代码，请记得——那不是疲惫，那是你的高光时刻。</p>
+    <div data-page-node-id="abAfszTemVTsFw5dAmzSVV" class="quote"><!--pnid:b79kQvXkCiwFGUpHfi1OD1-->"你不是为公司工作，你是在为自己的未来投资。所以，请把公司的事当成自己的事，把自己的时间当成公司的资源。"</div>
+    <p data-page-node-id="trmnJK87QDKLYrZS4P4JeN"><!--pnid:jSV9jrZnRzTnRlZ6VFfsSq-->我们关心每一位同学的身心健康。为此，公司配备了折叠床、速效救心丸和 24 小时心理疏导热线——毕竟，奋斗者需要被照顾好，才能继续奋斗。</p>
+    <p data-page-node-id="UyMF37MmJMgc01PauGZ9ul" class="whisper" style="font-size:12px; color:#9aa7bd; margin-top:18px"><!--pnid:sGkMSCyvLgNEEEx5iPmIX5-->注：心理疏导热线目前转接至 HR 满意度回访部门，敬请谅解。</p>
+  </div>
+</section>
+
+<section data-page-node-id="4HJBWhhwQzUNJwL2G44RwS" id="values">
+  <div data-page-node-id="lFJxpx4YFhwR3cWR3wA3iT" class="sec-head">
+    <div data-page-node-id="nyL8Y2HaR3pCzEBlz2LEZY" class="kicker"><!--pnid:Kd4g0fI3CczTre7i2mXWcc-->OUR VALUES</div>
+    <h2 data-page-node-id="CWdQV0s8kY9rpMgthhAXjB"><!--pnid:nTr0n1hahZIKakorQJhBro-->五条奋斗准则</h2>
+    <p data-page-node-id="GJrYOmYoxZvMo9jlMwsscs"><!--pnid:DZo2VNLCNAtsU5Lm3bf60k-->它们刻在每个人的工牌背面，也刻在每一天的日程表里。</p>
+  </div>
+  <div data-page-node-id="dl93ouTPHsRAkTLmmfVbFF" class="values">
+    <div data-page-node-id="dzA4kLuDxXJ4SRSb8gNIhF" class="card"><div data-page-node-id="loJLDn89dFZst15rFTqL10" class="icon"><!--pnid:RNBEowdCu3GjdByTMNYcag-->1</div><h3 data-page-node-id="Wd0nUmAjATiNR0yt0oWcmq"><!--pnid:piVJ4zzSCJbPExfaXZQgpe-->拥抱变化</h3>
+      <p data-page-node-id="3RLPZDVu8gbADlh6FBQa1D"><!--pnid:uf8M3IibdfeqfW9D4so4vc-->需求可以随时改，方向可以随时调。唯一不变的，是你永远在改。适应，是最大的能力。</p>
+      <span data-page-node-id="xAv5GOEQ49HxwpyQZSoGMb" class="hidden-line"><!--pnid:Zras9dvDxx3Afk8jjRpL11-->译：改到凌晨两点也要笑着说"好的"。</span></div>
+    <div data-page-node-id="9dEgNQ0VND8hE0TlxbrPtU" class="card"><div data-page-node-id="ySKbvNNhZoar9eVdjEMtgM" class="icon"><!--pnid:eezZz1u0yZgWuN49camHMp-->2</div><h3 data-page-node-id="8qrvgMkQPOYOvEv5uYNmTN"><!--pnid:gFfAtQtJQ7kISWBJDn6HlN-->结果导向</h3>
+      <p data-page-node-id="eFWugR2AjWkixBcdxcL75C"><!--pnid:C14wWzXI0QqGGJkLOtbV7I-->我们只看结果，不看过程，也不看你是否睡了。只要你把结果交出来，过程怎样都不重要。</p>
+      <span data-page-node-id="nuUm2Q6eLKY3mqQmwh43Lx" class="hidden-line"><!--pnid:91iaYFNdLXGdHmZz7vbXCV-->译：过程 = 你的睡眠，可回收资源。</span></div>
+    <div data-page-node-id="uSc81iCN9UlU6KR1BtS91C" class="card"><div data-page-node-id="nLlSNGbgH9nC8pW8w3PcsS" class="icon"><!--pnid:4KWT8EMS0NiBHwk8Hrp4Zc-->3</div><h3 data-page-node-id="nUYBlutJHqCwQd5R8r17Zf"><!--pnid:WmmOUxilNDCmxufxjaigqg-->极致交付</h3>
+      <p data-page-node-id="EGGvGWD6OGId7AXSGHcHv6"><!--pnid:lP7zZPS1YQIP671Vnys7tJ-->"差不多"是不存在的。差一分，就是差一万分。今天能交的，绝不留到明天——今天交不完的，那就别回家了。</p>
+      <span data-page-node-id="xOwmMaCNIno9eyfKGxHAla" class="hidden-line"><!--pnid:eKJziPzUfyrGAAEAyha0F7-->译：今日事今日毕，明日事今日也毕。</span></div>
+    <div data-page-node-id="RibdK205BvOIHxKQrQEZy8" class="card"><div data-page-node-id="wPBrAZxnKuJL8YZd3KirmA" class="icon"><!--pnid:C1Hqzk3C0nrKfmn1u1FaIh-->4</div><h3 data-page-node-id="fTB4WXuFy0AfiVqRaQkRuo"><!--pnid:RRPQpZjx50RyeWJlRZlfgi-->简单直接</h3>
+      <p data-page-node-id="ev8QW3YxhJnxWJgAjxh50t"><!--pnid:35Qyka5xjClpnSVwuYOUDG-->我们对事不对人。批评你，是为了你好；骂你，是看得起你。玻璃心，不适合这里的温度。</p>
+      <span data-page-node-id="kSZHOL2C55j1qlHkwvwaxd" class="hidden-line"><!--pnid:RlnST7KMSOJUbUUSc2F4Ex-->译：PUA 是一种负责任的管理方式。</span></div>
+    <div data-page-node-id="JksO6uiUQk4d2XVdOJORcw" class="card"><div data-page-node-id="27rtyrbfJESkGuuIZkkbFs" class="icon"><!--pnid:EErHaUXoNP0XUfct2ITZi7-->5</div><h3 data-page-node-id="PmlvjPW3BZRuAvYyRhsuSp"><!--pnid:nI3RzHjXUdh4rbHehBs8x9-->长期奋斗</h3>
+      <p data-page-node-id="HCs6rsAnMB6F4hgl4pWzbO"><!--pnid:cz8lsDkJDXF97b3f3Gd400-->不要把工作当成一份工作，要把它当成你的全部人生。当你把公司和自己融为一体，就没有"委屈"这个词了。</p>
+      <span data-page-node-id="Y1QBh7JLiCXxu3QfwYRXEn" class="hidden-line"><!--pnid:JPLkaO4gKiKLq2YV5zQL27-->译：你属于公司，公司也属于你（的剩余价值）。</span></div>
+    <div data-page-node-id="daEqxaWBzVqVYWrWhilH2P" class="card"><div data-page-node-id="9u5J24QUrkLInvZtg8YROw" class="icon"><!--pnid:JAvtlwyX7NL1YHUVGqlxsP-->+</div><h3 data-page-node-id="KWd1IE3If4zzo5nhnzmLMD"><!--pnid:kxRyxZdeh6bfskMtkyGYPh-->家文化</h3>
+      <p data-page-node-id="LQEjRZj3FfbsT3LIxq3ouz"><!--pnid:l0yuyeKXQdgsxB2fG0KoIf-->同事 like 家人，leader like 家长。家里的活不叫加班，家人的付出不求回报。周末团建，全员必须到——这叫"家庭聚会"。</p>
+      <span data-page-node-id="ovnLxuMYjh9XmazBsfdx6h" class="hidden-line"><!--pnid:MdcpqoM9ET0Sv8ahNXXd5h-->译：拒绝团建 = 不爱这个家。</span></div>
+  </div>
+</section>
+
+<section data-page-node-id="W16bJmmL5p1SBVSnWVmBfz" id="voices">
+  <div data-page-node-id="nYExw8LwmjqEC7f6LB0sJV" class="sec-head">
+    <div data-page-node-id="dBt1H9iwnXQQjTgDmDdmXA" class="kicker"><!--pnid:mE8Z9cul2I2J8LYxs5nG0v-->VOICES OF XINTAI</div>
+    <h2 data-page-node-id="ylhlJq0UYDYHs3AdcNUr3G"><!--pnid:66Hho4URaN0boL5or25d0b-->奋斗者心声</h2>
+    <p data-page-node-id="jfzk5BrocuVNop2neEoUR9"><!--pnid:sMX5A18Of1C4kaRN54U7xb-->他们，曾经也和你一样犹豫。</p>
+  </div>
+  <div data-page-node-id="758OCzEo4J1ueJKogsBR3O" class="voices">
+    <div data-page-node-id="9Vyq73P35yiCJkvhgLKB5U" class="voice"><div data-page-node-id="EW4sD5WqdTZbBBgy9shYEk" class="stars"><!--pnid:Huz0R3R7FWTh0fOv7QuS1U-->★★★★★</div>
+      <div data-page-node-id="DYwUlLSzC18fBI5Uf7OsQu" class="txt"><!--pnid:7Rh06A4tzIldKkpS22homM-->"入职半年，我瘦了 14 斤，但我的成长速度是同龄人的三倍。感谢新泰，让我找回了高三的自己。"</div>
+      <div data-page-node-id="1Mnju3v3F3lVNmiICjxDZR" class="who"><!--pnid:SpkD8p50HdMEtiRN6JjUPK-->—— 张同学 · 后端开发 · 连续 87 天 23:00 后下班</div></div>
+    <div data-page-node-id="DpapW2gymkSn4dMHW4nJvE" class="voice"><div data-page-node-id="3m5GzUyu17h5HaWsZR0Mg8" class="stars"><!--pnid:Q6PXB0dsQcaujHoTKdpzyu-->★★★★★</div>
+      <div data-page-node-id="BuTKQvC0IRHxWRIPA2eflL" class="txt"><!--pnid:YA3YCZyQaVLSNFjqLLeXYA-->"以前我觉得生活和工作要平衡，来了新泰我才知道，平衡是弱者的借口。现在我的生活里只剩交付，充实极了。"</div>
+      <div data-page-node-id="4kxNVkDvmYpIpJmtTI4Mh6" class="who"><!--pnid:bEp2kOH6Mv7ov4fMOIzNOM-->—— 李同学 · 产品经理 · 工位常备牙刷与睡袋</div></div>
+    <div data-page-node-id="SuzfxNR2xsbisjCNXZdsr1" class="voice"><div data-page-node-id="kNRh63Xs2ltuK0yPRFspsS" class="stars"><!--pnid:yt7C7bIvPxNHEwo5CXOMOQ-->★★★★★</div>
+      <div data-page-node-id="8gcof6fSfpgVEdDSRkUvnN" class="txt"><!--pnid:pVtnzcAQFzZWKyf7d9cWaJ-->"leader 说我'还有很大提升空间'，我感动得哭了。这是我一年来收到的最好的认可。我决定这个通宵再战一次。"</div>
+      <div data-page-node-id="slgFYWduurXJQQud6p3T72" class="who"><!--pnid:p3uCbGX6OGZkv2QWK4yPI7-->—— 王同学 · 测试工程师 · 已主动放弃三次年假</div></div>
+  </div>
+</section>
+
+<section data-page-node-id="aZJZuPg73TvmvG7G6uddgY" id="jobs">
+  <div data-page-node-id="bN7CT8KtBUuJ2BaGNVHpST" class="sec-head">
+    <div data-page-node-id="NySvPUgrON4iysVAtVzfV5" class="kicker"><!--pnid:vWzIYGV8tH6aesWcLQhGGP-->JOIN US</div>
+    <h2 data-page-node-id="X9SSxMt8tRmk2EeqhCfWsJ"><!--pnid:qXyHJPfdFWLY077ChTsAf1-->加入我们，一起奋斗</h2>
+    <p data-page-node-id="PlXtZH4e0ZY6v85GVabBuV"><!--pnid:bYQGKGyGTZpqUKrJD4DeyH-->我们在寻找这样的你：年轻、热血、没有太多个人生活。</p>
+  </div>
+  <div data-page-node-id="8uokSxm1GnyPkI4z5uULxa" class="jobs">
+    <div data-page-node-id="EDa8TOchaOST6tCnj7mGbP" class="job"><h4 data-page-node-id="uQr3mznu5LmSut2eAQbvIK"><!--pnid:11TcLER7jhN7WmPRG5VJu4-->高级开发工程师</h4><div data-page-node-id="DrR3oKidq9fBDygK66SAkd" class="meta"><!--pnid:uPxuYaUDiMqnLQX0tFpEA6-->北京 · 全职 · 薪资面议（论奋斗计价）</div>
+      <ul data-page-node-id="2n7TIXd8U831oqHUjWKycB">
+        <li data-page-node-id="QLXA7hYTbNdM3Nv0xxCZZc"><!--pnid:6djTZhs3RiSFSQIk2g7Cqt-->三年以上经验，五年以上熬夜经验</li>
+        <li data-page-node-id="2QlrRvX0yq624Ap2LFRRvf"><!--pnid:yvVI9tnuV8PwtdUmFd0F48-->能抗压，抗得住需求一天三变</li>
+        <li data-page-node-id="Yt44hT0hfNUhdIjRGSnvax"><!--pnid:vYXsw3OzcyyaVen0thTXK3-->熟练使用折叠床，适应工位生活</li>
+        <li data-page-node-id="lWNO96S31qsvmP80u6jUPN"><!--pnid:juBAUFBo6AVzmhS67szRKU-->自愿签署《奋斗者协议》与《自愿加班承诺书》</li>
+      </ul>
+      <div data-page-node-id="flsTSSCVawDwY2kSudgo21" class="fine"><!--pnid:7pUgpUI38aTqrNYShD3sxO-->岗位福利：免费夜宵（23:00 后）、打车报销（次日 1:00 后）、颈椎理疗券（每季度 2 张）</div>
+    </div>
+    <div data-page-node-id="R5TPLCqEvkJM62vdIamBCi" class="job"><h4 data-page-node-id="ZTJDr1t3Ach174mfw0fm7i"><!--pnid:Opr89BrOya53pKj16wpFFv-->产品总监（奋斗型）</h4><div data-page-node-id="ekK2GdypXs1WldtPAQowdo" class="meta"><!--pnid:YtRaV77J4V5MRqRISTnqx5-->北京 · 全职 · 股权激励（需奋斗满八年解锁）</div>
+      <ul data-page-node-id="9ECBKzQNU19xtOikNzX3xU">
+        <li data-page-node-id="J1UKSyILgSBsQQC5xyMauL"><!--pnid:kMkPdRMeBfw3vGNpwR8h4p-->具备极强的执行力与自我燃烧能力</li>
+        <li data-page-node-id="0TVnhhzyQ7cv8TOh3rhJne"><!--pnid:KmYHSpfa4XmW3z42vySFVt-->能把"不可能"变成"今晚就交"</li>
+        <li data-page-node-id="kBNWDduTPQdKsGEZIqxlzc"><!--pnid:kAfQC6l6unPh7rufAnRtQu-->认同公司就是家、leader 就是大家长</li>
+        <li data-page-node-id="ntQLXOySHCYhnaopP0k05I"><!--pnid:jJhYZRkR8igKt1XM9UjJMQ-->接受 007 工作节奏，视加班为荣耀</li>
+      </ul>
+      <div data-page-node-id="MVVjYozwhXZghd7jGEk7tI" class="fine"><!--pnid:A84uL8JTqUA5q0A1fYocfR-->岗位福利：独立办公室（带淋浴）、年度体检（含心理评估，结果同步 HR）</div>
+    </div>
+    <div data-page-node-id="qRCAgXdlxcEG6gV749N59U" class="job"><h4 data-page-node-id="nB75BBsvhPbscd62A5pKTF"><!--pnid:XkN2peVPjP0r5dulsIOvRz-->企业文化与鸡血运营</h4><div data-page-node-id="XRSP81aSDSM0L0DIV3YAwT" class="meta"><!--pnid:odlbTwXWdsV4R7fcDjhBJz-->北京 · 全职 · 擅长写标语者优先</div>
+      <ul data-page-node-id="P1HwEnJ35R0u8baiEIm96p">
+        <li data-page-node-id="eAUBNjxK7UWNuqqornP2jp"><!--pnid:mPQR3inQ7oDGbgQ2BTxtLe-->负责每日早会喊口号、每周复盘写战报</li>
+        <li data-page-node-id="D1Z1Te7WraXDM7QyugPKOD"><!--pnid:y5iGVtqk1WrnSHhtY9cfC3-->维护公司朋友圈正能量人设</li>
+        <li data-page-node-id="f10CJuUAXJGwg2j1otR5F8"><!--pnid:HAtc5u1ExwOIHbcQZCvDWs-->策划"凌晨四点的新泰"系列宣传</li>
+        <li data-page-node-id="NlxoyRo6wRoCwOxuO256nm"><!--pnid:OuQhbBTgtyxyZEdiuLSxp5-->能写出让人热泪盈眶的奋斗文案</li>
+      </ul>
+      <div data-page-node-id="HaN5MxHx8jzKTHYI5vY5vP" class="fine"><!--pnid:kaItMsTjUV9r2Cw7oADlXn-->岗位要求：本人需率先垂范，日均在岗不低于 14 小时</div>
+    </div>
+    <div data-page-node-id="W52TUtWEgeB1gZOI0CjN8x" class="job"><h4 data-page-node-id="4H4xbIyxVorhR8GiyHmSCB"><!--pnid:9BOCTMsRdlCmlwDB0XTKjz-->实习生（奋斗预备役）</h4><div data-page-node-id="RL2kPipNUFldZQ21zFjrue" class="meta"><!--pnid:wT384baFfweHcdwGq6g3Aq-->北京 · 实习 · 日薪 80 元，成长无价</div>
+      <ul data-page-node-id="BrJCYpWzSrXVUziSpW2x7d">
+        <li data-page-node-id="Z93NBbqQIKXw4Eb4atkmYt"><!--pnid:ZKQOKvcSF3jv7qBscGWH4d-->在校大学生，专业不限，肯干就行</li>
+        <li data-page-node-id="tA39NOkCT9TVyvqxc1GNYP"><!--pnid:p9fFBuf0ntvPUo06K6kaMs-->转正名额有限，看谁熬得最久</li>
+        <li data-page-node-id="paP3O0Umvgm1mrVE4WJSYe"><!--pnid:whIc2mdyw0B6Z3XdcvQ1eC-->包三餐（早餐 7:00，夜宵 0:00）</li>
+        <li data-page-node-id="C7Oavs7M5notlJdyrIBrDo"><!--pnid:Zk6XCLqsks1XYqHlR0pTU0-->实习证明需奋斗满 90 天方可开具</li>
+      </ul>
+      <div data-page-node-id="2kgDC6EIOhKVmMVgBx3DRv" class="fine"><!--pnid:22IaAkDE3mKatPrRkYuX50-->温馨提示：实习期间请专注于自我提升，勿因薪资问题分心。</div>
+    </div>
+  </div>
+</section>
+
+<footer data-page-node-id="YXNlJPr8cHYX8SVEu8OX68">
+  <div data-page-node-id="QVtzB57Unx4xlqztiHj9bP" class="foot-top">
+    <div data-page-node-id="LNvaVP6BoVv0ZxasJQcb1X">
+      <div data-page-node-id="tgI2PAvm4j4gP32KHNVim4" class="brand"><!--pnid:HPmO66C0LennxhMje6BtR1-->新泰数字技术公司</div>
+      <div data-page-node-id="Rpc3bpg7hCvvHIWSy3tar3" style="margin-top:8px"><!--pnid:KaFeGHj0mxj2E8bwck9XgE-->用奋斗定义未来，用交付丈量青春。</div>
+    </div>
+    <div data-page-node-id="nxk9XCoHEYPyLKF3sfBCvH">
+      <div data-page-node-id="Zy2uuCtTw0yRbgrVM5oCGk" style="color:#fff; font-weight:700; margin-bottom:8px"><!--pnid:NVJ0BmqrBZ6ibwnRytMdSS-->联系我们</div>
+      <div data-page-node-id="4dEtAljeTUGQxMSIJOp0vk"><!--pnid:TiPMfHnfGGPNVQVR5gQ79g-->地址：北京市海淀区奋斗路 996 号 新泰大厦（24 小时灯火通明）</div>
+      <div data-page-node-id="XRbAYklNY5QTqxIwTaiXDC"><!--pnid:sDlha3AgqoVyJAfY5OZNhb-->招聘热线：400-007-996（人工服务时间：全天）</div>
+    </div>
+  </div>
+  <div data-page-node-id="iO3zr6DcGgYPn6pPJo1tq7" class="foot-bottom">
+    <div data-page-node-id="rqHCQRtUpNmpZhUYtp2Cvm"><!--pnid:oUgSnlylgydTm2URSZeb0S-->© 2016–2026 新泰数字技术公司 版权所有 · 最终解释权归本公司所有</div>
+    <div data-page-node-id="8FUA0wLBsW6GylLOAhxyFD" class="whisper"><!--pnid:QVyKxOZfy9nxwt5Vyj7JHN-->本网站由奋斗者株式会社提供技术支持 · 我们始终在看着你</div>
+  </div>
+</footer>
+
+<script data-page-node-id="NRAgq3q9qkNg27NDeyN5AC" data-pnid-children="3l11xTnPcIXledUN4HOVus">
+  // 鼠标悬停时，"隐藏行"会浮现得更明显一点点——就像真相，只有凑近才看得见
+  document.querySelectorAll('.hidden-line').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { el.style.color = '#e0743a'; el.style.transition = 'color .3s'; });
+    el.addEventListener('mouseleave', function () { el.style.color = ''; });
+  });
+</script>
+<script data-page-node-id="FsdQz5eDplrRmVUyYPY8ET" data-pnid-children="rtUVJWaM3DJ8KLeTQ4twgQ">
+(function () {
+  var NUM = {'page:index':1,'p:p1':2,'p:p2':3,'p:p3':4,'p:p4':5,'p:p5':6,'p:p6':7,'p:p7':8,'p:p8':9,'p:p14':10,'p:p17':11,'p:p18':12,'p:p19':13,'p:p22':14,'p:p33':15,'p:p10':16,'p:p15':17,'p:p16':18,'p:p24':19,'p:p28':20,'p:p29':21,'p:p31':22,'p:p32':23,'p:p23':24,'p:p25':25,'p:p26':26,'p:p27':27,'p:p34':28,'memo:168873':29,'memo:223464':30,'memo:265740':31,'memo:223465':32,'page:teams':33,'c:c11':34,'c:c12':35,'c:c13':36,'c:c15':37,'c:c21':38,'c:c22':39,'c:c23':40,'c:c24':41,'c:c25':42,'c:c26':43,'c:c31':44,'c:c35':45,'c:c41':46,'c:c42':47,'c:c44':48,'page:xintai-company':49,'page:quiz':50,'page:distill':51,'page:renxing':52,'page:songhuajiang':53,'ch:ch1':54,'ch:ch2':55,'ch:ch3':56,'ch:che':57,'page:ending':58};
+  var TOTAL = 58;
+  function paint(id) {
+    var el = document.getElementById('gpBadge');
+    if (!el) return;
+    var num = (id && NUM[id]) ? NUM[id] : 1;
+    el.textContent = num + ' / ' + TOTAL;
+    el.title = '固定编号 ' + num + ' / 54（按解谜顺序，共 54 个单元）';
+  }
+  window.GP = {
+    show: function (id) { paint(id); },
+    mark: function () {},
+    init: function (pageId) {
+
+      /* 返回论坛按钮（非首页，手机端固定可见） */
+      if (pageId && pageId !== 'index') {
+        var bs = document.createElement('style');
+        bs.id = 'gpBackStyle';
+        bs.textContent = '#gpBackBtn{position:fixed;right:12px;bottom:40px;z-index:2147483000;'
+          + 'font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#fff;background:#0066ff;border-radius:16px;padding:6px 12px;'
+          + 'box-shadow:0 2px 10px rgba(0,0,0,.22);text-decoration:none;'
+          + 'user-select:none;white-space:nowrap;}'
+          + '#gpBackBtn:hover{background:#0052cc;color:#fff;}';
+        (document.head || document.documentElement).appendChild(bs);
+        if (!document.getElementById('gpBackBtn')) {
+          var ba = document.createElement('a');
+          ba.id = 'gpBackBtn';
+          ba.textContent = '\u2190 \u8fd4\u56de\u8bba\u575b';
+          var _sc = new URLSearchParams(location.search).get('sharecode');
+          ba.href = 'forum.html' + (_sc ? ('?sharecode=' + encodeURIComponent(_sc)) : '');
+          (document.body || document.documentElement).appendChild(ba);
+        }
+      }
+      if (!document.getElementById('gpStyle')) {
+        var css = document.createElement('style');
+        css.id = 'gpStyle';
+        css.textContent = '#gpBadge{position:fixed;right:12px;bottom:10px;z-index:2147483000;'
+          + 'font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#8a8a8a;background:#ffffffb8;border:1px solid #00000014;'
+          + 'border-radius:12px;padding:3px 9px;opacity:.42;transition:opacity .25s;'
+          + 'pointer-events:auto;user-select:none;}'
+          + '#gpBadge:hover{opacity:1;color:#444;}';
+        (document.head || document.documentElement).appendChild(css);
+      }
+      if (!document.getElementById('gpBadge')) {
+        var badge = document.createElement('div');
+        badge.id = 'gpBadge';
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      paint('page:' + (pageId || 'index'));
+    }
+  };
+})();
+</script>
+
+<script data-page-node-id="ivMJCw2z1HkhSuyydWjpoj" data-pnid-children="xNoUeHVv7KkJAeq3XnUYE7">window.GP.init("xintai-company");</script>
+</body>
+</html>

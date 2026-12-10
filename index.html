@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d14">
+<title>序章 · 新泰论坛</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 120% 90% at 50% 8%, #17233c 0%, #0d1424 42%, #080b12 100%);
+    color: #cdd5e6;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 56px 24px calc(56px + env(safe-area-inset-bottom));
+    overflow-x: hidden; -webkit-text-size-adjust: 100%;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(120,160,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,160,255,.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 78%);
+  }
+  .scene { position: relative; z-index: 1; width: 100%; max-width: 700px; }
+
+  .chapter {
+    font-size: 12px; letter-spacing: .55em; color: #5f7bb5; font-weight: 600;
+    margin: 0 0 26px; text-transform: uppercase;
+  }
+  .chapter::before { content: ""; display: inline-block; width: 26px; height: 1px; background: #43609c; vertical-align: middle; margin-right: 14px; }
+
+  .story p {
+    font-size: clamp(17px, 4.6vw, 20px);
+    line-height: 2.05;
+    margin: 0 0 20px;
+    color: #c2cce0;
+    letter-spacing: .02em;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise .9s cubic-bezier(.22,.61,.36,1) forwards;
+  }
+  .story p:nth-child(1) { animation-delay: .15s; }
+  .story p:nth-child(2) { animation-delay: .95s; }
+  .story p:nth-child(3) { animation-delay: 1.9s; }
+  .story em { font-style: normal; color: #fff; font-weight: 600; border-bottom: 1px solid rgba(120,160,255,.5); padding-bottom: 1px; }
+  .story .hi { color: #8fb0ff; font-weight: 600; }
+
+  .enter-wrap {
+    margin-top: 46px;
+    opacity: 0; transform: translateY(14px);
+    animation: rise .9s cubic-bezier(.22,.61,.36,1) 2.7s forwards;
+  }
+  .enter-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 52px; padding: 13px 38px;
+    font-size: 16px; font-weight: 600; letter-spacing: .06em;
+    color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, #0066ff, #3b82ff);
+    border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
+    box-shadow: 0 12px 34px rgba(0,102,255,.32), inset 0 1px 0 rgba(255,255,255,.18);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .enter-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,102,255,.45), inset 0 1px 0 rgba(255,255,255,.18); filter: brightness(1.06); }
+  .enter-btn:active { transform: translateY(0); }
+  .enter-btn .arrow { font-size: 20px; line-height: 1; transition: transform .18s ease; }
+  .enter-btn:hover .arrow { transform: translateX(4px); }
+  .hint { margin: 16px 0 0; font-size: 12px; color: #5b6b8a; letter-spacing: .08em; }
+  .sound-tip {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: fit-content; margin: 0 auto 18px; padding: 12px 24px;
+    font-size: 17px; font-weight: 700; letter-spacing: .06em;
+    color: #ffd98a;
+    background: rgba(255, 205, 110, .1);
+    border: 1px solid rgba(255, 205, 110, .38);
+    border-radius: 999px;
+    animation: soundPulse 2.4s ease-in-out infinite;
+  }
+  .sound-tip::before {
+    content: ""; width: 21px; height: 21px; flex: 0 0 auto;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd98a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/%3E%3Cpath d='M15.54 8.46a5 5 0 0 1 0 7.07'/%3E%3Cpath d='M19.07 4.93a10 10 0 0 1 0 14.14'/%3E%3C/svg%3E") no-repeat center/contain;
+  }
+  @keyframes soundPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,205,110,.3), 0 4px 18px rgba(255,205,110,.12); }
+    50% { box-shadow: 0 0 0 8px rgba(255,205,110,0), 0 4px 18px rgba(255,205,110,.12); }
+  }
+
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .story p, .enter-wrap { opacity: 1; transform: none; animation: none; }
+    .sound-tip { animation: none; }
+  }
+  @media (max-width: 480px) {
+    body { padding: 44px 22px calc(44px + env(safe-area-inset-bottom)); }
+    .story p { line-height: 1.95; margin-bottom: 18px; }
+    .chapter { margin-bottom: 22px; }
+    .enter-wrap { margin-top: 38px; }
+    .enter-btn { width: 100%; }
+    .sound-tip { font-size: 15px; padding: 10px 18px; margin: 0 auto 14px; }
+  }
+</style>
+</head>
+<body>
+  <main class="scene">
+    <p class="chapter">序章</p>
+    <div class="story">
+      <p>你叫<em>宋晞月</em>，在一家名叫<em>新泰数字技术公司</em>工作了两年后跳槽离开。</p>
+      <p>但你和你当年一同入职的前同事<span class="hi">沈温莹</span>成为了好朋友，离职后也经常联系。可是突然有一天，你发现沈温莹不再回复你的消息并删光了所有朋友圈，你很担心她，决定去前公司的论坛一探究竟……</p>
+    </div>
+    <div class="enter-wrap">
+      <p class="sound-tip">建议打开声音体验</p>
+      <a class="enter-btn" id="enterBtn" href="forum.html">进入论坛 <span class="arrow">→</span></a>
+      <p class="hint">点击前往新泰论坛</p>
+    </div>
+  </main>
+
+  <script>
+    // 保留分享码，确保从入口页进入论坛后，各子页面返回时仍能带 sharecode
+    (function () {
+      var sc = new URLSearchParams(location.search).get('sharecode');
+      var btn = document.getElementById('enterBtn');
+      if (sc) btn.href = 'forum.html?sharecode=' + encodeURIComponent(sc);
+    })();
+  </script>
+</body>
+</html>

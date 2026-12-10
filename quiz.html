@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html data-page-node-id="cBES4YtZJ3usQHAh8c2G2F" lang="zh-CN">
+<head data-page-node-id="PxL0XoGDzvWv1tVB4eR0Ty">
+
+  <meta data-page-node-id="rTODtLFTiEGtM6NzbpQqvz" charset="UTF-8">
+  <meta data-page-node-id="w74D1pDjiKSn809bzX3Vbk" content="width=device-width, initial-scale=1.0" name="viewport">
+  <title data-page-node-id="KffPn3xQ4k2EMDxoFj2Bti" data-pnid-children="LWSMqGQTumJsmUiIxITHTF">AI 还是真实？人像鉴别测试</title>
+  <style data-page-node-id="WIjoEKq2oPhNiqHqt1wNT5" data-pnid-children="bPgrrzChQYtUHvjNd1K4OB">
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --accent: #06b6d4;
+      --bg: #f0f2f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f2f8 45%, #e0f2fe 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(79, 70, 229, 0.12), 0 4px 12px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+
+    header {
+      padding: 32px 28px 22px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .quiz-body { padding: 28px; }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .progress-row strong { color: var(--primary); font-size: 16px; }
+
+    .progress-track {
+      height: 8px;
+      background: #eef0f6;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .question-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 20px;
+    }
+
+    .images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      border: 3px solid transparent;
+      border-radius: 16px;
+      background: #f8fafc;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      outline: none;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.15);
+    }
+
+    .card:focus-visible { border-color: var(--accent); }
+
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15), 0 12px 28px rgba(79, 70, 229, 0.18);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #e2e8f0;
+    }
+
+    .badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(17, 24, 39, 0.72);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card.selected .badge { background: var(--primary); }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      min-height: 96px;
+    }
+
+    .hint { color: var(--muted); font-size: 14px; }
+
+    button.next {
+      border: none;
+      border-radius: 99px;
+      padding: 13px 40px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    button.next:hover:not(:disabled) { transform: translateY(-2px); }
+    button.next:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* 结果页 */
+    .result-body {
+      padding: 46px 28px 40px;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+    }
+
+    .score-number { font-size: 44px; font-weight: 800; line-height: 1; }
+    .score-denom { font-size: 15px; opacity: 0.9; margin-top: 6px; }
+
+    .result-title { font-size: 24px; font-weight: 700; margin: 0 0 10px; }
+    .result-comment { color: var(--muted); font-size: 15px; margin: 0 0 26px; }
+
+    .thanks {
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+
+    .auth-code {
+      margin-top: 18px;
+      color: #c1c4ce;
+      font-size: 13px;
+    }
+
+    button.restart {
+      margin-top: 24px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      border-radius: 99px;
+      padding: 11px 30px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button.restart:hover { background: var(--primary); color: #fff; }
+
+    @media (max-width: 600px) {
+      header { padding: 24px 18px 18px; }
+      h1 { font-size: 23px; }
+      .quiz-body { padding: 20px 16px; }
+      .images { gap: 12px; }
+      .card { padding: 6px; border-width: 2px; }
+      .badge { top: 14px; left: 14px; width: 28px; height: 28px; font-size: 13px; }
+      .question-title { font-size: 16px; }
+    }
+  </style>
+</head>
+<body data-page-node-id="OBuwLU1VvXZ7ZQTvhLV7gQ">
+  <div data-page-node-id="aGx727XOu3Qfu2n8W9Ss5G" class="app">
+    <header data-page-node-id="5TZzCHInDAc0g6iPa9kjxQ">
+      <h1 data-page-node-id="1Z8dlEx4KyWPjM8mbkBI6P"><!--pnid:AZoKKYioTjn1pbCPAld0mj-->AI 还是真实？</h1>
+      <p data-page-node-id="6OL51Til6bRly3LuXHFZQC" class="subtitle"><!--pnid:EjiPhyqXgQSDj5AQBuTXNS-->下面每题有两张人像，请选出你认为由 <strong data-page-node-id="1yr6KfDFWDvc5oOBHdzInm"><!--pnid:2zoLCetHeC2MNFnhtN2pPa-->AI 生成</strong><!--pnid:fnO3yo8M30mLY0g9F4iEEB-->的那一张。</p>
+    </header>
+
+    <main data-page-node-id="Wnof66gcBWW8vPWMcx1XTq" class="quiz-body" id="quiz">
+      <div data-page-node-id="jcqf3m5tGlLlv13HCk96OM" class="progress-row">
+        <span data-page-node-id="r8a5gmgEv88zIp3cqFXuWU"><!--pnid:0hjMeCN7KOY4FgtcD7sEZx-->答题进度</span>
+        <span data-page-node-id="9GNVpVh3XbN7ZWN4W3vS3R"><!--pnid:ziOYGEFsnaeQIBaUx856Pk-->第 <strong data-page-node-id="faPv2XpySjIjeqGCUnHC3D" id="currentNum"><!--pnid:vaN6gyRGk2W4yZwK4bdxqw-->1</strong><!--pnid:15IHjBYPnHHjCX8MGQEyyY--> / 10 题</span>
+      </div>
+      <div data-page-node-id="6h7CDFVNYcrJvc9T6FOWyj" class="progress-track">
+        <div data-page-node-id="b5yazw1Hm6fHvQTMn2TcPt" class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p data-page-node-id="q78PjTAMby8tITl2OFRygV" class="question-title"><!--pnid:SzDE8kiUNHI198ygjgNN01-->哪一张是 AI 生成的？</p>
+
+      <div data-page-node-id="M76fBEYrt2jEQnJJooDJsX" class="images">
+        <button data-page-node-id="TClz1QKEjgIDvS7IZiET9X" aria-label="选择图片 A" class="card" id="cardA" type="button">
+          <span data-page-node-id="WMnyZRIsGHxy7ot8cjRNL1" class="badge"><!--pnid:IzBTzWcnegX4PsAQGiErwn-->A</span>
+          <img data-page-node-id="pecLy6IXb1qo4ZGwNoIvxw" alt="选项 A 人像" id="imgA" src>
+        </button>
+        <button data-page-node-id="Gpz0Yu8JRLa4MvDNUcAzxB" aria-label="选择图片 B" class="card" id="cardB" type="button">
+          <span data-page-node-id="0x5nfpDEmAtsCZ47s3TimR" class="badge"><!--pnid:rXqZngo83hPffzRGF3fJLW-->B</span>
+          <img data-page-node-id="eWr3IAtjya3u8gx8cTGdPv" alt="选项 B 人像" id="imgB" src>
+        </button>
+      </div>
+
+      <div data-page-node-id="kkjbArwdaamoPmLN3exKlV" class="actions">
+        <span data-page-node-id="EOE0wuVTOrECjUSyeLXxnH" class="hint" id="hint"><!--pnid:InrkfKoDDlj2bnd3qyX3FO-->点击上方任意一张图片做出选择</span>
+        <button data-page-node-id="ioXAIDIIZUFpp6zzDImcXd" class="next" disabled id="nextBtn" type="button"><!--pnid:6YGMkOHsUAX5sl3OjhLIMB-->下一题</button>
+      </div>
+    </main>
+
+    <section data-page-node-id="O8UYI6qKqdlpgSoaYQz76K" class="result-body" hidden id="result">
+      <div data-page-node-id="y2HWrQDJ8Dw2qbj1dd67g5" class="score-circle">
+        <div data-page-node-id="1ox7t26iHTB28SYkck6KrW" class="score-number" id="scoreNumber"><!--pnid:4A9aq2G61TCGJiuO79o1EP-->0</div>
+        <div data-page-node-id="ZkyssSuCcmDa7iU9AJn5qy" class="score-denom"><!--pnid:zr3L8V3jxMnGe9q8kodvNq-->/ 10 答对</div>
+      </div>
+      <h2 data-page-node-id="iHSywXBbrKBHMwc22kMD9a" class="result-title" id="resultTitle"></h2>
+      <p data-page-node-id="DNL1SF63ORnytK2NDMSp5H" class="result-comment" id="resultComment"></p>
+      <div data-page-node-id="Ivib5jReEbIcEDH11Odf1m" class="thanks"><!--pnid:mTYnuAYGuyval1TvdTqPqI-->已习得你的认知习惯<br data-page-node-id="HJLMOx9JyOp7r9T6mar2mj"><!--pnid:67lcsCmDIQNbSyU6iztppB-->欢迎你成为我的一部分</div>
+      <div data-page-node-id="iJVR37EG178CDtY5yEIooC" class="auth-code"><!--pnid:ZSlrjSONMeQS2PxqrbseAY-->授权码：b5a20dc8b55</div>
+      <button data-page-node-id="AphFq0fIvCg6QYwznkandG" class="restart" id="restartBtn" type="button"><!--pnid:K2EBlpTG8lQ6SPW6gduq57-->重新测试</button>
+    </section>
+  </div>
+
+  <script data-page-node-id="juRJL2DQGUUYaS8xWcDXTM" data-pnid-children="UFEqgOjHnewLFqkVWLbuM0">
+    // 正确答案：1 表示 B 是 AI 生成，0 表示 A 是 AI 生成
+    const ANSWERS = [1, 0, 1, 1, 0, 0, 1, 0, 1, 0];
+    const TOTAL = ANSWERS.length;
+
+    let current = 0;
+    let score = 0;
+    let selected = null;
+
+    const els = {
+      quiz: document.getElementById('quiz'),
+      result: document.getElementById('result'),
+      currentNum: document.getElementById('currentNum'),
+      progressFill: document.getElementById('progressFill'),
+      imgA: document.getElementById('imgA'),
+      imgB: document.getElementById('imgB'),
+      cardA: document.getElementById('cardA'),
+      cardB: document.getElementById('cardB'),
+      hint: document.getElementById('hint'),
+      nextBtn: document.getElementById('nextBtn'),
+      scoreNumber: document.getElementById('scoreNumber'),
+      resultTitle: document.getElementById('resultTitle'),
+      resultComment: document.getElementById('resultComment'),
+      restartBtn: document.getElementById('restartBtn')
+    };
+
+    function renderQuestion() {
+      const n = current + 1;
+      els.currentNum.textContent = n;
+      els.progressFill.style.width = ((n / TOTAL) * 100) + '%';
+      els.imgA.src = 'image/q' + n + '_a.jpg';
+      els.imgB.src = 'image/q' + n + '_b.jpg';
+      els.hint.textContent = '点击上方任意一张图片做出选择';
+      els.nextBtn.textContent = (n === TOTAL) ? '查看结果' : '下一题';
+      els.nextBtn.disabled = true;
+      selected = null;
+      els.cardA.classList.remove('selected');
+      els.cardB.classList.remove('selected');
+      preloadNext();
+    }
+
+    function preloadNext() {
+      const n = current + 2;
+      if (n > TOTAL) return;
+      ['a', 'b'].forEach(function (side) {
+        const img = new Image();
+        img.src = 'image/q' + n + '_' + side + '.jpg';
+      });
+    }
+
+    function choose(side) {
+      if (selected !== null) return;
+      selected = side;
+      els.cardA.classList.toggle('selected', side === 'a');
+      els.cardB.classList.toggle('selected', side === 'b');
+      els.hint.textContent = '已选择 ' + side.toUpperCase() + '，点击按钮继续';
+      els.nextBtn.disabled = false;
+    }
+
+    function next() {
+      if (selected === null) return;
+      const correct = ANSWERS[current];
+      if ((selected === 'a' && correct === 0) || (selected === 'b' && correct === 1)) {
+        score += 1;
+      }
+      current += 1;
+      if (current >= TOTAL) {
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      els.quiz.hidden = true;
+      els.result.hidden = false;
+      els.scoreNumber.textContent = score;
+
+      let title, comment;
+      if (score >= 9) {
+        title = '火眼金睛';
+        comment = '你几乎识破了所有 AI 生成的人像，别担心，AI生成技术很快就会赶上。';
+      } else if (score >= 7) {
+        title = '眼光敏锐';
+        comment = '大多数图片都被你判断正确，AI生成技术正努力修复破绽。';
+      } else if (score >= 5) {
+        title = '判断稳健';
+        comment = '你答对了一半以上，AI生成技术正在快速进步。';
+      } else {
+        title = 'AI 越来越逼真了';
+        comment = '这些生成人像确实难以分辨，AI生成技术已经无处不在。';
+      }
+      els.resultTitle.textContent = title;
+      els.resultComment.textContent = comment;
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      selected = null;
+      els.result.hidden = true;
+      els.quiz.hidden = false;
+      renderQuestion();
+    }
+
+    els.cardA.addEventListener('click', function () { choose('a'); });
+    els.cardB.addEventListener('click', function () { choose('b'); });
+    els.nextBtn.addEventListener('click', next);
+    els.restartBtn.addEventListener('click', restart);
+
+    renderQuestion();
+  </script>
+<script data-page-node-id="KsVzXeRLpRRfd57tQ1VKgP" data-pnid-children="ayRV35O5YAu0pQaqaISRfu">
+(function () {
+  var NUM = {'page:index':1,'p:p1':2,'p:p2':3,'p:p3':4,'p:p4':5,'p:p5':6,'p:p6':7,'p:p7':8,'p:p8':9,'p:p14':10,'p:p17':11,'p:p18':12,'p:p19':13,'p:p22':14,'p:p33':15,'p:p10':16,'p:p15':17,'p:p16':18,'p:p24':19,'p:p28':20,'p:p29':21,'p:p31':22,'p:p32':23,'p:p23':24,'p:p25':25,'p:p26':26,'p:p27':27,'p:p34':28,'memo:168873':29,'memo:223464':30,'memo:265740':31,'memo:223465':32,'page:teams':33,'c:c11':34,'c:c12':35,'c:c13':36,'c:c15':37,'c:c21':38,'c:c22':39,'c:c23':40,'c:c24':41,'c:c25':42,'c:c26':43,'c:c31':44,'c:c35':45,'c:c41':46,'c:c42':47,'c:c44':48,'page:xintai-company':49,'page:quiz':50,'page:distill':51,'page:renxing':52,'page:songhuajiang':53,'ch:ch1':54,'ch:ch2':55,'ch:ch3':56,'ch:che':57,'page:ending':58};
+  var TOTAL = 58;
+  function paint(id) {
+    var el = document.getElementById('gpBadge');
+    if (!el) return;
+    var num = (id && NUM[id]) ? NUM[id] : 1;
+    el.textContent = num + ' / ' + TOTAL;
+    el.title = '固定编号 ' + num + ' / 54（按解谜顺序，共 54 个单元）';
+  }
+  window.GP = {
+    show: function (id) { paint(id); },
+    mark: function () {},
+    init: function (pageId) {
+
+      /* 返回论坛按钮（非首页，手机端固定可见） */
+      if (pageId && pageId !== 'index') {
+        var bs = document.createElement('style');
+        bs.id = 'gpBackStyle';
+        bs.textContent = '#gpBackBtn{position:fixed;right:12px;bottom:40px;z-index:2147483000;'
+          + 'font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#fff;background:#0066ff;border-radius:16px;padding:6px 12px;'
+          + 'box-shadow:0 2px 10px rgba(0,0,0,.22);text-decoration:none;'
+          + 'user-select:none;white-space:nowrap;}'
+          + '#gpBackBtn:hover{background:#0052cc;color:#fff;}';
+        (document.head || document.documentElement).appendChild(bs);
+        if (!document.getElementById('gpBackBtn')) {
+          var ba = document.createElement('a');
+          ba.id = 'gpBackBtn';
+          ba.textContent = '\u2190 \u8fd4\u56de\u8bba\u575b';
+          var _sc = new URLSearchParams(location.search).get('sharecode');
+          ba.href = 'forum.html' + (_sc ? ('?sharecode=' + encodeURIComponent(_sc)) : '');
+          (document.body || document.documentElement).appendChild(ba);
+        }
+      }
+      if (!document.getElementById('gpStyle')) {
+        var css = document.createElement('style');
+        css.id = 'gpStyle';
+        css.textContent = '#gpBadge{position:fixed;right:12px;bottom:10px;z-index:2147483000;'
+          + 'font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+          + 'color:#8a8a8a;background:#ffffffb8;border:1px solid #00000014;'
+          + 'border-radius:12px;padding:3px 9px;opacity:.42;transition:opacity .25s;'
+          + 'pointer-events:auto;user-select:none;}'
+          + '#gpBadge:hover{opacity:1;color:#444;}';
+        (document.head || document.documentElement).appendChild(css);
+      }
+      if (!document.getElementById('gpBadge')) {
+        var badge = document.createElement('div');
+        badge.id = 'gpBadge';
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      paint('page:' + (pageId || 'index'));
+    }
+  };
+})();
+</script>
+
+<script data-page-node-id="tA31kV7UClSGaeTaP4DRGd" data-pnid-children="1wxoxopSsAAXGJosczQkSl">window.GP.init("quiz");</script>
+</body>
+</html>
