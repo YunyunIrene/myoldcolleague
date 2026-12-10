@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html data-page-node-id="ky3xTWJmJR48tfJWV8ddLv" lang="zh-CN">
 <head data-page-node-id="zlPE5lRfEYRAn61pKjIsX0">
+<script data-cache-buster>
+(function(){
+  var VER = '20261210c';
+  try{
+    var u = new URL(location.href);
+    if (u.searchParams.get('bv') !== VER) {
+      u.searchParams.set('bv', VER);
+      location.replace(u.toString());
+      return;
+    }
+  }catch(e){}
+  // 给站内 .html 内链补上 bv，避免跳转后二次 reload
+  function patch(){
+    var a = document.querySelectorAll('a[href]');
+    for (var i=0;i<a.length;i++){
+      var h = a[i].getAttribute('href') || '';
+      if (/^[a-z0-9-]+\.html(\?|$)/.test(h) && h.indexOf('bv=')<0) {
+        a[i].setAttribute('href', h + (h.indexOf('?')>=0 ? '&' : '?') + 'bv=' + VER);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patch);
+  else patch();
+})();
+</script>
+<script data-page-node-id="fgiWFvjaJdHGvoq7jCaOiG" src="/page/page_comm/inject.js"></script>
 
 <meta data-page-node-id="nd8tQYSStagP9j4ShyIiSZ" charset="UTF-8">
 <meta data-page-node-id="9XqkwnHZLbItLGKm7szkQq" content="width=device-width, initial-scale=1.0" name="viewport">
@@ -457,6 +483,7 @@
   .chat-item span { display: block; font-size: 12px; color: #999; line-height: 1.5; }
   .chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .chat-head { height: 56px; flex-shrink: 0; border-bottom: 1px solid #eee9e4; padding: 0 24px; line-height: 56px; font-size: 15px; font-weight: 600; }
+  .chat-back { display: none; border: 0; background: transparent; color: #333; font-size: 26px; line-height: 1; padding: 0 8px 0 0; cursor: pointer; }
   .chat-msgs { flex: 1; overflow: auto; padding: 24px; background: #faf8f6; }
   .msg { max-width: 74%; margin-bottom: 18px; }
   .msg .who { font-size: 12px; color: #999; margin-bottom: 6px; }
@@ -539,7 +566,38 @@
     .ws-head .who small { display: none; }
     .ws-head button { padding: 8px 12px; font-size: 12px; }
     .ws-body { padding: 12px; }
-    .chat-list { width: 130px; }
+    /* 站短：微信式两步——先列表（满宽），点进去才显示完整聊天，可返回 */
+    .chat-layout { flex-direction: column; }
+    .chat-list, .chat-main { width: 100%; height: 100%; }
+    /* 默认显示列表，隐藏详情 */
+    .chat-main { display: none; }
+    .chat-layout.in-chat .chat-list { display: none; }
+    .chat-layout.in-chat .chat-main { display: flex; }
+    /* 会话列表：纵向满宽，每行头像+名字+最后一句摘要+时间 */
+    .chat-list { display: block; overflow-y: auto; }
+    .chat-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 13px 14px; border-bottom: 1px solid #f1ece7; border-left: 0;
+    }
+    .chat-item.active { background: #fff5f0; border-left: 0; padding-left: 14px; }
+    .chat-avatar {
+      width: 42px; height: 42px; flex: 0 0 42px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px; font-weight: 600;
+    }
+    .chat-summary { flex: 1; min-width: 0; }
+    .chat-summary b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .chat-summary span { display: block; font-size: 12px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-time { flex: 0 0 auto; align-self: flex-start; font-size: 11px; color: #bbb; }
+    /* 聊天详情 */
+    .chat-head { height: 46px; line-height: 46px; padding: 0 8px; font-size: 15px; display: flex; align-items: center; }
+    .chat-back { display: inline-block; }
+    .chat-msgs { padding: 12px 14px; }
+    .msg { max-width: 86%; margin-bottom: 14px; }
+    .msg .bubble { padding: 10px 13px; font-size: 14px; line-height: 1.65; }
+    .chat-input { padding: 10px 12px; gap: 8px; }
+    .chat-input input { height: 40px; padding: 0 14px; }
+    .chat-input button { padding: 0 16px; }
     /* 存稿：手机上章节列表改为横向，详情占满宽度，避免窄屏挤压 */
     .chapter-layout { flex-direction: column; }
     .chapter-tabs {
@@ -576,7 +634,7 @@
 
 <div data-page-node-id="dqZ4GGYej8kH7YwoGfag1I" class="topbar">
   <div data-page-node-id="7IQ9LEjFrRetsDpQk0XQtr" class="wrap">
-    <span class="topbar-welcome" data-page-node-id="1emduBlLRb0a5yOnlzE5a7"><!--pnid:zWcXF08FGYsXSuAcV46B1I-->欢迎来到松花江文学 · 每天都有新故事</span>
+    <span data-page-node-id="1emduBlLRb0a5yOnlzE5a7" class="topbar-welcome"><!--pnid:zWcXF08FGYsXSuAcV46B1I-->欢迎来到松花江文学 · 每天都有新故事</span>
     <span data-page-node-id="l633h1dWEDtcF4cvNlyfKF"><a data-page-node-id="u3t4uinJcUHUUHLocA3oRc" href="#"><!--pnid:0jEX0rQfK4qXBfaCGwIE8c-->帮助中心</a><!--pnid:XbAjgtjTPLe6xuVlcngUQg--> ｜ <a data-page-node-id="7gdjuyl7zQRNsEU3hFw0fJ" href="#" id="authorZoneLink"><!--pnid:ELexPJjNZYKVZzU7lOccKF-->作者专区</a><!--pnid:olPDcNIo2YQC1Z6Fy9b6fi--> ｜ <a data-page-node-id="s0FpATTa4vTCh1qCOlLHh1" href="#"><!--pnid:WsrQ9o5NfrXc0XoXAqsk3y-->手机版</a></span>
   </div>
 </div>
@@ -669,7 +727,7 @@
           <div data-page-node-id="d6Vg574v6IDhfYpVTmKP1r" class="chat-layout">
             <div data-page-node-id="paSmF5HyEUcPeHOuAdTSEx" class="chat-list" id="chatList"></div>
             <div data-page-node-id="2ybmFEEj3NVvhd3jGh9JQq" class="chat-main">
-              <div data-page-node-id="okPr9gpWxt2k8F29ai6l4F" class="chat-head" id="chatTitle"></div>
+              <div data-page-node-id="okPr9gpWxt2k8F29ai6l4F" class="chat-head" id="chatTitle"><button class="chat-back" id="chatBack" type="button" aria-label="返回会话列表">‹</button><span id="chatTitleText"></span></div>
               <div data-page-node-id="0s39MTkmFN8UNFlKpxjvaj" class="chat-msgs" id="chatMsgs"></div>
               <div data-page-node-id="8cdEnPzEn4WYE157enytJT" class="chat-input">
                 <input data-page-node-id="hcr5pcvCMqJmEt9JZDPBJG" id="chatInput" placeholder="说点什么吧…" type="text">
@@ -1072,25 +1130,52 @@ document.querySelectorAll(".ws-tab").forEach(tab => {
     document.querySelectorAll(".ws-pane").forEach(p => p.classList.remove("active"));
     tab.classList.add("active");
     document.getElementById(tab.dataset.pane).classList.add("active");
+    if (tab.dataset.pane === "chatPane") {
+      const layout = document.querySelector(".chat-layout");
+      if (layout) layout.classList.remove("in-chat"); // 回到站短先显示列表
+      if (typeof renderChats === "function") renderChats();
+    }
   };
 });
 
+const chatAvatars = { editor: { c: "#5b7cfa", t: "编" }, amo: { c: "#e0913a", t: "默" }, daodao: { c: "#7b6cf0", t: "叨" } };
+function isPhoneChat() { return window.matchMedia("(max-width: 800px)").matches; }
+function shortChatTime(t) {
+  const m = String(t).match(/(\d{1,2}:\d{2})/);
+  return m ? m[1] : String(t).slice(0, 5);
+}
 function renderChats() {
   const list = document.getElementById("chatList");
+  const phone = isPhoneChat();
   list.innerHTML = Object.keys(chatThreads).map(key => {
     const t = chatThreads[key];
     const last = t.messages[t.messages.length - 1];
+    if (phone) {
+      const av = chatAvatars[key] || { c: "#888", t: t.name.charAt(0) };
+      return `<div class="chat-item ${key === currentChat ? "active" : ""}" data-key="${key}">
+        <div class="chat-avatar" style="background:${av.c}">${esc(av.t)}</div>
+        <div class="chat-summary"><b>${esc(t.name)}</b><span>${esc(last.text)}</span></div>
+        <div class="chat-time">${esc(shortChatTime(last.time))}</div>
+      </div>`;
+    }
     return `<div class="chat-item ${key === currentChat ? "active" : ""}" data-key="${key}">
       <b>${esc(t.name)}</b><span>${esc(last.text)}</span></div>`;
   }).join("");
   list.querySelectorAll(".chat-item").forEach(el => {
-    el.onclick = () => { currentChat = el.dataset.key; renderChats(); };
+    el.onclick = () => {
+      currentChat = el.dataset.key;
+      renderChats();
+      if (isPhoneChat()) {
+        const layout = document.querySelector(".chat-layout");
+        if (layout) layout.classList.add("in-chat"); // 仅手机端进入聊天详情
+      }
+    };
   });
   renderMessages();
 }
 function renderMessages() {
   const thread = chatThreads[currentChat];
-  document.getElementById("chatTitle").textContent = thread.name;
+  document.getElementById("chatTitleText").textContent = thread.name;
   const box = document.getElementById("chatMsgs");
   box.innerHTML = thread.messages.map(m => `
     <div class="msg ${m.from === "me" ? "me" : ""}">
@@ -1111,6 +1196,24 @@ function sendChat() {
 }
 document.getElementById("chatSend").onclick = sendChat;
 document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+document.getElementById("chatBack").onclick = () => {
+  const layout = document.querySelector(".chat-layout");
+  if (layout) layout.classList.remove("in-chat"); // 返回会话列表
+};
+let _chatLastPhone = isPhoneChat();
+let _chatResizeTimer;
+window.addEventListener("resize", function () {
+  clearTimeout(_chatResizeTimer);
+  _chatResizeTimer = setTimeout(function () {
+    const phone = isPhoneChat();
+    if (phone !== _chatLastPhone) {
+      _chatLastPhone = phone;
+      const layout = document.querySelector(".chat-layout");
+      if (layout && !phone) layout.classList.remove("in-chat"); // 切到桌面清除手机态
+      if (typeof renderChats === "function") renderChats();      // 重建对应结构的列表
+    }
+  }, 150);
+});
 
 const lockSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const unlockSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7-2.6"/></svg>';
@@ -1250,5 +1353,5 @@ function showEnding(idx) {
 </script>
 
 <script data-page-node-id="S3QyKwUeJkHBCUsFQ1cotI" data-pnid-children="wYOLIzPucWQPTtOWv2CiYx">window.GP.init("songhuajiang");</script>
-</body>
+</div></body>
 </html>

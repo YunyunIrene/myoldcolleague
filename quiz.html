@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html data-page-node-id="cBES4YtZJ3usQHAh8c2G2F" lang="zh-CN">
 <head data-page-node-id="PxL0XoGDzvWv1tVB4eR0Ty">
+<script data-cache-buster>
+(function(){
+  var VER = '20261210c';
+  try{
+    var u = new URL(location.href);
+    if (u.searchParams.get('bv') !== VER) {
+      u.searchParams.set('bv', VER);
+      location.replace(u.toString());
+      return;
+    }
+  }catch(e){}
+  // 给站内 .html 内链补上 bv，避免跳转后二次 reload
+  function patch(){
+    var a = document.querySelectorAll('a[href]');
+    for (var i=0;i<a.length;i++){
+      var h = a[i].getAttribute('href') || '';
+      if (/^[a-z0-9-]+\.html(\?|$)/.test(h) && h.indexOf('bv=')<0) {
+        a[i].setAttribute('href', h + (h.indexOf('?')>=0 ? '&' : '?') + 'bv=' + VER);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patch);
+  else patch();
+})();
+</script>
+<script data-page-node-id="amOJxUIm7Z53ooCG8OXoBw" src="/page/page_comm/inject.js"></script>
 
   <meta data-page-node-id="rTODtLFTiEGtM6NzbpQqvz" charset="UTF-8">
   <meta data-page-node-id="w74D1pDjiKSn809bzX3Vbk" content="width=device-width, initial-scale=1.0" name="viewport">
@@ -326,12 +352,39 @@
       restartBtn: document.getElementById('restartBtn')
     };
 
+    // 图片持久缓存：预加载的 Image 一直持有引用，避免被 GC；切题时图片已解码完成
+    const imgCache = {};
+    let renderToken = 0;
+    function getImg(src) {
+      if (!imgCache[src]) {
+        const im = new Image();
+        im.src = src;
+        imgCache[src] = im;
+      }
+      return imgCache[src];
+    }
+    function setCardImage(el, src) {
+      const token = renderToken;
+      el.removeAttribute('src'); // 先清掉旧图，避免等待期间显示上一题的图
+      const im = getImg(src);
+      const apply = function () { if (token === renderToken) el.src = src; };
+      if (im.decode) {
+        im.decode().then(apply).catch(apply);
+      } else if (im.complete && im.naturalWidth > 0) {
+        apply();
+      } else {
+        im.addEventListener('load', apply, { once: true });
+        im.addEventListener('error', apply, { once: true });
+      }
+    }
+
     function renderQuestion() {
       const n = current + 1;
+      renderToken += 1;
       els.currentNum.textContent = n;
       els.progressFill.style.width = ((n / TOTAL) * 100) + '%';
-      els.imgA.src = 'image/q' + n + '_a.jpg';
-      els.imgB.src = 'image/q' + n + '_b.jpg';
+      setCardImage(els.imgA, 'image/q' + n + '_a.jpg');
+      setCardImage(els.imgB, 'image/q' + n + '_b.jpg');
       els.hint.textContent = '点击上方任意一张图片做出选择';
       els.nextBtn.textContent = (n === TOTAL) ? '查看结果' : '下一题';
       els.nextBtn.disabled = true;
@@ -345,8 +398,7 @@
       const n = current + 2;
       if (n > TOTAL) return;
       ['a', 'b'].forEach(function (side) {
-        const img = new Image();
-        img.src = 'image/q' + n + '_' + side + '.jpg';
+        getImg('image/q' + n + '_' + side + '.jpg');
       });
     }
 
