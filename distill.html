@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html data-page-node-id="pEPmBP5o2vmeoN6rBkbv2i" lang="zh-CN">
 <head data-page-node-id="PZeG1Xk1lNMJefP24N2KqT">
+<script data-cache-buster>
+(function(){
+  var VER = '20261210a';
+  try{
+    var u = new URL(location.href);
+    if (u.searchParams.get('bv') !== VER) {
+      u.searchParams.set('bv', VER);
+      location.replace(u.toString());
+      return;
+    }
+  }catch(e){}
+  // 给站内 .html 内链补上 bv，避免跳转后二次 reload
+  function patch(){
+    var a = document.querySelectorAll('a[href]');
+    for (var i=0;i<a.length;i++){
+      var h = a[i].getAttribute('href') || '';
+      if (/^[a-z0-9-]+\.html(\?|$)/.test(h) && h.indexOf('bv=')<0) {
+        a[i].setAttribute('href', h + (h.indexOf('?')>=0 ? '&' : '?') + 'bv=' + VER);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patch);
+  else patch();
+})();
+</script>
+<script data-page-node-id="pWj86wBUyFqI8apb2eDLYa" src="/page/page_comm/inject.js"></script>
 
 <meta data-page-node-id="Cyb9RnkEfi1W6UpHPkZsgU" charset="UTF-8">
 <meta data-page-node-id="1tbTpqwx8YRnSevs72EnIB" content="width=device-width,initial-scale=1" name="viewport">
@@ -134,9 +160,8 @@ button:hover{background:var(--fg);color:#000}
 </div>
 
 <video data-page-node-id="64hlsllgD3I6WoteDvt3OY" autoplay id="cam" muted playsinline></video>
-<audio data-page-node-id="XDKz0IRb0TNUIFgndloav0" id="bgm" loop preload="auto" src="2409.wav"></audio>
+<audio data-page-node-id="XDKz0IRb0TNUIFgndloav0" id="bgm" loop preload="auto" src="2409.mp3"></audio>
 <div data-page-node-id="86CMqNSfjTnUOGyLzg5pSH" id="whisper"><!--pnid:Vsse8Kk5ZH79ld5MQWWdqT-->我 就 是 你</div>
-<div data-page-node-id="OCoAOOm0BTLSe7JZ6O8gkC" id="hint"><!--pnid:XZP5MjU1uejx7Sbugw4CAa-->ESC = 关闭摄像头 / 麦克风 / 背景音效</div>
 
 <script data-page-node-id="SUCq7DcgYAoZMIxLPSioXX" data-pnid-children="3KkYZaZ1GiDDjVsSnejUYD">
 /* ============================================================
@@ -158,7 +183,6 @@ function hotLines(text){
   return Array(HOT_REPEAT).fill(text).join('\n');
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') abort(); });
 
 function stopMedia(){
   if (micRaf) cancelAnimationFrame(micRaf);
@@ -178,13 +202,13 @@ const bgm = $('bgm');
 let bgmWatch = null;
 
 /* ------------------------------------------------------------
-   报错音：XP Error（xp_error_alt.wav）
+   报错音：XP Error（xp_error_alt.mp3）
    - 开头不响；第一处重复红字出现时才启动（只启动一次）
    - 间隔从 2 秒一次缓慢加快，最终稳定在每秒 3 次
-   - 结尾大字阶段：停掉报错音，每个大字播一次 error_4_lowhum.wav
+   - 结尾大字阶段：停掉报错音，每个大字播一次 error_4_lowhum.mp3
    ------------------------------------------------------------ */
-const ERR_CLIP = 'xp_error_alt.wav';
-const LOW_CLIP = 'error_4_lowhum.wav';
+const ERR_CLIP = 'xp_error_alt.mp3';
+const LOW_CLIP = 'error_4_lowhum.mp3';
 let errTimer = null, errRunning = false;
 let errorSoundStarted = false;   // 是否已被红字触发过
 let errDelay = 2000, errStartTime = 0;
@@ -192,10 +216,39 @@ const ERR_START = 2000;          // 起始：2 秒一次
 const ERR_MIN = 333;             // 最快：333ms 一次 = 每秒 3 次
 const ERR_RAMP = 9000;           // 9 秒内从 2s/次 缓慢加快到 3次/s
 
+/* 音效池：预先加载并复用 Audio 实例，避免每次 new Audio 重新下载导致首次无声。
+   报错音最快每秒 3 次、单次约 1 秒，故每个 clip 准备 4 个实例轮换，
+   保证快速连播时不会互相打断，也不会重复发起网络请求。 */
+const SFX_POOL = {};        // src -> Audio[]
+const SFX_CURSOR = {};      // src -> 下一个要用的实例下标
+function warmSfx(){
+  [ERR_CLIP, LOW_CLIP].forEach(function(src){
+    if (SFX_POOL[src]) return;
+    const arr = [];
+    for (let i = 0; i < 4; i++){
+      const a = new Audio(src);
+      a.preload = 'auto';
+      a.load();               // 尽早开始缓冲，首次播放不必现下载
+      arr.push(a);
+    }
+    SFX_POOL[src] = arr;
+    SFX_CURSOR[src] = 0;
+  });
+}
 function playClip(src, vol){
   if (aborted) return;
+  warmSfx();
+  const arr = SFX_POOL[src];
+  if (!arr || !arr.length) return;
   try{
-    const a = new Audio(src);
+    // 优先取一个暂停中的实例，没有则按序轮换
+    let a = null;
+    for (let i = 0; i < arr.length; i++){
+      const candidate = arr[(SFX_CURSOR[src] + i) % arr.length];
+      if (candidate.paused){ a = candidate; SFX_CURSOR[src] = (SFX_CURSOR[src] + i + 1) % arr.length; break; }
+    }
+    if (!a){ a = arr[SFX_CURSOR[src] % arr.length]; SFX_CURSOR[src] = (SFX_CURSOR[src] + 1) % arr.length; }
+    try{ a.currentTime = 0; }catch(e){}
     a.volume = vol;
     const p = a.play();
     if (p && p.catch) p.catch(()=>{});
@@ -224,6 +277,7 @@ function stopErrorSound(){
 }
 
 function startHorrorAudio(){
+  warmSfx();   // 用户点击「开始」时预热音效池，避免首次触发才下载导致无声
   try{
     bgm.currentTime = 0;
     const p = bgm.play();
