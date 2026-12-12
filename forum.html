@@ -266,6 +266,27 @@
     transition: border-color .15s, box-shadow .15s;
   }
   .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0, 102, 255, .12); }
+  /* 密码输入框右侧问号提示 */
+  .pwd-row { position: relative; }
+  .pwd-row input { padding-right: 38px; }
+  .pwd-help {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; border-radius: 50%; border: 1px solid #bbb;
+    background: #fff; color: #888; font-size: 12px; line-height: 16px;
+    text-align: center; cursor: pointer; padding: 0; font-weight: 600;
+  }
+  .pwd-help:hover { color: var(--blue); border-color: var(--blue); }
+  .pwd-tip {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 5;
+    background: #333; color: #fff; font-size: 12px; line-height: 1.4;
+    padding: 6px 10px; border-radius: 4px; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+  }
+  .pwd-tip::before {
+    content: ''; position: absolute; right: 8px; top: -5px;
+    border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-bottom: 5px solid #333;
+  }
   .login-error { min-height: 18px; font-size: 12.5px; color: #d0342c; margin: 2px 0 10px; }
   .modal-actions { display: flex; gap: 9px; justify-content: flex-end; }
   .modal-actions button {
@@ -794,7 +815,11 @@
       </div>
       <div data-page-node-id="Ro2QFV9pyQP0t38Ygs3mWx" class="field">
         <label data-page-node-id="tgAOOKEjXZDFuSsvuALNeP" for="loginPwd"><!--pnid:zZDlEbzVCStSDFVR3Bddxh-->密码</label>
-        <input data-page-node-id="ouJGzqGnehPgRkDf0HzmJv" id="loginPwd" placeholder type="password">
+        <div class="pwd-row">
+          <input data-page-node-id="ouJGzqGnehPgRkDf0HzmJv" id="loginPwd" placeholder type="password">
+          <button type="button" class="pwd-help" id="pwdHelp" aria-label="密码提示" tabindex="-1">?</button>
+          <div class="pwd-tip" id="pwdTip" hidden>密码为八位纯数字</div>
+        </div>
       </div>
       <div data-page-node-id="nVH0SucFb0JWPI0cwajywO" class="login-error" id="loginError"></div>
       <div data-page-node-id="zL3ETpHMH5mUrsIWATsYv6" class="modal-actions">
@@ -1423,6 +1448,19 @@
   loginBtn.addEventListener('click', openLoginModal);
   loginCancel.addEventListener('click', closeLoginModal);
   loginModal.addEventListener('click', function (e) { if (e.target === loginModal) closeLoginModal(); });
+  // 密码问号提示：点击展开/收起，点击别处或关闭弹窗时收起
+  var pwdHelp = document.getElementById('pwdHelp');
+  var pwdTip = document.getElementById('pwdTip');
+  if (pwdHelp && pwdTip) {
+    pwdHelp.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      pwdTip.hidden = !pwdTip.hidden;
+    });
+    document.addEventListener('click', function (e) {
+      if (!pwdTip.hidden && !pwdTip.contains(e.target) && e.target !== pwdHelp) pwdTip.hidden = true;
+    });
+  }
   var sysErrMask = document.getElementById('sysErrMask');
   var sysErrOk = document.getElementById('sysErrOk');
   if (sysErrOk) sysErrOk.addEventListener('click', function () { sysErrMask.hidden = true; });
