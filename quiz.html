@@ -3,7 +3,7 @@
 <head data-page-node-id="PxL0XoGDzvWv1tVB4eR0Ty">
 <script data-cache-buster>
 (function(){
-  var VER = '20261210f';
+  var VER = '20261210g';
   try{
     var u = new URL(location.href);
     if (u.searchParams.get('bv') !== VER) {
@@ -31,6 +31,9 @@
   <meta data-page-node-id="rTODtLFTiEGtM6NzbpQqvz" charset="UTF-8">
   <meta data-page-node-id="w74D1pDjiKSn809bzX3Vbk" content="width=device-width, initial-scale=1.0" name="viewport">
   <title data-page-node-id="KffPn3xQ4k2EMDxoFj2Bti" data-pnid-children="LWSMqGQTumJsmUiIxITHTF">AI 还是真实？人像鉴别测试</title>
+  <!-- 首屏两张题图最高优先级预加载，避免首题白屏等待 -->
+  <link rel="preload" as="image" href="image/q1_a.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="image/q1_b.webp" fetchpriority="high">
   <style data-page-node-id="WIjoEKq2oPhNiqHqt1wNT5" data-pnid-children="bPgrrzChQYtUHvjNd1K4OB">
     :root {
       --primary: #4f46e5;
@@ -354,10 +357,24 @@
     function imgSrc(n, side) { return 'image/q' + n + '_' + side + '.webp'; }
     // 预加载的 Image 持有引用避免被 GC，只用于加速，不参与显示
     const preloadPool = [];
+    const preloadedSet = new Set();   // 去重，避免重复请求同一张图
     function preload(n, side) {
+      const src = imgSrc(n, side);
+      if (preloadedSet.has(src)) return;   // 已预热则跳过
+      preloadedSet.add(src);
       const im = new Image();
-      im.src = imgSrc(n, side);
+      im.decoding = 'async';
+      im.src = src;
       preloadPool.push(im);
+    }
+    // 后台一次性预热全部题目图片到浏览器 HTTP 缓存。
+    // replaceCardImage 仍每次新建 img 元素强制换图（保留原机制不变），
+    // 但新建元素指向的 URL 已在缓存中，切题时无需等待网络即可出图。
+    function preloadAll() {
+      for (let i = 1; i <= TOTAL; i++) {
+        preload(i, 'a');
+        preload(i, 'b');
+      }
     }
     // 强制刷新核心：每次切题都新建一个 img 元素替换旧的。
     // 新元素没有旧渲染状态，浏览器必定重新加载对应题目的图片，
@@ -461,6 +478,12 @@
     els.restartBtn.addEventListener('click', restart);
 
     renderQuestion();
+    // 首屏渲染完成后，空闲时后台预热其余全部题图，切题即可秒出
+    (function scheduleWarmup(){
+      var run = function(){ preloadAll(); };
+      if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1500 });
+      else setTimeout(run, 300);
+    })();
   </script>
 <script data-page-node-id="KsVzXeRLpRRfd57tQ1VKgP" data-pnid-children="ayRV35O5YAu0pQaqaISRfu">
 (function () {
