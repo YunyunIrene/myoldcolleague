@@ -931,7 +931,7 @@
         if (tok[i] === '.') { beep(UNIT); gap(UNIT); }
         else if (tok[i] === '-') { beep(UNIT * 3); gap(UNIT); }
       }
-      gap(UNIT * 2);
+      gap(UNIT * 5); // 字母间明显间隔：符号后 1 + 此处 5 = 6 单位，远大于符号间 1 单位
     });
 
     // 闪烁与声音共用 ac.currentTime：每帧判断是否处于某个 beep 区间
