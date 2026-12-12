@@ -8,8 +8,9 @@
     var u = new URL(location.href);
     if (u.searchParams.get('bv') !== VER) {
       u.searchParams.set('bv', VER);
-      location.replace(u.toString());
-      return;
+      // 只改写地址栏，不再 location.replace 整页重载。
+      // 原逻辑让首次访问加载两遍页面，<audio preload=auto> 的 BGM 会被重复下载/中断，是卡顿主因之一。
+      history.replaceState(null, '', u.toString());
     }
   }catch(e){}
   // 给站内 .html 内链补上 bv，避免跳转后二次 reload
@@ -160,7 +161,7 @@ button:hover{background:var(--fg);color:#000}
 </div>
 
 <video data-page-node-id="64hlsllgD3I6WoteDvt3OY" autoplay id="cam" muted playsinline></video>
-<audio data-page-node-id="XDKz0IRb0TNUIFgndloav0" id="bgm" loop preload="auto" src="2409.mp3"></audio>
+<audio data-page-node-id="XDKz0IRb0TNUIFgndloav0" id="bgm" loop preload="none"></audio>
 <div data-page-node-id="86CMqNSfjTnUOGyLzg5pSH" id="whisper"><!--pnid:Vsse8Kk5ZH79ld5MQWWdqT-->我 就 是 你</div>
 
 <script data-page-node-id="SUCq7DcgYAoZMIxLPSioXX" data-pnid-children="3KkYZaZ1GiDDjVsSnejUYD">
@@ -202,13 +203,33 @@ const bgm = $('bgm');
 let bgmWatch = null;
 
 /* ------------------------------------------------------------
+   音频预加载优化
+   GitHub Pages 对大文件“边下边播”支持一般，多个 Audio 实例各自发
+   Range 请求会造成卡顿。这里每个音频文件只 fetch 一次，转成 Blob URL
+   后给所有实例共用：网络只下载一遍，其余从内存解码。
+   ------------------------------------------------------------ */
+const AUDIO_CACHE = {};                 // url -> Promise<blobUrl>
+function loadAudioBlob(url){
+  if (AUDIO_CACHE[url]) return AUDIO_CACHE[url];
+  AUDIO_CACHE[url] = fetch(url)
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+    .then(function(b){ return URL.createObjectURL(b); })
+    .catch(function(){ return url; });  // 网络失败时回退原地址，保证有声音
+  return AUDIO_CACHE[url];
+}
+
+/* ------------------------------------------------------------
    报错音：XP Error（xp_error_alt.mp3）
    - 开头不响；第一处重复红字出现时才启动（只启动一次）
    - 间隔从 2 秒一次缓慢加快，最终稳定在每秒 3 次
    - 结尾大字阶段：停掉报错音，每个大字播一次 error_4_lowhum.mp3
    ------------------------------------------------------------ */
-const ERR_CLIP = 'xp_error_alt.mp3';
-const LOW_CLIP = 'error_4_lowhum.mp3';
+/* 音频地址：相对路径 / CDN 均可。
+   若国内访问 GitHub Pages 仍慢，可改成 jsDelivr（支持跨域 fetch）：
+   https://cdn.jsdelivr.net/gh/你的用户名/你的仓库名@main/文件名 */
+const BGM_CLIP  = '2409.mp3';
+const ERR_CLIP  = 'xp_error_alt.mp3';
+const LOW_CLIP  = 'error_4_lowhum.mp3';
 let errTimer = null, errRunning = false;
 let errorSoundStarted = false;   // 是否已被红字触发过
 let errDelay = 2000, errStartTime = 0;
@@ -216,30 +237,32 @@ const ERR_START = 2000;          // 起始：2 秒一次
 const ERR_MIN = 333;             // 最快：333ms 一次 = 每秒 3 次
 const ERR_RAMP = 9000;           // 9 秒内从 2s/次 缓慢加快到 3次/s
 
-/* 音效池：预先加载并复用 Audio 实例，避免每次 new Audio 重新下载导致首次无声。
-   报错音最快每秒 3 次、单次约 1 秒，故每个 clip 准备 4 个实例轮换，
-   保证快速连播时不会互相打断，也不会重复发起网络请求。 */
+/* 音效池：每个 clip 预先下载一次（Blob），再建 4 个实例轮换播放。
+   报错音最快每秒 3 次、单次约 1 秒，4 个实例可避免互相打断；
+   因为共用同一个 Blob URL，浏览器不会重复发起网络请求。 */
 const SFX_POOL = {};        // src -> Audio[]
 const SFX_CURSOR = {};      // src -> 下一个要用的实例下标
 function warmSfx(){
   [ERR_CLIP, LOW_CLIP].forEach(function(src){
     if (SFX_POOL[src]) return;
-    const arr = [];
-    for (let i = 0; i < 4; i++){
-      const a = new Audio(src);
-      a.preload = 'auto';
-      a.load();               // 尽早开始缓冲，首次播放不必现下载
-      arr.push(a);
-    }
-    SFX_POOL[src] = arr;
-    SFX_CURSOR[src] = 0;
+    loadAudioBlob(src).then(function(playable){
+      if (SFX_POOL[src]) return;
+      const arr = [];
+      for (let i = 0; i < 4; i++){
+        const a = new Audio(playable);
+        a.preload = 'auto';
+        try{ a.load(); }catch(e){}
+        arr.push(a);
+      }
+      SFX_POOL[src] = arr;
+      SFX_CURSOR[src] = 0;
+    });
   });
 }
 function playClip(src, vol){
   if (aborted) return;
-  warmSfx();
   const arr = SFX_POOL[src];
-  if (!arr || !arr.length) return;
+  if (!arr || !arr.length) return;   // 预热未完成时静默跳过，不影响后续播放
   try{
     // 优先取一个暂停中的实例，没有则按序轮换
     let a = null;
@@ -277,17 +300,21 @@ function stopErrorSound(){
 }
 
 function startHorrorAudio(){
-  warmSfx();   // 用户点击「开始」时预热音效池，避免首次触发才下载导致无声
-  try{
-    bgm.currentTime = 0;
+  warmSfx();   // 用户点击「开始」时开始预热（每个文件只下载一次，之后走内存）
+  // BGM 延迟到点击后才加载：页面初始不再下载 2409.mp3，避免首屏被拖慢
+  loadAudioBlob(BGM_CLIP).then(function(playable){
+    if (aborted || !playable) return;
+    bgm.src = playable;
     const p = bgm.play();
     if (p && p.catch) p.catch(()=>{});
-  }catch(e){}
+  });
   if (bgmWatch) clearInterval(bgmWatch);
   bgmWatch = setInterval(() => {
     if (aborted) return;
-    try{ if (bgm.paused) bgm.play(); }catch(e){}
-  }, 500);
+    try{
+      if (bgm.paused && bgm.src){ const p = bgm.play(); if (p && p.catch) p.catch(()=>{}); }
+    }catch(e){}
+  }, 800);
   // 报错音不在此启动，等第一处重复红字出现时由 type()/fast() 触发
 }
 function stopHorrorAudio(){
@@ -529,6 +556,19 @@ async function run(){
 $('start').addEventListener('click', () => {
   if (!aborted){ startHorrorAudio(); run(); }
 });
+
+/* ---------- 空闲时后台预热音频 ----------
+   首屏渲染不被下载占用；点击「开始」时通常已下载完毕，可秒播。
+   startHorrorAudio() 会再次调用，命中同一份缓存，不会重复下载。 */
+if (window.requestIdleCallback) {
+  requestIdleCallback(function(){
+    if (!aborted){ warmSfx(); loadAudioBlob(BGM_CLIP); }
+  }, { timeout: 4000 });
+} else {
+  setTimeout(function(){
+    if (!aborted){ warmSfx(); loadAudioBlob(BGM_CLIP); }
+  }, 1200);
+}
 </script>
 <script data-page-node-id="EkVUOylzkpRm6EaYEqWBNL" data-pnid-children="9NQWeZCn8bkhNCA4mHv6hS">
 (function () {
