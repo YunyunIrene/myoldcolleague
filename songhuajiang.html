@@ -704,7 +704,7 @@
             <input data-page-node-id="BYrKkANsGI6eU8SVnrcJJI" id="penPass" placeholder="请输入密码" type="password">
           </div>
           <button data-page-node-id="vUFm4H03yZrpks0TfXgS00" class="primary-btn" id="loginBtn"><!--pnid:9laStv4nrHV8pF3jWsBCUF-->登录</button>
-          <div data-page-node-id="gLwOzEX5aPJivW0aKHzm9n" class="login-hint" id="loginHint"><!--pnid:wMwHbqwgfPAY2GUZsiPMWa-->我最喜欢的女主角的生日</div>
+          <div data-page-node-id="gLwOzEX5aPJivW0aKHzm9n" class="login-hint" id="loginHint"><!--pnid:wMwHbqwgfPAY2GUZsiPMWa-->我最喜欢的女主的生日</div>
           <button data-page-node-id="cwkvy4QqP6iJ3oZp8hpygY" class="back-link" id="authBackLogin"><!--pnid:T5TF0k1Jo50iI2jBeMZLSg-->← 返回首页</button>
         </div>
       </div>
@@ -1099,19 +1099,22 @@ document.getElementById("authBackLogin").onclick = closeAuthorZone;
 function tryLogin() {
   const name = document.getElementById("penName").value.trim();
   const pass = document.getElementById("penPass").value;
-  if (name === authorAccount.name && pass === authorAccount.password) {
-    authorLoggedIn = true;
-    loginFailCount = 0;
-    document.getElementById("loginHint").classList.remove("show");
-    showWorkspace();
-    toast("登录成功，欢迎回来");
-  } else {
-    loginFailCount++;
-    if (loginFailCount >= 3) {
-      document.getElementById("loginHint").classList.add("show");
-    }
-    toast("笔名或密码不正确");
+  const hint = document.getElementById("loginHint");
+  if (name !== authorAccount.name) {
+    hint.lastChild.nodeValue = "笔名错误";
+    hint.classList.add("show");
+    return;
   }
+  if (pass !== authorAccount.password) {
+    hint.lastChild.nodeValue = "我最喜欢的女主的生日";
+    hint.classList.add("show");
+    return;
+  }
+  authorLoggedIn = true;
+  loginFailCount = 0;
+  hint.classList.remove("show");
+  showWorkspace();
+  toast("登录成功，欢迎回来");
 }
 document.getElementById("loginBtn").onclick = tryLogin;
 document.getElementById("penPass").addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
